@@ -16,11 +16,14 @@ if sys.argv[1] == "url":
     (out / "yt_auth_url.txt").write_text("https://accounts.google.com/o/oauth2/v2/auth?" + q + "\n")
     print("client_id looks like:", cid[:6] + "..." + cid[-28:] if cid.endswith(".apps.googleusercontent.com") else "BAD FORMAT")
 else:
-    raw = os.environ["CODE"].strip()
-    code = urllib.parse.parse_qs(urllib.parse.urlparse(raw).query).get("code", [raw])[0] if "code=" in raw else raw
-    r = requests.post("https://oauth2.googleapis.com/token", data={
-        "client_id": cid, "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
-        "code": code, "redirect_uri": REDIRECT, "grant_type": "authorization_code"}, timeout=30)
+    for raw in os.environ["CODE"].split():
+        code = urllib.parse.parse_qs(urllib.parse.urlparse(raw).query).get("code", [raw])[0] if "code=" in raw else raw
+        r = requests.post("https://oauth2.googleapis.com/token", data={
+            "client_id": cid, "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
+            "code": code, "redirect_uri": REDIRECT, "grant_type": "authorization_code"}, timeout=30)
+        print("try", code[:12], r.status_code, r.text[:120] if r.status_code != 200 else "OK")
+        if r.status_code == 200:
+            break
     if r.status_code != 200:
         (out / "yt_auth_error.txt").write_text(r.text[:500])
         sys.exit(f"exchange failed {r.status_code}: {r.text[:300]}")
