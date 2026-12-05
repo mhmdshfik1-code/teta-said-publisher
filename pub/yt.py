@@ -45,7 +45,9 @@ def upload(tok, m, privacy):
             "embeddable": True,
         },
     }
-    path = m["_dir"] / "video.mp4"
+    path = m["_dir"] / "video_tiktok.mp4"  # thumbnail as first frame (fallback cover until custom thumbs allowed)
+    if not path.exists():
+        path = m["_dir"] / "video.mp4"
     size = path.stat().st_size
     r = requests.post(
         "https://www.googleapis.com/upload/youtube/v3/videos",
@@ -139,4 +141,4 @@ if __name__ == "__main__":
     if not a.no_mark:
         mark("youtube", m["id"], {"url": url, "privacy": a.privacy, "thumb": tcode, **info})
     if tcode != 200:
-        sys.exit("thumbnail not set (video is up). 403 = channel needs phone verification")
+        print("WARNING thumbnail not set (video is up). 403 = channel needs phone verification")
