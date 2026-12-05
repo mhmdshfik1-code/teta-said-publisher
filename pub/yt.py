@@ -66,6 +66,26 @@ def upload(tok, m, privacy):
     return r.json()
 
 
+def set_thumb(tok, m, vid):
+    """thumbnails.set after processing succeeded (docs: developers.google.com/youtube/v3/docs/thumbnails/set, 2026-12-05).
+    Needs channel Intermediate features (phone verification) -> 403 otherwise."""
+    import time
+    for _ in range(20):
+        r = requests.get("https://www.googleapis.com/youtube/v3/videos",
+                         params={"part": "processingDetails", "id": vid},
+                         headers={"Authorization": f"Bearer {tok}"}, timeout=30).json()
+        st = r["items"][0].get("processingDetails", {}).get("processingStatus")
+        if st == "succeeded":
+            break
+        time.sleep(15)
+    with open(m["_dir"] / "thumb.jpg", "rb") as f:
+        r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set",
+                          params={"videoId": vid, "uploadType": "media"},
+                          headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"},
+                          data=f.read(), timeout=120)
+    return r.status_code, (r.text[:300] if r.status_code != 200 else "ok")
+
+
 def verify(tok, vid):
     r = requests.get("https://www.googleapis.com/youtube/v3/videos",
                      params={"part": "status,snippet,processingDetails", "id": vid},
@@ -86,6 +106,7 @@ if __name__ == "__main__":
     ap.add_argument("--id")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--verify")
+    ap.add_argument("--thumb-only", help="video id: set thumbnail for queue item --id")
     ap.add_argument("--no-mark", action="store_true")
     a = ap.parse_args()
     tok = access_token()
@@ -96,6 +117,10 @@ if __name__ == "__main__":
                          params={"part": "status,snippet,contentDetails,processingDetails", "id": a.verify},
                          headers={"Authorization": f"Bearer {tok}"}, timeout=30)
         print(json.dumps(r.json(), ensure_ascii=False, indent=1)[:4000]); sys.exit(0)
+    if a.thumb_only:
+        from common import items
+        m = [x for x in items() if x["id"] == a.id][0]
+        print(set_thumb(tok, m, a.thumb_only)); sys.exit(0)
     if a.check_only:
         sys.exit(0)
     m = next_item("youtube", a.id)
@@ -104,10 +129,14 @@ if __name__ == "__main__":
         sys.exit(0)
     v = upload(tok, m, a.privacy)
     url = f"https://youtube.com/shorts/{v['id']}"
+    tcode, tmsg = set_thumb(tok, m, v["id"])
+    gh_out("youtube thumbnail", f"{tcode} {tmsg}")
     info = verify(tok, v["id"])
     gh_out("youtube", f"{m['id']} -> {url} {info}")
     if info["synthetic"] is False:
         sys.exit("containsSyntheticMedia came back False")
     # API does not echo the field on read (seen 2026-12-05); flag was sent on insert.
     if not a.no_mark:
-        mark("youtube", m["id"], {"url": url, "privacy": a.privacy, **info})
+        mark("youtube", m["id"], {"url": url, "privacy": a.privacy, "thumb": tcode, **info})
+    if tcode != 200:
+        sys.exit("thumbnail not set (video is up). 403 = channel needs phone verification")

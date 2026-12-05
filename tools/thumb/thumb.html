@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(fonts/fontsource-baloo-2/package/files/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:C;src:url(fonts/fontsource-cairo/package/files/cairo-arabic-800-normal.woff2)}
+html,body{margin:0}
+#t{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#FFF6E6,#F4E9D8 50%,#E7D2B0)}
+.a{position:absolute}
+.band{left:0;top:0;width:1080px;height:740px;background:#E36414;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+.h{left:30px;width:1020px;top:170px;text-align:center;font-family:B;color:#fff;line-height:.92;letter-spacing:-1px;
+   text-shadow:0 10px 0 #13293D, 6px 6px 0 #13293D,-6px 6px 0 #13293D,6px -2px 0 #13293D,-6px -2px 0 #13293D}
+.h em{font-style:normal;color:#FFE08A}
+.ar{left:120px;width:840px;top:585px;text-align:center;font-family:C;font-size:70px;direction:rtl;color:#13293D;background:#fff;border:7px solid #13293D;border-radius:40px;box-shadow:0 10px 0 #13293D;padding:6px 24px}
+.stk{filter:url(#ol)}
+.ai{right:36px;top:50px;font:700 30px B;color:#fff;background:#13293Dcc;border-radius:14px;padding:4px 16px}
+.logo{left:40px;top:34px;font-family:B;font-size:56px;color:#fff;text-shadow:0 5px 0 #13293D}
+.logo span{color:#FFE08A}
+</style><script src="chars.js"></script></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="ol" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+<div id="t"></div>
+<script>
+function render(o){
+ const props=(o.props||[]).map(p=>`<img class="a stk" src="svg/${p.id}.svg" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;transform:rotate(${p.r||0}deg)">`).join('');
+ t.innerHTML=`<div class="a band"></div>
+ <div class="a h" style="font-size:${o.size||150}px">${o.headline}</div>
+ <div class="a ar" style="font-size:${o.arSize||70}px">${o.ar}</div>
+ ${props}
+ <div class="a stk" style="left:-40px;top:1130px;width:560px;height:760px">${teta({mood:o.teta||'smug'})}</div>
+ <div class="a stk" style="left:540px;top:1110px;width:520px;height:760px;transform:scaleX(-1)">${kevin({mood:o.kevin||'shocked'})}</div>
+ <div class="a ai">AI-generated</div>
+ <div class="a logo">Teta <span>Said</span></div>`;
+}
+</script></body></html>

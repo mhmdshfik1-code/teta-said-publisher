@@ -35,6 +35,8 @@ def next_item(platform, only_id=None):
         if not m.get("review_passed"):
             print(f"skip {m['id']}: review not passed")
             continue
+        if not (m["_dir"] / "thumb.jpg").exists():
+            print(f"skip {m['id']}: no thumb.jpg"); continue
         if m["id"] in st.get(platform, {}) and not only_id:
             continue
         return m

@@ -98,11 +98,12 @@ def upload(org, path):
 
 def post(m, mode):
     org, ch = org_and_channel()
-    aid = upload(org, m["_dir"] / "video.mp4")
+    tt = m["_dir"] / "video_tiktok.mp4"  # thumbnail baked in as first 0.1s -> cover frame
+    aid = upload(org, tt if tt.exists() else m["_dir"] / "video.mp4")
     text = caption(m, 2200)
     inp = {"channelId": ch["id"], "text": text, "schedulingType": "automatic", "mode": mode,
            "aiAssisted": True, "needsApproval": False,
-           "assets": [{"video": {"id": aid, "metadata": {"thumbnailOffset": int(m.get("thumb_ms", 3000))}}}],
+           "assets": [{"video": {"id": aid, "metadata": {"thumbnailOffset": (33 if tt.exists() else int(m.get("thumb_ms", 3000)))}}}],
            "metadata": {"tiktok": {"title": m["yt_title"][:90], "isAiGenerated": True}}}
     d = gql("""mutation($i: CreatePostInput!){ createPost(input:$i){
         ... on PostActionSuccess { post { id status shareMode externalLink } }
