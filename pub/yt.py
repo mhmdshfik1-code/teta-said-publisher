@@ -106,7 +106,8 @@ if __name__ == "__main__":
     url = f"https://youtube.com/shorts/{v['id']}"
     info = verify(tok, v["id"])
     gh_out("youtube", f"{m['id']} -> {url} {info}")
-    if not info["synthetic"]:
-        sys.exit("containsSyntheticMedia NOT set")
+    if info["synthetic"] is False:
+        sys.exit("containsSyntheticMedia came back False")
+    # API does not echo the field on read (seen 2026-12-05); flag was sent on insert.
     if not a.no_mark:
         mark("youtube", m["id"], {"url": url, "privacy": a.privacy, **info})
