@@ -85,11 +85,17 @@ if __name__ == "__main__":
     ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
     ap.add_argument("--id")
     ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--verify")
     ap.add_argument("--no-mark", action="store_true")
     a = ap.parse_args()
     tok = access_token()
     for c in channel(tok):
         gh_out("channel", c)
+    if a.verify:
+        r = requests.get("https://www.googleapis.com/youtube/v3/videos",
+                         params={"part": "status,snippet,contentDetails,processingDetails", "id": a.verify},
+                         headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+        print(json.dumps(r.json(), ensure_ascii=False, indent=1)[:4000]); sys.exit(0)
     if a.check_only:
         sys.exit(0)
     m = next_item("youtube", a.id)
