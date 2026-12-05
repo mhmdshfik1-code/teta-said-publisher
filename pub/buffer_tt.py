@@ -77,6 +77,7 @@ def upload(org, path):
     if r.status_code not in (200, 201):
         sys.exit(f"upload {r.status_code}: {r.text[:500]}")
     a = r.json()
+    print("upload resp", {k: v for k, v in a.items() if k in ("id", "status", "type")} if isinstance(a, dict) else a)
     a = a.get("asset", a)
     aid = a["id"]
     # wait until ready
@@ -86,9 +87,12 @@ def upload(org, path):
         if st == "ready":
             return aid
         time.sleep(wait); wait = min(wait * 2, 60)
-        d = gql("query($i:[AssetId!]!){ assets(input:{ids:$i}){ id status } }", {"i": [aid]})
+        d = gql("query($i:[AssetId!]!,$o:OrganizationId!){ assets(input:{ids:$i, organizationId:$o}){ id status } }",
+                {"i": [aid], "o": org})
         lst = d["assets"] if isinstance(d["assets"], list) else d["assets"].get("edges", [])
         a = lst[0] if lst else {}
+        a = a.get("node", a)
+        print("asset", a)
     sys.exit(f"asset not ready: {a}")
 
 
@@ -97,7 +101,7 @@ def post(m, mode):
     aid = upload(org, m["_dir"] / "video.mp4")
     text = caption(m, 2200)
     inp = {"channelId": ch["id"], "text": text, "schedulingType": "automatic", "mode": mode,
-           "aiAssisted": True,
+           "aiAssisted": True, "needsApproval": False,
            "assets": [{"video": {"id": aid, "metadata": {"thumbnailOffset": int(m.get("thumb_ms", 3000))}}}],
            "metadata": {"tiktok": {"title": m["yt_title"][:90], "isAiGenerated": True}}}
     d = gql("""mutation($i: CreatePostInput!){ createPost(input:$i){
