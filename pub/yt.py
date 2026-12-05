@@ -1,0 +1,106 @@
+"""YouTube Data API v3 upload (resumable) with AI (altered/synthetic) disclosure.
+Docs: https://developers.google.com/youtube/v3/docs/videos/insert (checked 2026-12-05)
+Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN"""
+import os, sys, json, argparse, requests
+from common import next_item, mark, caption, gh_out
+
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+
+
+def access_token():
+    r = requests.post(TOKEN_URL, data={
+        "client_id": os.environ["YT_CLIENT_ID"].strip(),
+        "client_secret": os.environ["YT_CLIENT_SECRET"].strip(),
+        "refresh_token": os.environ["YT_REFRESH_TOKEN"].strip(),
+        "grant_type": "refresh_token"}, timeout=30)
+    if r.status_code != 200:
+        sys.exit(f"token refresh failed {r.status_code}: {r.text[:300]}")
+    return r.json()["access_token"]
+
+
+def channel(tok):
+    r = requests.get("https://www.googleapis.com/youtube/v3/channels",
+                     params={"part": "snippet", "mine": "true"},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    r.raise_for_status()
+    it = r.json().get("items", [])
+    return [(c["id"], c["snippet"]["title"], c["snippet"].get("customUrl")) for c in it]
+
+
+def upload(tok, m, privacy):
+    title = m["yt_title"][:100]
+    body = {
+        "snippet": {
+            "title": title,
+            "description": caption(m, 5000),
+            "tags": m["hashtags"] + m.get("tags", []),
+            "categoryId": "23",  # Comedy
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True,
+            "embeddable": True,
+        },
+    }
+    path = m["_dir"] / "video.mp4"
+    size = path.stat().st_size
+    r = requests.post(
+        "https://www.googleapis.com/upload/youtube/v3/videos",
+        params={"uploadType": "resumable", "part": "snippet,status"},
+        headers={"Authorization": f"Bearer {tok}",
+                 "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/mp4",
+                 "X-Upload-Content-Length": str(size)},
+        data=json.dumps(body), timeout=60)
+    if r.status_code != 200:
+        sys.exit(f"init failed {r.status_code}: {r.text[:500]}")
+    loc = r.headers["Location"]
+    with open(path, "rb") as f:
+        r = requests.put(loc, data=f, headers={"Content-Type": "video/mp4",
+                                                "Content-Length": str(size)}, timeout=600)
+    if r.status_code not in (200, 201):
+        sys.exit(f"upload failed {r.status_code}: {r.text[:500]}")
+    return r.json()
+
+
+def verify(tok, vid):
+    r = requests.get("https://www.googleapis.com/youtube/v3/videos",
+                     params={"part": "status,snippet,processingDetails", "id": vid},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    r.raise_for_status()
+    it = r.json()["items"][0]
+    return {"privacy": it["status"]["privacyStatus"],
+            "upload": it["status"].get("uploadStatus"),
+            "synthetic": it["status"].get("containsSyntheticMedia"),
+            "madeForKids": it["status"].get("madeForKids"),
+            "category": it["snippet"]["categoryId"],
+            "channel": it["snippet"]["channelTitle"]}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"])
+    ap.add_argument("--id")
+    ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--no-mark", action="store_true")
+    a = ap.parse_args()
+    tok = access_token()
+    for c in channel(tok):
+        gh_out("channel", c)
+    if a.check_only:
+        sys.exit(0)
+    m = next_item("youtube", a.id)
+    if not m:
+        gh_out("youtube", "queue empty")
+        sys.exit(0)
+    v = upload(tok, m, a.privacy)
+    url = f"https://youtube.com/shorts/{v['id']}"
+    info = verify(tok, v["id"])
+    gh_out("youtube", f"{m['id']} -> {url} {info}")
+    if not info["synthetic"]:
+        sys.exit("containsSyntheticMedia NOT set")
+    if not a.no_mark:
+        mark("youtube", m["id"], {"url": url, "privacy": a.privacy, **info})
