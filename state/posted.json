@@ -5,6 +5,12 @@
    "status": "sent",
    "url": "https://tiktok.com/@tetasaidit/video/7715811931835141384",
    "at": "2026-12-05T13:32:58Z"
+  },
+  "2_lentils": {
+   "buffer_post": "6b14928e917a597feb655cd9",
+   "status": "sent",
+   "url": "https://tiktok.com/@tetasaidit/video/7715953145746181377",
+   "at": "2026-12-05T22:40:20Z"
   }
  },
  "youtube": {
@@ -13,6 +19,17 @@
    "privacy": "unlisted->public (manual by Mohammed)",
    "channel": "تيتا قالت | Teta Said",
    "at": "2026-12-05T13:39:11Z"
+  },
+  "2_lentils": {
+   "url": "https://youtube.com/shorts/uGkXA9vG5l4",
+   "privacy": "public",
+   "thumb": 403,
+   "upload": "processed",
+   "synthetic": null,
+   "madeForKids": false,
+   "category": "23",
+   "channel": "تيتا قالت | Teta Said",
+   "at": "2026-12-05T22:39:08Z"
   }
  }
 }
