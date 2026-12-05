@@ -37,7 +37,8 @@ def org_and_channel():
 
 
 def introspect():
-    names = ["CreatePostInput", "PostInputMetaData", "ShareMode", "SchedulingType", "PostStatus"]
+    names = ["CreatePostInput", "PostInputMetaData", "ShareMode", "SchedulingType", "PostStatus",
+             "AssetInput", "AssetsInput", "VideoAssetInput", "PostInput"]
     out = {}
     q = """query($n:String!){ __type(name:$n){ name kind enumValues{name} inputFields{ name type{ name kind ofType{ name kind ofType{name kind} } } } } }"""
     for n in names:
@@ -53,7 +54,15 @@ def introspect():
     p = ROOT / "out" / "buffer_schema.json"
     p.parent.mkdir(exist_ok=True)
     p.write_text(json.dumps(out, indent=1))
-    print(json.dumps(out, indent=1)[:6000])
+    for k, v in out.items():
+        if not v:
+            print("##", k, None); continue
+        print("##", k, [e["name"] for e in (v.get("enumValues") or [])])
+        for f in v.get("inputFields") or []:
+            t, chain = f["type"], []
+            while t:
+                chain.append(t.get("name") or t["kind"]); t = t.get("ofType")
+            print("   ", f["name"], "/".join(chain))
 
 
 def upload(org, path):
