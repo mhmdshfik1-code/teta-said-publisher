@@ -17,6 +17,12 @@
    "status": "sent",
    "url": "https://tiktok.com/@tetasaidit/video/7716323905996213505",
    "at": "2026-12-06T22:44:26Z"
+  },
+  "4_bump": {
+   "buffer_post": "6b1c99ca669944ad5fa77d98",
+   "status": "sent",
+   "url": "https://tiktok.com/@tetasaidit/video/7718212900317433096",
+   "at": "2026-12-12T00:49:21Z"
   }
  },
  "youtube": {
@@ -47,6 +53,17 @@
    "category": "23",
    "channel": "تيتا قالت | Teta Said",
    "at": "2026-12-06T22:42:13Z"
+  },
+  "4_bump": {
+   "url": "https://youtube.com/shorts/xlCgdtXD40Q",
+   "privacy": "public",
+   "thumb": 403,
+   "upload": "processed",
+   "synthetic": null,
+   "madeForKids": false,
+   "category": "23",
+   "channel": "تيتا قالت | Teta Said",
+   "at": "2026-12-12T00:48:09Z"
   }
  }
 }
