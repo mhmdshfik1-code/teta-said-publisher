@@ -110,6 +110,7 @@ if __name__ == "__main__":
     ap.add_argument("--verify")
     ap.add_argument("--thumb-only", help="video id: set thumbnail for queue item --id")
     ap.add_argument("--no-mark", action="store_true")
+    ap.add_argument("--stats", action="store_true", help="write out/stats_youtube.json")
     a = ap.parse_args()
     tok = access_token()
     for c in channel(tok):
@@ -123,6 +124,20 @@ if __name__ == "__main__":
         from common import items
         m = [x for x in items() if x["id"] == a.id][0]
         print(set_thumb(tok, m, a.thumb_only)); sys.exit(0)
+    if a.stats:
+        H = {"Authorization": f"Bearer {tok}"}
+        c = requests.get("https://www.googleapis.com/youtube/v3/channels",
+                         params={"part": "statistics", "mine": "true"}, headers=H, timeout=30).json()
+        from common import load_state, ROOT
+        ids = [v["url"].rsplit("/", 1)[1] for v in load_state().get("youtube", {}).values()]
+        v = requests.get("https://www.googleapis.com/youtube/v3/videos",
+                         params={"part": "statistics,status", "id": ",".join(ids)}, headers=H, timeout=30).json()
+        out = {"at": __import__("datetime").datetime.utcnow().isoformat(timespec="seconds") + "Z",
+               "channel": [i["statistics"] for i in c.get("items", [])],
+               "videos": {i["id"]: {**i["statistics"], "privacy": i["status"]["privacyStatus"]} for i in v.get("items", [])}}
+        (ROOT / "out").mkdir(exist_ok=True)
+        (ROOT / "out" / "stats_youtube.json").write_text(json.dumps(out, indent=1) + "\n")
+        print(json.dumps(out, indent=1)); sys.exit(0)
     if a.check_only:
         sys.exit(0)
     m = next_item("youtube", a.id)

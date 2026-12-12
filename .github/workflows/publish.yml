@@ -4,7 +4,7 @@ on:
     - cron: "0 16 * * *"   # 16:00 UTC = 19:00 Kuwait
   workflow_dispatch:
     inputs:
-      platform: {description: "youtube | tiktok | all | check", default: check}
+      platform: {description: "youtube | tiktok | all | check | stats", default: check}
       id: {description: "queue item id (optional)", default: ""}
       yt_privacy: {description: "public | unlisted | private", default: unlisted}
       no_mark: {description: "true = test, don't mark as posted", default: "false"}
@@ -26,10 +26,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install requests
       - name: youtube
-        if: env.P == 'youtube' || env.P == 'all' || env.P == 'check'
+        if: env.P == 'youtube' || env.P == 'all' || env.P == 'check' || env.P == 'stats'
         working-directory: pub
         run: |
-          A=""; [ "$P" = check ] && A="--check-only"; [ -n "$ID" ] && A="$A --id $ID"
+          A=""; [ "$P" = check ] && A="--check-only"; [ "$P" = stats ] && A="--stats"; [ -n "$ID" ] && A="$A --id $ID"
           [ "${{ inputs.no_mark }}" = true ] && A="$A --no-mark"
           [ -n "${{ inputs.verify }}" ] && A="--verify ${{ inputs.verify }}"
           [ -n "${{ inputs.thumb_for }}" ] && A="--id $ID --thumb-only ${{ inputs.thumb_for }}"
@@ -44,4 +44,4 @@ jobs:
         if: always()
         run: |
           git config user.name teta-bot; git config user.email teta-bot@users.noreply.github.com
-          git add state/ out/ 2>/dev/null; git commit -m "publish: $P" && (git pull --rebase -q origin main; git push) || echo nothing
+          git add state/ out/ 2>/dev/null; git commit -m "publish: $P" && (git pull --rebase -q origin "$GITHUB_REF_NAME"; git push) || echo nothing

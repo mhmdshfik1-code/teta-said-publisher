@@ -27,8 +27,26 @@ def items():
     return out
 
 
+KW = datetime.timezone(datetime.timedelta(hours=3))  # Kuwait, UTC+3
+
+
+def posted_today(st, platform):
+    """True if this platform already got a post on today's Kuwait date.
+    Cron fires hours late, so one late run + the next run can land in the same day;
+    this keeps 1 post/day and keeps the queue from draining twice as fast."""
+    today = datetime.datetime.now(KW).date()
+    for v in st.get(platform, {}).values():
+        at = v.get("at")
+        if at and datetime.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(KW).date() == today:
+            return True
+    return False
+
+
 def next_item(platform, only_id=None):
     st = load_state()
+    if not only_id and posted_today(st, platform):
+        print(f"skip {platform}: already posted today (Kuwait)")
+        return None
     for m in items():
         if only_id and m["id"] != only_id:
             continue
