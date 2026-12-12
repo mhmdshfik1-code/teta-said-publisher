@@ -1,0 +1,102 @@
+{
+ "id": "week2",
+ "kind": "compilation",
+ "date": "2026-12-25",
+ "episodes": [
+  "11_soup",
+  "12_carpenter",
+  "13_clap",
+  "14_blanket",
+  "15_bird",
+  "16_sun",
+  "17_ladle"
+ ],
+ "review_passed": true,
+ "review_score": "11/11",
+ "yt_title": "سبع أمثال مصرية بالحرف 😂 | Kevin took 7 Arabic proverbs literally · Week 2",
+ "description": "تيتا بتقول المثل، وكيفن بياخده بالحرف 😂 تجميعة الأسبوع 2: 7 أمثال مصرية في 4 دقايق.\nTeta says the proverb, Kevin takes it literally. Week 2: 7 Arabic proverbs, plus brand-new Teta & Kevin moments between them.\n\nChapters\n0:00 Intro: Teta & Kevin\n0:12 اللي يتلسع من الشوربة ينفخ في الزبادي · Once bitten, twice shy.\n0:38 باب النجار مخلع · The cobbler's children go barefoot.\n1:10 إيد لوحدها ماتسقفش · Many hands make light work.\n1:42 على قد لحافك مد رجليك · Live within your means.\n2:12 عصفور في الإيد ولا عشرة على الشجرة · A bird in the hand is worth two in the bush.\n2:45 الشمس ماتتغطاش بغربال · The truth will come out.\n3:17 اللي في القدر تطلعه المغرفة · True colors always come out.\n3:50 Which one got you?\n\nThe proverbs\n• اللي يتلسع من الشوربة ينفخ في الزبادي\n  “He who got burned by soup blows on the yogurt.” → Once bitten, twice shy.\n• باب النجار مخلع\n  “The carpenter's door is broken.” → The cobbler's children go barefoot.\n• إيد لوحدها ماتسقفش\n  “One hand alone can't clap.” → Many hands make light work.\n• على قد لحافك مد رجليك\n  “Stretch your legs as far as your blanket.” → Live within your means.\n• عصفور في الإيد ولا عشرة على الشجرة\n  “A bird in the hand, not ten on the tree.” → A bird in the hand is worth two in the bush.\n• الشمس ماتتغطاش بغربال\n  “The sun can't be covered with a sieve.” → The truth will come out.\n• اللي في القدر تطلعه المغرفة\n  “What's in the pot, the ladle brings out.” → True colors always come out.\n\nNew proverb every day: subscribe to Teta Said.\n\nAI-generated · Made with AI (visuals & voices)\n#tetasaid #arabicproverbs #امثال_شعبية #امثال #proverbs #comedy",
+ "hashtags": [
+  "tetasaid",
+  "arabicproverbs",
+  "امثال_شعبية",
+  "امثال",
+  "proverbs",
+  "funny",
+  "comedy"
+ ],
+ "tags": [
+  "Teta Said",
+  "Arabic proverbs",
+  "Egyptian proverbs",
+  "proverbs literally",
+  "compilation"
+ ],
+ "review": [
+  {
+   "check": "duration 3-5 min",
+   "ok": true,
+   "detail": "246.1s",
+   "hard": false
+  },
+  {
+   "check": "1920x1080 @30fps",
+   "ok": true,
+   "detail": "1920x1080 30/1",
+   "hard": false
+  },
+  {
+   "check": "loudness -16..-12 LUFS",
+   "ok": true,
+   "detail": "-15.1 LUFS",
+   "hard": false
+  },
+  {
+   "check": "no dead air >2s",
+   "ok": true,
+   "detail": "ok",
+   "hard": false
+  },
+  {
+   "check": "sfx whitelist only, no music",
+   "ok": true,
+   "detail": "10 sfx ok",
+   "hard": true
+  },
+  {
+   "check": "content filter on new lines",
+   "ok": true,
+   "detail": "clean",
+   "hard": true
+  },
+  {
+   "check": "every episode passed its own review",
+   "ok": true,
+   "detail": "7 ok",
+   "hard": true
+  },
+  {
+   "check": "AI-generated on every frame of new bits + Made with AI in outro (episode frames carry their own)",
+   "ok": true,
+   "detail": "ok",
+   "hard": true
+  },
+  {
+   "check": "captions for every spoken word in new bits",
+   "ok": true,
+   "detail": "ok",
+   "hard": false
+  },
+  {
+   "check": "no JS errors",
+   "ok": true,
+   "detail": "ok",
+   "hard": false
+  },
+  {
+   "check": "new material share",
+   "ok": true,
+   "detail": "75s of 246s = 31%",
+   "hard": false
+  }
+ ]
+}

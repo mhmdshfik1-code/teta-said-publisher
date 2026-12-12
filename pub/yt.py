@@ -2,7 +2,7 @@
 Docs: https://developers.google.com/youtube/v3/docs/videos/insert (checked 2026-12-05)
 Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN"""
 import os, sys, json, argparse, requests
-from common import next_item, mark, caption, gh_out
+from common import next_item, next_long, mark, caption, gh_out
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 
@@ -27,12 +27,12 @@ def channel(tok):
     return [(c["id"], c["snippet"]["title"], c["snippet"].get("customUrl")) for c in it]
 
 
-def upload(tok, m, privacy):
+def upload(tok, m, privacy, long=False):
     title = m["yt_title"][:100]
     body = {
         "snippet": {
             "title": title,
-            "description": caption(m, 5000),
+            "description": m["description"][:5000] if long else caption(m, 5000),
             "tags": m["hashtags"] + m.get("tags", []),
             "categoryId": "23",  # Comedy
             "defaultLanguage": "en",
@@ -46,7 +46,7 @@ def upload(tok, m, privacy):
         },
     }
     path = m["_dir"] / "video_tiktok.mp4"  # thumbnail as first frame (fallback cover until custom thumbs allowed)
-    if not path.exists():
+    if long or not path.exists():
         path = m["_dir"] / "video.mp4"
     size = path.stat().st_size
     r = requests.post(
@@ -111,6 +111,7 @@ if __name__ == "__main__":
     ap.add_argument("--thumb-only", help="video id: set thumbnail for queue item --id")
     ap.add_argument("--no-mark", action="store_true")
     ap.add_argument("--stats", action="store_true", help="write out/stats_youtube.json")
+    ap.add_argument("--long", action="store_true", help="weekly 16:9 compilation from queue_long/")
     a = ap.parse_args()
     tok = access_token()
     for c in channel(tok):
@@ -129,7 +130,8 @@ if __name__ == "__main__":
         c = requests.get("https://www.googleapis.com/youtube/v3/channels",
                          params={"part": "statistics", "mine": "true"}, headers=H, timeout=30).json()
         from common import load_state, ROOT
-        ids = [v["url"].rsplit("/", 1)[1] for v in load_state().get("youtube", {}).values()]
+        st = load_state()
+        ids = [v["url"].rsplit("/", 1)[1] for k in ("youtube", "youtube_long") for v in st.get(k, {}).values()]
         v = requests.get("https://www.googleapis.com/youtube/v3/videos",
                          params={"part": "statistics,status", "id": ",".join(ids)}, headers=H, timeout=30).json()
         out = {"at": __import__("datetime").datetime.utcnow().isoformat(timespec="seconds") + "Z",
@@ -139,6 +141,19 @@ if __name__ == "__main__":
         (ROOT / "out" / "stats_youtube.json").write_text(json.dumps(out, indent=1) + "\n")
         print(json.dumps(out, indent=1)); sys.exit(0)
     if a.check_only:
+        sys.exit(0)
+    if a.long:
+        m = next_long()
+        if not m:
+            gh_out("youtube long", "nothing due"); sys.exit(0)
+        v = upload(tok, m, a.privacy, long=True)
+        url = f"https://youtu.be/{v['id']}"
+        tcode, tmsg = set_thumb(tok, m, v["id"])
+        gh_out("youtube long thumbnail", f"{tcode} {tmsg}")
+        info = verify(tok, v["id"])
+        gh_out("youtube long", f"{m['id']} -> {url} {info}")
+        if not a.no_mark:
+            mark("youtube_long", m["id"], {"url": url, "privacy": a.privacy, "thumb": tcode, **info})
         sys.exit(0)
     m = next_item("youtube", a.id)
     if not m:
