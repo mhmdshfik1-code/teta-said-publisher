@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(../fonts/fontsource-baloo-2/package/files/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:B6;src:url(../fonts/fontsource-baloo-2/package/files/baloo-2-latin-700-normal.woff2)}
+@font-face{font-family:C;src:url(../fonts/fontsource-cairo/package/files/cairo-arabic-800-normal.woff2)}
+@font-face{font-family:BN;src:url(../fonts/fontsource-bebas-neue/package/files/bebas-neue-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;font-family:B6;color:#13293D;background:radial-gradient(circle at 50% 40%,#FFF6E6 0,#F4E9D8 55%,#E9D6B8 100%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#13293D14 3px,transparent 3px);background-size:48px 48px}
+.abs{position:absolute}
+#hole{left:648px;top:0;width:624px;height:1080px;background:#13293D}
+#logo{left:44px;top:30px;font-family:B;font-size:50px}#logo span{color:#E36414}
+#ai{right:40px;top:36px;font-family:B6;font-size:30px;color:#13293Dcc;background:#ffffffcc;padding:4px 16px;border-radius:12px}
+#L{left:40px;width:570px;top:300px;text-align:center}
+.n{font-family:BN;font-size:60px;letter-spacing:6px;color:#E36414}
+.ar{font-family:C;font-size:54px;direction:rtl;line-height:1.45;margin-top:18px;background:#fff;border:7px solid #13293D;border-radius:36px;box-shadow:0 10px 0 #13293D;padding:14px 22px}
+.dotsrow{margin-top:44px}.dotsrow i{display:inline-block;width:30px;height:30px;border-radius:50%;border:5px solid #13293D;margin:0 8px;background:#fff}.dotsrow i.on{background:#E36414}
+#R{left:1320px;width:560px;top:200px;height:700px}
+.th{left:1360px;top:120px;width:470px;font-family:B;font-size:46px;line-height:1.05;text-align:center;background:#fff;border:7px solid #13293D;border-radius:40px;box-shadow:0 10px 0 #13293D;padding:20px}
+#handle{right:44px;bottom:28px;font-family:B,C;font-size:30px;color:#13293Daa}
+</style><script src="../chars.js"></script></head><body><div class="dots"></div>
+<div id="hole" class="abs"></div>
+<div id="logo" class="abs">Teta <span>Said</span></div><div id="ai" class="abs">AI-generated</div><div id="handle" class="abs">@tetasaidit</div>
+<div id="L" class="abs"></div><div class="abs th" id="th"></div><div id="R" class="abs"></div>
+<script>
+function render(o){
+ document.getElementById('L').innerHTML='<div class="n">PROVERB '+o.i+' OF '+o.n+'</div><div class="ar">'+o.ar+'</div><div class="dotsrow">'+Array.from({length:o.n},(_,k)=>'<i class="'+(k<o.i?'on':'')+'"></i>').join('')+'</div>';
+ document.getElementById('th').innerHTML=o.thought;
+ document.getElementById('R').innerHTML='<div style="position:absolute;left:60px;top:90px;width:440px;height:643px">'+kevin({mood:o.mood||'imagine'})+'</div>';
+}
+</script></body></html>

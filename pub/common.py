@@ -3,6 +3,7 @@ import json, os, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "queue"
+QUEUE_LONG = ROOT / "queue_long"  # weekly 16:9 compilations (YouTube only)
 STATE = ROOT / "state" / "posted.json"
 DISCLOSURE = "AI-generated · Made with AI"
 
@@ -82,3 +83,31 @@ def gh_out(key, val):
         with open(p, "a") as f:
             f.write(f"- **{key}**: {val}\n")
     print(f"{key}: {val}")
+
+
+def next_long():
+    """Weekly compilation: first unposted item whose Friday date (Kuwait) has come,
+    once every episode inside it is already up on YouTube. Separate 'youtube_long' key,
+    so it never uses up the daily Short slot."""
+    st = load_state()
+    if posted_today(st, "youtube_long"):
+        print("skip long: already posted today (Kuwait)"); return None
+    if not QUEUE_LONG.exists():
+        return None
+    today = datetime.datetime.now(KW).date().isoformat()
+    for d in sorted(QUEUE_LONG.iterdir()):
+        meta = d / "post.json"
+        if not (d.is_dir() and meta.exists()):
+            continue
+        m = json.loads(meta.read_text()); m["_dir"] = d
+        if m["id"] in st.get("youtube_long", {}):
+            continue
+        if m["date"] > today:
+            print(f"long {m['id']}: waits for {m['date']} (today {today} Kuwait)"); return None
+        if not m.get("review_passed") or not (d / "thumb.jpg").exists():
+            print(f"skip long {m['id']}: review/thumb missing"); continue
+        missing = [e for e in m["episodes"] if e not in st.get("youtube", {})]
+        if missing:
+            print(f"long {m['id']}: waits, episodes not on YouTube yet: {missing}"); return None
+        return m
+    return None

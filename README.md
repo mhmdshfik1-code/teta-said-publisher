@@ -8,3 +8,8 @@ Scheduled publishing for «تيتا قالت | Teta Said». Keys live only in Gi
 - TikTok: Buffer API, AI-generated flag on, caption carries "AI-generated · Made with AI".
 - `yt-auth.yml`: one-time OAuth (step `url`, then `exchange` with the redirect URL).
 - No music in any video. Every caption has the AI disclosure line.
+
+## Weekly YouTube compilation (16:9, YouTube only)
+- `queue_long/<friday>_<id>/` = video.mp4 (1920x1080, ~4 min), thumb.jpg (1280x720), post.json (episodes, title, description with chapters, review).
+- Posted by `yt.py --long` (step "youtube weekly compilation" in publish.yml, platform `all` or `long`) on the first run on/after its Friday (Kuwait), only once every episode in it is already on YouTube. Own state key `youtube_long`, so the 1 Short/day is untouched.
+- Built with `tools/compilation/` (comp.py renders new Teta/Kevin intro + links + outro and frames each episode 16:9; make_long.py reviews and writes the queue folder). Needs the production pipeline (Kokoro, fonts, Playwright, ffmpeg).

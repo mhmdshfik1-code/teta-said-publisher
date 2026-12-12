@@ -1,0 +1,65 @@
+[
+ {"id":"week1","date":"2026-12-18","week":1,
+  "episodes":["4_bump","5_door","6_goose","7_birds","8_ears","9_diver","10_bag"],
+  "bits":{
+   "intro":{"sfx":[["ووش",0],["احم",2]],"lines":[
+     ["teta","Welcome back, habibi. This week, Kevin heard seven of my proverbs.","say","happy"],
+     ["kevin","And I took every single one literally. Proudly.","smug","happy"],
+     ["teta","Very proudly. Let's watch the damage.","side","neutral"]]},
+   "4_bump>5_door":{"sfx":[["تنهيدة",0]],"lines":[
+     ["kevin","For the record, the cake was worth it.","smug","happy"],
+     ["teta","I know. Now, the next one is about a door.","say","neutral"]]},
+   "5_door>6_goose":{"sfx":[["فاااه",0]],"lines":[
+     ["kevin","My phone is still muted. It is so peaceful.","calm","happy"],
+     ["teta","Good. Now let's talk about your father.","smug","neutral"],
+     ["kevin","Please don't call him a goose.","side","shocked"]]},
+   "6_goose>7_birds":{"sfx":[["بوب",0]],"lines":[
+     ["kevin","I told my dad. He started swimming lessons.","calm","happy"],
+     ["teta","Of course he did. Next, birds.","smug","confused"]]},
+   "7_birds>8_ears":{"sfx":[["شهقة",0]],"lines":[
+     ["kevin","I looked at my friends. Same hat, same shoes, same coffee.","calm","shocked"],
+     ["teta","Birds, habibi. Next, your ears.","smug","confused"]]},
+   "8_ears>9_diver":{"sfx":[["احم",0]],"lines":[
+     ["teta","Kevin. Kevin! Did you hear me?","say","neutral"],
+     ["kevin","Which ear are you asking?","side","happy"]]},
+   "9_diver>10_bag":{"sfx":[["تنهيدة",0]],"lines":[
+     ["kevin","I cooked the pasta again. It is still crunchy.","calm","confused"],
+     ["teta","The water knows, Kevin. Now, my bag.","smug","shocked"]]},
+   "outro":{"sfx":[["شفطة_شاي",0],["كليك",-1]],"lines":[
+     ["teta","That's the week. Seven proverbs, zero lessons learned.","smug","neutral"],
+     ["kevin","Not zero! I learned there's no snake. Probably.","side","aha"],
+     ["teta","Which one got you? Tell Kevin in the comments.","say","happy"],
+     ["narr","Subscribe to Teta Said. A new proverb every day.","smug","happy"]]}
+  }},
+ {"id":"week2","date":"2026-12-25","week":2,
+  "episodes":["11_soup","12_carpenter","13_clap","14_blanket","15_bird","16_sun","17_ladle"],
+  "bits":{
+   "intro":{"sfx":[["ووش",0],["احم",2]],"lines":[
+     ["teta","Welcome back. Another week, another seven proverbs.","say","happy"],
+     ["kevin","I've been practicing. Now I only take some of them literally.","smug","happy"],
+     ["teta","We'll see. Starting with soup.","side","neutral"]]},
+   "11_soup>12_carpenter":{"sfx":[["نفخ",0]],"lines":[
+     ["kevin","My yogurt is frozen solid. I'm being very careful.","calm","happy"],
+     ["teta","Very careful. Next, a carpenter.","smug","neutral"]]},
+   "12_carpenter>13_clap":{"sfx":[["باب",0]],"lines":[
+     ["kevin","I called the carpenter. He says his door is next week.","calm","confused"],
+     ["teta","It's always next week. Now, clap for me.","smug","neutral"]]},
+   "13_clap>14_blanket":{"sfx":[["تنهيدة",0]],"lines":[
+     ["kevin","I practiced all night. Still just waving.","calm","confused"],
+     ["teta","Then go wave at your blanket.","side","neutral"]]},
+   "14_blanket>15_bird":{"sfx":[["فاااه",0]],"lines":[
+     ["kevin","I bought a bigger blanket. My toes say thank you.","calm","happy"],
+     ["teta","And your wallet says goodbye. Next, birds again.","smug","shocked"]]},
+   "15_bird>16_sun":{"sfx":[["شهقة",0]],"lines":[
+     ["kevin","Teta, the one bird left too.","calm","shocked"],
+     ["teta","Then hold the next thing tighter. Let's talk about the sun.","say","confused"]]},
+   "16_sun>17_ladle":{"sfx":[["احم",0]],"lines":[
+     ["teta","The cake again, Kevin? Two weeks in a row?","side","neutral"],
+     ["kevin","It was a different cake. Probably. What's in the pot?","calm","happy"]]},
+   "outro":{"sfx":[["شفطة_شاي",0],["كليك",-1]],"lines":[
+     ["teta","That's the week. Seven proverbs, one sock, and too much cake.","smug","neutral"],
+     ["kevin","The sock was not mine. Probably.","side","aha"],
+     ["teta","Which one got you? Tell Kevin in the comments.","say","happy"],
+     ["narr","Subscribe to Teta Said. A new proverb every day.","smug","happy"]]}
+  }}
+]

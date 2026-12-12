@@ -4,7 +4,7 @@ on:
     - cron: "0 16 * * *"   # 16:00 UTC = 19:00 Kuwait
   workflow_dispatch:
     inputs:
-      platform: {description: "youtube | tiktok | all | check | stats", default: check}
+      platform: {description: "youtube | tiktok | long | all | check | stats", default: check}
       id: {description: "queue item id (optional)", default: ""}
       yt_privacy: {description: "public | unlisted | private", default: unlisted}
       no_mark: {description: "true = test, don't mark as posted", default: "false"}
@@ -34,6 +34,12 @@ jobs:
           [ -n "${{ inputs.verify }}" ] && A="--verify ${{ inputs.verify }}"
           [ -n "${{ inputs.thumb_for }}" ] && A="--id $ID --thumb-only ${{ inputs.thumb_for }}"
           python yt.py --privacy "${{ inputs.yt_privacy || 'public' }}" $A
+      - name: youtube weekly compilation
+        if: always() && (env.P == 'all' || env.P == 'long')
+        working-directory: pub
+        run: |
+          A=""; [ "${{ inputs.no_mark }}" = true ] && A="--no-mark"
+          python yt.py --long --privacy "${{ inputs.yt_privacy || 'public' }}" $A
       - name: tiktok
         if: always() && (env.P == 'tiktok' || env.P == 'all' || env.P == 'check' || env.P == 'buffer-schema')
         working-directory: pub
