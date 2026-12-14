@@ -1,0 +1,166 @@
+{
+ "at": "2026-12-14T21:32:37+00:00",
+ "source": "YouTube Data API v3",
+ "channels": {
+  "@ZackDFilms": {
+   "title": "Zack D. Films",
+   "subs": 30000000,
+   "videos": 4369,
+   "shorts_sampled": 20,
+   "median_views": 2674635.0,
+   "median_dur_s": 37.5,
+   "like_rate_pct": 3.5,
+   "comment_rate_pct": 0.041,
+   "posts_per_week": 44.3,
+   "post_hours_utc": [
+    22,
+    13,
+    15,
+    18,
+    20,
+    22,
+    13,
+    15,
+    18,
+    20,
+    22,
+    13,
+    15,
+    18,
+    20,
+    21,
+    13,
+    15,
+    18,
+    20
+   ],
+   "sample_titles": [
+    "He Drove A Taxi To Find His Daughter 😢",
+    "What If You Wrapped A Rope Around Earth? 🤯",
+    "The Subscriber 😨 (ask AI)",
+    "How An Egg Survived A Blowtorch 😮",
+    "How Experience Keeps You One Step Ahead 😮",
+    "Vet Worker Secretly Kept Their Cat 😣"
+   ]
+  },
+  "@CircleToonsHD": {
+   "title": "CircleToonsHD",
+   "subs": 4170000,
+   "videos": 539,
+   "shorts_sampled": 20,
+   "median_views": 4067763.5,
+   "median_dur_s": 22.0,
+   "like_rate_pct": 2.98,
+   "comment_rate_pct": 0.025,
+   "posts_per_week": 1.1,
+   "post_hours_utc": [
+    14,
+    14,
+    13,
+    14,
+    14,
+    13,
+    14,
+    13,
+    14,
+    12,
+    10,
+    14,
+    14,
+    15,
+    15,
+    15,
+    19,
+    22,
+    20,
+    15
+   ],
+   "sample_titles": [
+    "When a Character's Voice SUCKS",
+    "GTA6 Cops vs GTA5 Cops",
+    "When the Crossover is PERFECT",
+    "When Your Chair Leans Too Far",
+    "The GTA6 Realization...",
+    "When the Hero Dies Unceremoniously"
+   ]
+  },
+  "@myrkott": {
+   "error": "handle not found"
+  },
+  "@dullaamulla": {
+   "error": "handle not found"
+  },
+  "@Keemokazi": {
+   "error": "handle not found"
+  },
+  "@alanchikinchow": {
+   "title": "Alan's Universe",
+   "subs": 104000000,
+   "videos": 1859,
+   "shorts_sampled": 20,
+   "median_views": 427206.0,
+   "median_dur_s": 20.0,
+   "like_rate_pct": 1.52,
+   "comment_rate_pct": 0.044,
+   "posts_per_week": 6.7,
+   "post_hours_utc": [
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ],
+   "sample_titles": [
+    "Who Has the Best Rich Person Laugh? 🤑",
+    "The Disney Twirl ✨",
+    "I Protected a Billionaire’s Daughter",
+    "New BILLIONAIRE GIRL Episode Incoming ‼️",
+    "AU Song in Beverly Hills! ✨",
+    "AU Song in Hollywood! 🏔💗🩵"
+   ]
+  },
+  "@tetasaidit": {
+   "title": "تيتا قالت | Teta Said",
+   "subs": 0,
+   "videos": 7,
+   "shorts_sampled": 7,
+   "median_views": 69,
+   "median_dur_s": 26,
+   "like_rate_pct": 0.74,
+   "comment_rate_pct": 0.0,
+   "posts_per_week": 5.2,
+   "post_hours_utc": [
+    13,
+    22,
+    22,
+    0,
+    8,
+    6,
+    6
+   ],
+   "sample_titles": [
+    "الطيور على أشكالها تقع 🐦 \"Birds land on their own shapes\"",
+    "ابن الوز عوام 🦆 \"The son of the goose is a swimmer\"",
+    "الباب اللي يجيلك منه الريح سده واستريح 🚪 \"The door the wind comes from, close it and relax",
+    "اللي على راسه بطحة بيحسس عليها 🤕 \"He who has a bump on his head keeps touching it\"",
+    "يا داخل بين البصلة وقشرتها 🧅 \"Whoever goes between the onion and its peel...\"",
+    "اللي مايعرفش يقول عدس 🥣 \"He who doesn't know, says: lentils\""
+   ]
+  }
+ }
+}
