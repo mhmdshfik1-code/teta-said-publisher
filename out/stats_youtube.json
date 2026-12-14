@@ -1,16 +1,16 @@
 {
- "at": "2026-12-13T16:39:16Z",
+ "at": "2026-12-14T21:28:26Z",
  "channel": [
   {
-   "viewCount": "968",
+   "viewCount": "1064",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "6"
+   "videoCount": "7"
   }
  ],
  "videos": {
   "wIs63j8PRJg": {
-   "viewCount": "709",
+   "viewCount": "710",
    "likeCount": "8",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -42,7 +42,7 @@
    "privacy": "public"
   },
   "sQKf6mONnaY": {
-   "viewCount": "1",
+   "viewCount": "3",
    "likeCount": "0",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -50,7 +50,15 @@
    "privacy": "public"
   },
   "cJtUkHztlNs": {
-   "viewCount": "120",
+   "viewCount": "209",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0",
+   "privacy": "public"
+  },
+  "FDT7Omyc6oY": {
+   "viewCount": "2",
    "likeCount": "0",
    "dislikeCount": "0",
    "favoriteCount": "0",
