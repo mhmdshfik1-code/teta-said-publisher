@@ -1,0 +1,23 @@
+name: v2-measure
+# v2 only: runs on pushes to the v2 branch that touch v2/measure. Read-only API calls. Never posts.
+on:
+  push:
+    branches: ["claude/project-thread-p9r1wh"]
+    paths: ["v2/measure/**", ".github/workflows/v2-measure.yml"]
+permissions: {contents: write}
+concurrency: {group: v2-measure, cancel-in-progress: false}
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - run: python v2/measure/scopes.py || true
+      - run: python v2/measure/bench.py
+      - run: |
+          git config user.name teta-bot; git config user.email teta-bot@users.noreply.github.com
+          git add v2/out/ && git commit -m "v2: measure" && git push || echo nothing
