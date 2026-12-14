@@ -1,9 +1,10 @@
 {
- "at": "2026-12-14T21:32:37+00:00",
+ "at": "2026-12-14T21:33:30+00:00",
  "source": "YouTube Data API v3",
  "channels": {
   "@ZackDFilms": {
    "title": "Zack D. Films",
+   "handle": "@zackdfilms",
    "subs": 30000000,
    "videos": 4369,
    "shorts_sampled": 20,
@@ -45,6 +46,7 @@
   },
   "@CircleToonsHD": {
    "title": "CircleToonsHD",
+   "handle": "@circletoonshd",
    "subs": 4170000,
    "videos": 539,
    "shorts_sampled": 20,
@@ -84,21 +86,13 @@
     "When the Hero Dies Unceremoniously"
    ]
   },
-  "@myrkott": {
-   "error": "handle not found"
-  },
-  "@dullaamulla": {
-   "error": "handle not found"
-  },
-  "@Keemokazi": {
-   "error": "handle not found"
-  },
   "@alanchikinchow": {
    "title": "Alan's Universe",
+   "handle": "@alanchikinchow",
    "subs": 104000000,
    "videos": 1859,
    "shorts_sampled": 20,
-   "median_views": 427206.0,
+   "median_views": 427252.0,
    "median_dur_s": 20.0,
    "like_rate_pct": 1.52,
    "comment_rate_pct": 0.044,
@@ -134,8 +128,165 @@
     "AU Song in Hollywood! 🏔💗🩵"
    ]
   },
+  "q:Masameer Myrkott": {
+   "title": "myrkott ",
+   "handle": "@myrkott_studio",
+   "subs": 2840000,
+   "videos": 295,
+   "shorts_sampled": 20,
+   "median_views": 460454.0,
+   "median_dur_s": 91.0,
+   "like_rate_pct": 2.06,
+   "comment_rate_pct": 0.025,
+   "posts_per_week": 0.1,
+   "post_hours_utc": [
+    16,
+    9,
+    16,
+    15,
+    13,
+    12,
+    14,
+    15,
+    21,
+    15,
+    12,
+    9,
+    16,
+    23,
+    13,
+    16,
+    19,
+    15,
+    11,
+    19
+   ],
+   "sample_titles": [
+    "‎التريلر الرسمي | فيلم ليل نهار للمخرج عبدالعزيز المزيني",
+    "تشويقة #ليل_نهار !",
+    "الإعلان الرسمي لفيلم \"راس براس\"",
+    "قهوة مختصة ياريجيل  #محافظة_مسامير الموسم الثاني",
+    "مانع وجفير - #محافظة_مسامير الموسم الثاني",
+    "كريشوس - #محافظة_مسامير  الموسم الثاني"
+   ]
+  },
+  "q:Dulla Mulla": {
+   "title": "Dulla Mulla",
+   "handle": "@dullamulla",
+   "subs": 1670000,
+   "videos": 330,
+   "shorts_sampled": 20,
+   "median_views": 645612.0,
+   "median_dur_s": 60.0,
+   "like_rate_pct": 1.88,
+   "comment_rate_pct": 0.086,
+   "posts_per_week": 0.2,
+   "post_hours_utc": [
+    18,
+    18,
+    18,
+    16,
+    19,
+    18,
+    19,
+    18,
+    18,
+    16,
+    21,
+    17,
+    21,
+    18,
+    18,
+    17,
+    18,
+    18,
+    19,
+    18
+   ],
+   "sample_titles": [
+    "Yemen’s John Cena 😂",
+    "Anti-Muslim Jake Lang was trying to burn the Quran!",
+    "Eid Mubarak 🐑😂 عيد مبارك",
+    "Converting Uncle Sam to Islam 😂🤦‍♂️",
+    "I cant Believe This Happened!",
+    "Fundraising in Ramadan 🌙 😂"
+   ]
+  },
+  "q:Keemokazi": {
+   "title": "KEEMOKAZI",
+   "handle": "@keemokaziofficial",
+   "subs": 12700000,
+   "videos": 2723,
+   "shorts_sampled": 20,
+   "median_views": 336578.5,
+   "median_dur_s": 28.0,
+   "like_rate_pct": 1.87,
+   "comment_rate_pct": 0.015,
+   "posts_per_week": 7.4,
+   "post_hours_utc": [
+    0,
+    4,
+    23,
+    23,
+    23,
+    4,
+    0,
+    23,
+    5,
+    23,
+    23,
+    0,
+    4,
+    23,
+    23,
+    4,
+    23,
+    23,
+    23,
+    4
+   ],
+   "sample_titles": [
+    "She’s never cooking for us again 😂",
+    "This is the only way she can carry me 😂",
+    "Never disrespect an arab mom’s cooking 😂",
+    "I caught my mom crying 😂",
+    "Can my sister guess the burger blindfolded? 😂",
+    "I sold my mom’s $1,000 shoes for $50 😂"
+   ]
+  },
+  "q:Hayla Ghazal": {
+   "title": "Hayla TV",
+   "handle": "@haylatv",
+   "subs": 8950000,
+   "videos": 344,
+   "shorts_sampled": 8,
+   "median_views": 1527304.5,
+   "median_dur_s": 137.5,
+   "like_rate_pct": 6.0,
+   "comment_rate_pct": 1.418,
+   "posts_per_week": 0.0,
+   "post_hours_utc": [
+    13,
+    13,
+    17,
+    11,
+    16,
+    14,
+    15,
+    14
+   ],
+   "sample_titles": [
+    "سعيدة بهذا القرار... | Happy with this Decision",
+    "عندي خبر... | I Have News",
+    "خبر تعاوني مع حملة فيريفايد التابعة لمنظمة الأمم المتحدة ✨",
+    "رجعت هيلا تي في؟ | Hayla TV is back?",
+    "الفيديو الأخير، وداعاً | My Last Video, Goodbye - Hayla TV",
+    "عقرب على رأسي! شوفوا شو صار! | SCORPION ON MY HEAD!"
+   ]
+  },
   "@tetasaidit": {
    "title": "تيتا قالت | Teta Said",
+   "handle": "@tetasaidit",
    "subs": 0,
    "videos": 7,
    "shorts_sampled": 7,
