@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T21:33:30+00:00",
+ "at": "2026-12-14T21:39:50+00:00",
  "scopes": "https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.upload",
  "analytics_status": 403,
  "analytics": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"YouTube Analytics API has not been used in project 1042791323123 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1042791323123 then retry. If you enabled th"
