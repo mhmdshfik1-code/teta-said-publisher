@@ -1,0 +1,23 @@
+[
+ {"id": "v2_bump", "from": "4_bump", "ar": "اللي على راسه بطحة بيحسس عليها", "bank_status": "ok", "layout": "v2-cold",
+  "cold_open": "It wasn't me.", "cold_visual": "Kevin, face covered in cream, empty cake plate",
+  "literal": "He who has a bump on his head keeps touching it.", "hl": "bump",
+  "scene_kind": "drawn", "scene_brief": "giant bump grows on Kevin's head (scale 1->3, shake); he pats it nonstop",
+  "kevin": "What bump? There's no bump.", "punch": "Okay. The cake was amazing.", "punch_pattern": "callback",
+  "meaning": "The guilty one gives himself away.", "equiv": "A guilty conscience needs no accuser.",
+  "title": "When you ate the last slice 🍰 | اللي على راسه بطحة"},
+ {"id": "v2_door", "from": "5_door", "ar": "الباب اللي يجيلك منه الريح سده واستريح", "bank_status": "ok", "layout": "v2-cold",
+  "cold_open": "BZZT x47. 3:00 AM.", "cold_visual": "phone buzzing across the bed, notification counter flying up",
+  "literal": "The door the wind comes from, close it and relax.", "hl": "door",
+  "scene_kind": "drawn", "scene_brief": "storm wind blows out of the phone; Kevin wrestles a tiny door shut on the screen",
+  "kevin": "Close the door? Teta, it's a phone.", "punch": "Muted. I can hear birds.", "punch_pattern": "relief",
+  "meaning": "If something keeps bringing trouble, cut it off.", "equiv": "Nip it in the bud.",
+  "title": "The 3AM group chat 📱 | الباب اللي يجيلك منه الريح"},
+ {"id": "v2_birds", "from": "7_birds", "ar": "الطيور على أشكالها تقع", "bank_status": "ok", "layout": "v2-cold",
+  "cold_open": "Three Kevins. One sweater.", "cold_visual": "three identical Kevins in yellow sweaters walk in, in step",
+  "literal": "Birds land on their own shapes.", "hl": "shapes",
+  "scene_kind": "drawn", "scene_brief": "birds land on matching triangle/square/circle perches; one yellow bird lands on Kevin",
+  "kevin": "Shapes? We're not birds.", "punch": "Teta… did you just call my friends pigeons?", "punch_pattern": "insult-misfire",
+  "meaning": "People pick friends who are like them.", "equiv": "Birds of a feather flock together.",
+  "title": "Your friends all dress the same 🐦 | الطيور على أشكالها تقع"}
+]

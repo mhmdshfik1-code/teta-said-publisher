@@ -1,0 +1,58 @@
+{
+ "source": "state/posted.json + out/stats_youtube.json (YouTube Data API, 2026-12-14T21:28:26Z) + GitHub Actions API",
+ "scheduled_runs": 9,
+ "scheduled_failures": 2,
+ "failure_dates": [
+  "2026-12-11T07:57:59Z",
+  "2026-12-10T06:09:19Z"
+ ],
+ "cron_hours_late": {
+  "min": -14.3,
+  "median": -9.7,
+  "max": 6.7
+ },
+ "youtube_views": {
+  "1_monkey": 710,
+  "2_lentils": 89,
+  "3_onion": 69,
+  "4_bump": 0,
+  "5_door": 3,
+  "6_goose": 209,
+  "7_birds": 2
+ },
+ "youtube_total": 1082,
+ "youtube_mean": 154.6,
+ "youtube_median": 69,
+ "monkey_share": 0.656,
+ "without_monkey_mean": 62.0,
+ "hours_since_post": {
+  "1_monkey": 223.8,
+  "2_lentils": 214.8,
+  "3_onion": 190.8,
+  "4_bump": 68.7,
+  "5_door": 61.4,
+  "6_goose": 39.2,
+  "7_birds": 15.3
+ },
+ "likes_total": 8,
+ "like_rate_pct": 0.74,
+ "subs": 0,
+ "posts": {
+  "youtube": 7,
+  "tiktok": 7,
+  "facebook": 0,
+  "instagram": 0,
+  "threads": 0
+ },
+ "queue_left": 11,
+ "v1_reviewer_scores": "9-10/10 on all 18 (post.json review_score)",
+ "posted_kuwait_hour": {
+  "1_monkey": 16,
+  "2_lentils": 1,
+  "3_onion": 1,
+  "4_bump": 3,
+  "5_door": 11,
+  "6_goose": 9,
+  "7_birds": 9
+ }
+}

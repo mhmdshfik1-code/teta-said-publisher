@@ -1,0 +1,383 @@
+{
+ "1_monkey": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 26.7,
+   "gag_at": 8.3,
+   "card_at": 16.3,
+   "motion_1s": 0.95,
+   "events": 9,
+   "max_gap": 8.4
+  }
+ },
+ "2_lentils": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 24.5,
+   "gag_at": 7.2,
+   "card_at": 14.3,
+   "motion_1s": 0.96,
+   "events": 10,
+   "max_gap": 6.7
+  }
+ },
+ "3_onion": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 28.2,
+   "gag_at": 9.2,
+   "card_at": 16.9,
+   "motion_1s": 0.88,
+   "events": 10,
+   "max_gap": 7.8
+  }
+ },
+ "4_bump": {
+  "score": 3,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 27.4,
+   "gag_at": 8.3,
+   "card_at": 16.6,
+   "motion_1s": 0.9,
+   "events": 9,
+   "max_gap": 8.3
+  }
+ },
+ "5_door": {
+  "score": 1,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 24.8,
+   "gag_at": 7.5,
+   "card_at": 15.0,
+   "motion_1s": 0.94,
+   "events": 11,
+   "max_gap": 7.0
+  }
+ },
+ "6_goose": {
+  "score": 1,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 25.3,
+   "gag_at": 8.2,
+   "card_at": 16.0,
+   "motion_1s": 0.82,
+   "events": 10,
+   "max_gap": 7.3
+  }
+ },
+ "7_birds": {
+  "score": 3,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 24.8,
+   "gag_at": 7.1,
+   "card_at": 15.0,
+   "motion_1s": 0.85,
+   "events": 9,
+   "max_gap": 7.4
+  }
+ },
+ "8_ears": {
+  "score": 1,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 25.2,
+   "gag_at": 8.8,
+   "card_at": 16.7,
+   "motion_1s": 0.86,
+   "events": 10,
+   "max_gap": 7.6
+  }
+ },
+ "9_diver": {
+  "score": 1,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 25.3,
+   "gag_at": 8.0,
+   "card_at": 15.3,
+   "motion_1s": 0.88,
+   "events": 11,
+   "max_gap": 7.0
+  }
+ },
+ "10_bag": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 27.9,
+   "gag_at": 10.4,
+   "card_at": 17.8,
+   "motion_1s": 0.9,
+   "events": 10,
+   "max_gap": 10.4
+  }
+ },
+ "11_soup": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 28.5,
+   "gag_at": 10.1,
+   "card_at": 18.1,
+   "motion_1s": 0.92,
+   "events": 10,
+   "max_gap": 7.6
+  }
+ },
+ "12_carpenter": {
+  "score": 3,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 27.3,
+   "gag_at": 9.1,
+   "card_at": 16.7,
+   "motion_1s": 0.83,
+   "events": 12,
+   "max_gap": 9.1
+  }
+ },
+ "13_clap": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 27.1,
+   "gag_at": 9.0,
+   "card_at": 17.1,
+   "motion_1s": 0.86,
+   "events": 9,
+   "max_gap": 9.0
+  }
+ },
+ "14_blanket": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 26.7,
+   "gag_at": 8.9,
+   "card_at": 17.0,
+   "motion_1s": 0.88,
+   "events": 9,
+   "max_gap": 9.0
+  }
+ },
+ "15_bird": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 27.9,
+   "gag_at": 9.3,
+   "card_at": 16.8,
+   "motion_1s": 0.95,
+   "events": 9,
+   "max_gap": 9.3
+  }
+ },
+ "16_sun": {
+  "score": 2,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 28.0,
+   "gag_at": 9.8,
+   "card_at": 18.4,
+   "motion_1s": 0.9,
+   "events": 12,
+   "max_gap": 8.1
+  }
+ },
+ "17_ladle": {
+  "score": 1,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 27.5,
+   "gag_at": 9.5,
+   "card_at": 16.9,
+   "motion_1s": 0.95,
+   "events": 10,
+   "max_gap": 7.1
+  }
+ },
+ "18_customs": {
+  "score": 1,
+  "passed": false,
+  "fails": [
+   "hook: literal picture on screen <= 3.0s",
+   "picture moving in second 1",
+   "visual event at least every 3.5s",
+   "meaning+outro <= 25% of runtime",
+   "cold open <= 9 words, no exposition",
+   "punch: proven pattern or callback, <= 10 words",
+   "not a copy of last 5 layouts/timings",
+   "literal scene is a drawn v2 scene (not emoji in a bubble)"
+  ],
+  "beats": {
+   "dur": 27.6,
+   "gag_at": 9.1,
+   "card_at": 17.8,
+   "motion_1s": 0.91,
+   "events": 13,
+   "max_gap": 8.1
+  }
+ }
+}

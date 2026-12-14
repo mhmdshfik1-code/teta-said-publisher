@@ -1,0 +1,17 @@
+{
+ "worst": {
+  "views_30d": 2700,
+  "followers_30d": 5,
+  "ypp_progress_pct": 0.01
+ },
+ "mid": {
+  "views_30d": 36590,
+  "followers_30d": 146,
+  "ypp_progress_pct": 0.04
+ },
+ "best": {
+  "views_30d": 350240,
+  "followers_30d": 2101,
+  "ypp_progress_pct": 0.15
+ }
+}

@@ -1,0 +1,325 @@
+[
+ {
+  "id": "1_monkey",
+  "ar": "القرد في عين أمه غزال",
+  "bank_status": "ok",
+  "setup": "Kevin shows Teta his new puppy. It is not a cute puppy.",
+  "setup_props": [
+   "1f4f1",
+   "1f436"
+  ],
+  "literal": "The monkey, in his mother's eyes, is a gazelle.",
+  "hl": "gazelle",
+  "kevin": "Wait. Whose mother? Which monkey?",
+  "punch": "Teta. Did you just call my dog a monkey?",
+  "punch_by": "kevin",
+  "punch_sfx": "احم",
+  "meaning": "Meaning: we all think what we love is perfect.",
+  "equiv": "Beauty is in the eye of the beholder.",
+  "scene": "monkey"
+ },
+ {
+  "id": "2_lentils",
+  "ar": "اللي مايعرفش يقول عدس",
+  "bank_status": "ok",
+  "setup": "Kevin heard the neighbors moved out because they won the lottery.",
+  "setup_props": [
+   "1f4f1"
+  ],
+  "literal": "He who doesn't know, says: lentils.",
+  "hl": "lentils",
+  "kevin": "Lentils? They won... lentils?",
+  "punch": "Honestly? Good for them.",
+  "punch_by": "kevin",
+  "punch_sfx": "تنهيدة",
+  "meaning": "Meaning: people who don't know the story will make one up anyway.",
+  "equiv": "Jumping to conclusions.",
+  "scene": "lentils"
+ },
+ {
+  "id": "3_onion",
+  "ar": "يا داخل بين البصلة وقشرتها ما ينوبك إلا صنتها",
+  "bank_status": "ok",
+  "setup": "Kevin's two best friends are fighting. Kevin wants to help.",
+  "setup_props": [],
+  "literal": "Whoever goes between the onion and its peel gets nothing but its smell.",
+  "hl": "smell",
+  "kevin": "So I just... walk into the onion?",
+  "punch": "Teta, why do I smell like onion now?",
+  "punch_by": "kevin",
+  "punch_sfx": "شهقة",
+  "meaning": "Meaning: never get in the middle of a fight between two close people.",
+  "equiv": "Never come between a husband and wife.",
+  "scene": "onion"
+ },
+ {
+  "id": "4_bump",
+  "ar": "اللي على راسه بطحة بيحسس عليها",
+  "setup": "Someone ate Teta's last piece of cake. Kevin says: not me!",
+  "setup_props": [
+   "1f35e"
+  ],
+  "literal": "He who has a bump on his head keeps touching it.",
+  "hl": "bump",
+  "kevin": "A bump? Who has a bump? I don't have a bump.",
+  "punch": "Okay, it was me. The cake was amazing.",
+  "punch_by": "kevin",
+  "punch_sfx": "احم",
+  "meaning": "Meaning: the guilty one always gives himself away.",
+  "equiv": "A guilty conscience needs no accuser.",
+  "scene": "bump",
+  "bank_status": "ok"
+ },
+ {
+  "id": "5_door",
+  "ar": "الباب اللي يجيلك منه الريح سده واستريح",
+  "setup": "Kevin's group chat keeps buzzing at three in the morning.",
+  "setup_props": [
+   "1f4f1"
+  ],
+  "literal": "The door the wind comes from, close it and relax.",
+  "hl": "close it",
+  "kevin": "Close the door? Teta, it's a phone.",
+  "punch": "I muted it. I feel amazing.",
+  "punch_by": "kevin",
+  "punch_sfx": "تنهيدة",
+  "meaning": "Meaning: if something keeps bringing you trouble, cut it off.",
+  "equiv": "Nip it in the bud.",
+  "scene": "door",
+  "bank_status": "ok"
+ },
+ {
+  "id": "6_goose",
+  "ar": "ابن الوز عوام",
+  "setup": "Kevin's dad is a chef. Kevin just made his first perfect omelette.",
+  "setup_props": [],
+  "literal": "The son of the goose is a swimmer.",
+  "hl": "swimmer",
+  "kevin": "A goose? My dad is a goose?",
+  "punch": "Teta, I'm telling him you called him a goose.",
+  "punch_by": "kevin",
+  "punch_sfx": "شهقة",
+  "meaning": "Meaning: kids take after their parents.",
+  "equiv": "Like father, like son.",
+  "scene": "goose",
+  "bank_status": "ok"
+ },
+ {
+  "id": "7_birds",
+  "ar": "الطيور على أشكالها تقع",
+  "setup": "Kevin's new friends all wear the same yellow sweater as him.",
+  "setup_props": [],
+  "literal": "Birds land on their own shapes.",
+  "hl": "shapes",
+  "kevin": "Birds landing on shapes? Like triangles?",
+  "punch": "Wait. We really do all look the same.",
+  "punch_by": "kevin",
+  "punch_sfx": "أوووه",
+  "meaning": "Meaning: people who are alike end up together.",
+  "equiv": "Birds of a feather flock together.",
+  "scene": "birds",
+  "bank_status": "ok"
+ },
+ {
+  "id": "8_ears",
+  "ar": "ودن من طين وودن من عجين",
+  "setup": "Teta asks Kevin to take out the trash. Kevin is suddenly very busy.",
+  "setup_props": [],
+  "literal": "One ear of mud, and one ear of dough.",
+  "hl": "dough",
+  "kevin": "Mud? Dough? Teta, my ears are fine!",
+  "punch": "Fine. I heard you. I'm going.",
+  "punch_by": "kevin",
+  "punch_sfx": "تنهيدة",
+  "meaning": "Meaning: pretending you didn't hear.",
+  "equiv": "Selective hearing.",
+  "scene": "ears",
+  "bank_status": "ok"
+ },
+ {
+  "id": "9_diver",
+  "ar": "المية تكدب الغطاس",
+  "setup": "Kevin says he's the best cook on the street. Tonight, he cooks for Teta.",
+  "setup_props": [],
+  "literal": "The water proves the diver wrong.",
+  "hl": "the diver",
+  "kevin": "Water? A diver? Teta, I'm making pasta.",
+  "punch": "Why is the pasta crunchy?",
+  "punch_by": "kevin",
+  "punch_sfx": "شهقة",
+  "meaning": "Meaning: the real test shows if your words were true.",
+  "equiv": "The proof is in the pudding.",
+  "scene": "diver",
+  "bank_status": "ok"
+ },
+ {
+  "id": "10_bag",
+  "ar": "ياما في الجراب يا حاوي",
+  "setup": "Kevin lost his keys. Teta pulls out a spare key. Then a snack. Then a sewing kit.",
+  "setup_props": [
+   "1f45c"
+  ],
+  "literal": "So much is in your bag, O snake charmer.",
+  "hl": "bag",
+  "kevin": "Snake charmer? Is there a snake in there?",
+  "punch": "Teta, please tell me there's no snake.",
+  "punch_by": "kevin",
+  "punch_sfx": "شهقة",
+  "meaning": "Meaning: someone always has one more trick ready.",
+  "equiv": "What else have you got up your sleeve?",
+  "scene": "bag",
+  "bank_status": "ok"
+ },
+ {
+  "id": "11_soup",
+  "ar": "اللي يتلسع من الشوربة ينفخ في الزبادي",
+  "setup": "Kevin got one spam email last year. Now he won't open a birthday card from his own mom.",
+  "setup_props": [
+   "1f4ac",
+   "1f9c1"
+  ],
+  "literal": "He who got burned by soup blows on the yogurt.",
+  "hl": "yogurt",
+  "kevin": "Blow on yogurt? But yogurt is cold!",
+  "punch": "Okay, it's freezing now. Is it safe yet?",
+  "punch_by": "kevin",
+  "punch_sfx": "نفخ",
+  "meaning": "Meaning: once you get hurt, you get careful about everything.",
+  "equiv": "Once bitten, twice shy.",
+  "scene": "soup",
+  "bank_status": "ok"
+ },
+ {
+  "id": "12_carpenter",
+  "ar": "باب النجار مخلع",
+  "setup": "Kevin's friend fixes everyone's phone. His own phone screen? Completely cracked.",
+  "setup_props": [
+   "1f4f2",
+   "1f527"
+  ],
+  "literal": "The carpenter's door is broken.",
+  "hl": "door",
+  "kevin": "A carpenter with a broken door? He has all the tools!",
+  "punch": "So who fixes the carpenter's door?",
+  "punch_by": "kevin",
+  "punch_sfx": "خبطة",
+  "meaning": "Meaning: experts often forget to fix their own things.",
+  "equiv": "The cobbler's children go barefoot.",
+  "scene": "carpenter",
+  "bank_status": "ok"
+ },
+ {
+  "id": "13_clap",
+  "ar": "إيد لوحدها ماتسقفش",
+  "setup": "Kevin is moving a giant sofa by himself. Teta just sips her tea and watches.",
+  "setup_props": [
+   "1f6cb",
+   "1f4aa"
+  ],
+  "literal": "One hand alone can't clap.",
+  "hl": "clap",
+  "kevin": "One hand can't clap? Watch me. I can do it.",
+  "punch": "It just waves. Why does it only wave?",
+  "punch_by": "kevin",
+  "punch_sfx": "تنهيدة",
+  "meaning": "Meaning: big jobs need more than one person.",
+  "equiv": "Many hands make light work.",
+  "scene": "clap",
+  "bank_status": "ok"
+ },
+ {
+  "id": "14_blanket",
+  "ar": "على قد لحافك مد رجليك",
+  "setup": "Kevin got his very first paycheck. He wants to buy a sports car. Today.",
+  "setup_props": [
+   "1f4b5",
+   "1f3ce"
+  ],
+  "literal": "Stretch your legs as far as your blanket.",
+  "hl": "blanket",
+  "kevin": "So I need a longer blanket? Or shorter legs?",
+  "punch": "My toes are cold, Teta. Very cold.",
+  "punch_by": "kevin",
+  "punch_sfx": "شهقة",
+  "meaning": "Meaning: only spend what you can really afford.",
+  "equiv": "Live within your means.",
+  "scene": "blanket",
+  "bank_status": "ok"
+ },
+ {
+  "id": "15_bird",
+  "ar": "عصفور في الإيد ولا عشرة على الشجرة",
+  "setup": "Kevin got a good job offer today. But he wants to wait for a maybe offer next month.",
+  "setup_props": [
+   "1f4dc",
+   "1f914"
+  ],
+  "literal": "A bird in the hand, not ten on the tree.",
+  "hl": "ten",
+  "kevin": "Ten birds? Easy choice. I want the ten!",
+  "punch": "Wait. Where did all ten go?",
+  "punch_by": "kevin",
+  "punch_sfx": "ووش",
+  "meaning": "Meaning: keep the sure thing instead of chasing maybes.",
+  "equiv": "A bird in the hand is worth two in the bush.",
+  "scene": "bird",
+  "bank_status": "ok"
+ },
+ {
+  "id": "16_sun",
+  "ar": "الشمس ماتتغطاش بغربال",
+  "setup": "The last piece of cake is gone. Kevin has cream all over his face. He says it wasn't him.",
+  "setup_props": [
+   "1f370",
+   "1f60f"
+  ],
+  "literal": "The sun can't be covered with a sieve.",
+  "hl": "sieve",
+  "kevin": "A sieve? But it's full of little holes!",
+  "punch": "Okay, okay. It was me. I ate the cake.",
+  "punch_by": "kevin",
+  "punch_sfx": "احم",
+  "meaning": "Meaning: you can't hide something that is obvious.",
+  "equiv": "The truth will come out.",
+  "scene": "sun",
+  "bank_status": "ok"
+ },
+ {
+  "id": "17_ladle",
+  "ar": "اللي في القدر تطلعه المغرفة",
+  "setup": "Kevin's new friend seemed so sweet. Then the waiter brought cold fries, and wow.",
+  "setup_props": [
+   "1f962",
+   "1f62c"
+  ],
+  "literal": "What's in the pot, the ladle brings out.",
+  "hl": "ladle",
+  "kevin": "A ladle? What else is hiding in that pot?",
+  "punch": "Teta! The ladle found a sock!",
+  "punch_by": "kevin",
+  "punch_sfx": "أوووه",
+  "meaning": "Meaning: sooner or later, what's inside a person shows.",
+  "equiv": "True colors always come out.",
+  "scene": "ladle",
+  "bank_status": "ok"
+ },
+ {
+  "id": "18_customs",
+  "ar": "الكلام ماعليهوش جمرك",
+  "setup": "Kevin's friend promised him a free trip to the moon. Also a horse. Also a castle.",
+  "setup_props": [
+   "1f5e3",
+   "1f4ab"
+  ],
+  "literal": "Talk has no customs fee.",
+  "hl": "customs",
+  "kevin": "Customs? For words? Do I declare my sentences?",
+  "punch": "Nothing to declare. Just big promises.",
+  "punch_by": "kevin",
+  "punch_sfx": "تقليب_ورق",
+  "meaning": "Meaning: talking is free, so promises cost nothing.",
+  "equiv": "Talk is cheap.",
+  "scene": "customs",
+  "bank_status": "ok"
+ }
+]
