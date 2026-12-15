@@ -22,6 +22,15 @@ def load(p):
 state = load("state/posted.json")
 yt = load("out/stats_youtube.json").get("videos", {})
 tt = load("out/success/stats_tiktok.json").get("posts", {})
+import subprocess
+DUR = {}
+for d in (ROOT / "queue").glob("*_*"):
+    f = d / "video.mp4"
+    if f.exists():
+        try:
+            DUR[d.name.split("_", 1)[1]] = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout), 2)
+        except Exception:
+            pass
 rows = []
 for plat, posts in state.items():
     if plat not in ("youtube", "tiktok", "instagram", "facebook", "threads"):
@@ -39,12 +48,15 @@ for plat, posts in state.items():
                 r.update(views=int(s["viewCount"]), like=int(s.get("likeCount", 0)), comment=int(s.get("commentCount", 0)),
                          privacy=s.get("privacy"), source="YouTube Data API v3 public stats (share/save/completion not exposed)")
         if plat == "tiktok":
-            m = tt.get(ep) or {}
-            for k in ("views", "like", "comment", "share", "save", "reach"):
-                for cand in (k, k + "s", k + "Count"):
-                    for blk in [m] + [x for x in m.values() if isinstance(x, dict)]:
-                        if isinstance(blk.get(cand), (int, float)):
-                            r[k] = blk[cand]; r["source"] = "Buffer API"
+            m = {x["type"]: x["value"] for x in (tt.get(ep) or {}).get("metrics") or []}
+            if m:
+                r.update(views=m.get("views"), reach=m.get("reach"), like=m.get("reactions"), comment=m.get("comments"),
+                         share=m.get("shares"), save=m.get("saves"), avg_watch_s=m.get("averageTimeWatched"),
+                         source="Buffer API post.metrics (updated " + str((tt.get(ep) or {}).get("metricsUpdatedAt")) + ")")
+                dur = DUR.get(ep)
+                if dur and m.get("averageTimeWatched") is not None and m.get("views"):
+                    r["completion"] = round(min(1.0, m["averageTimeWatched"] / dur), 3)
+                    r["completion_note"] = f"estimate: avg watch {m['averageTimeWatched']}s / video {dur}s"
         r["in_window"] = 72 <= age_h <= 14 * 24
         rows.append(r)
 
