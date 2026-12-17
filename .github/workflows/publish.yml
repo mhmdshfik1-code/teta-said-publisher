@@ -4,7 +4,7 @@ on:
     - cron: "0 16 * * *"   # 16:00 UTC = 19:00 Kuwait
   workflow_dispatch:
     inputs:
-      platform: {description: "youtube | tiktok | long | all | check | stats", default: check}
+      platform: {description: "youtube | tiktok | facebook | instagram | threads | meta | long | all | check | stats", default: check}
       id: {description: "queue item id (optional)", default: ""}
       yt_privacy: {description: "public | unlisted | private", default: unlisted}
       no_mark: {description: "true = test, don't mark as posted", default: "false"}
@@ -20,6 +20,9 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
       P: ${{ inputs.platform || 'all' }}
       ID: ${{ inputs.id }}
     steps:
@@ -46,6 +49,17 @@ jobs:
         run: |
           A=""; [ "$P" = check ] && A="--check-only"; [ "$P" = buffer-schema ] && A="--introspect"; [ -n "$ID" ] && A="$A --id $ID"
           python buffer_tt.py $A
+      - name: facebook / instagram / threads
+        if: always() && (env.P == 'all' || env.P == 'check' || env.P == 'meta' || env.P == 'facebook' || env.P == 'instagram' || env.P == 'threads')
+        working-directory: pub
+        run: |
+          A=""; [ "$P" = check ] && A="--check-only"; [ -n "$ID" ] && A="$A --id $ID"
+          [ "${{ inputs.no_mark }}" = true ] && A="$A --no-mark"
+          rc=0
+          for p in facebook instagram threads; do
+            case "$P" in all|check|meta|$p) python meta.py $p $A || rc=1;; esac
+          done
+          exit $rc
       - name: save state
         if: always()
         run: |
