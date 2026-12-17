@@ -1,0 +1,37 @@
+name: meta-refresh
+# Instagram + Threads long-lived tokens last 60 days; refreshing gives a new 60-day token.
+# IG: GET graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token
+# Threads: GET graph.threads.net/refresh_access_token?grant_type=th_refresh_token
+# The new token is written back to the secret with GH_PAT (fine-grained PAT, this repo, Secrets: read/write).
+# The Facebook Page token (from a long-lived user token) does not expire, so it is not refreshed here.
+on:
+  schedule:
+    - cron: "0 9 1,15 * *"
+  workflow_dispatch:
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: refresh
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          rc=0
+          refresh() { # name token url grant
+            [ -z "$2" ] && { echo "$1: secret not set, skip"; return; }
+            r=$(curl -s "$3/refresh_access_token?grant_type=$4&access_token=$2")
+            n=$(echo "$r" | jq -r '.access_token // empty')
+            if [ -z "$n" ]; then echo "$1 refresh FAILED: $(echo "$r" | jq -c '.error // .')"; rc=1; return; fi
+            echo "::add-mask::$n"
+            echo "$1 refreshed, expires_in=$(echo "$r" | jq -r .expires_in)s"
+            if [ -n "$GH_TOKEN" ]; then
+              echo -n "$n" | gh secret set "$1" -R "$GITHUB_REPOSITORY" && echo "$1 secret updated" || { echo "$1 secret update FAILED"; rc=1; }
+            else
+              echo "$1: GH_PAT not set -> token refreshed but secret NOT updated"; rc=1
+            fi
+          }
+          refresh IG_TOKEN "$IG_TOKEN" https://graph.instagram.com ig_refresh_token
+          refresh THREADS_TOKEN "$THREADS_TOKEN" https://graph.threads.net th_refresh_token
+          exit $rc
