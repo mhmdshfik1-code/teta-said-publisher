@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T22:56:16+00:00",
+ "at": "2026-12-24T23:00:31+00:00",
  "source": "YouTube Data API v3",
  "rule": "views / channel median of last 20 Shorts older than 72h",
  "channels": {
@@ -7,7 +7,7 @@
    "title": "Steven He",
    "subs": 14500000,
    "sampled": 20,
-   "median_views": 257283.0
+   "median_views": 257294.0
   },
   "UCywGsTdh_qqZUYmA2Gro2CA": {
    "title": "Loic Suberville",
@@ -19,37 +19,37 @@
    "title": "KEEMOKAZI",
    "subs": 12700000,
    "sampled": 20,
-   "median_views": 357708.0
+   "median_views": 357746.0
   },
   "@dullamulla": {
    "title": "Dulla Mulla",
    "subs": 1670000,
    "sampled": 20,
-   "median_views": 652711.5
+   "median_views": 652712.0
   },
   "@myrkott_studio": {
    "title": "myrkott ",
    "subs": 2840000,
    "sampled": 20,
-   "median_views": 460974.0
+   "median_views": 460972.0
   },
   "@circletoonshd": {
    "title": "CircleToonsHD",
    "subs": 4180000,
    "sampled": 20,
-   "median_views": 3916768.0
+   "median_views": 3916795.0
   },
   "@TheOdd1sOut": {
    "title": "TheOdd1sOut",
    "subs": 20800000,
    "sampled": 20,
-   "median_views": 2628948.5
+   "median_views": 2628963.0
   },
   "@alanchikinchow": {
    "title": "Alan's Universe",
    "subs": 104000000,
    "sampled": 20,
-   "median_views": 625924.5
+   "median_views": 625953.5
   }
  },
  "dropped": {
@@ -70,7 +70,7 @@
    "comments": 5238,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 257283.0,
+   "median": 257294.0,
    "mult": 184.21
   },
   {
@@ -80,13 +80,13 @@
    "description": "",
    "published": "2026-12-21T20:00:16Z",
    "dur": 15,
-   "views": 5707475,
-   "likes": 134121,
+   "views": 5712781,
+   "likes": 134142,
    "comments": 640,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 257283.0,
-   "mult": 22.18
+   "median": 257294.0,
+   "mult": 22.2
   },
   {
    "id": "ytlsHLYvWCg",
@@ -95,8 +95,8 @@
    "description": "",
    "published": "2026-10-30T12:55:30Z",
    "dur": 65,
-   "views": 3679027,
-   "likes": 205929,
+   "views": 3679368,
+   "likes": 205950,
    "comments": 2179,
    "channel": "Loic Suberville",
    "handle": "UCywGsTdh_qqZUYmA2Gro2CA",
@@ -110,12 +110,12 @@
    "description": "#shorts #animation #cartoon #funny #comedy #Pokemon\nInfamous Swoosh ➤ @InfamousSwoosh \nKelly Jensen ➤ https://www.instagram.com/kelly_anne_art/\nClaire Anne ➤ https://instagram.com/clay.moth\nAmelia Rosenbalm ➤ https://www.instagram.com/galloame/\nRikikuniyuki_art ➤ https://www.instagram.com/rikikuniyu",
    "published": "2026-07-11T13:36:37Z",
    "dur": 51,
-   "views": 26309023,
-   "likes": 770682,
+   "views": 26309043,
+   "likes": 770685,
    "comments": 6518,
    "channel": "TheOdd1sOut",
    "handle": "@TheOdd1sOut",
-   "median": 2628948.5,
+   "median": 2628963.0,
    "mult": 10.01
   },
   {
@@ -125,12 +125,12 @@
    "description": "#shorts #animation #cartoon #funny #comedy \nKelly Jensen ➤ https://www.instagram.com/kelly_anne_art/\nClaire Anne ➤ https://instagram.com/clay.moth\nAmelia Rosenbalm ➤ https://www.instagram.com/galloame/\nRikikuniyuki_art ➤ https://www.instagram.com/rikikuniyuki_art/\nJulia Klimas ➤ https://twitter.com/",
    "published": "2026-04-18T15:01:31Z",
    "dur": 32,
-   "views": 25682419,
+   "views": 25682433,
    "likes": 281729,
    "comments": 2315,
    "channel": "TheOdd1sOut",
    "handle": "@TheOdd1sOut",
-   "median": 2628948.5,
+   "median": 2628963.0,
    "mult": 9.77
   }
  ],
@@ -142,12 +142,12 @@
    "description": "#funny #shorts",
    "published": "2025-04-01T18:45:08Z",
    "dur": 89,
-   "views": 6020532,
+   "views": 6020534,
    "likes": 115938,
    "comments": 4671,
    "channel": "Dulla Mulla",
    "handle": "@dullamulla",
-   "median": 652711.5,
+   "median": 652712.0,
    "mult": 9.22
   },
   {
@@ -157,12 +157,12 @@
    "description": "",
    "published": "2026-12-02T20:00:24Z",
    "dur": 20,
-   "views": 2191479,
+   "views": 2191481,
    "likes": 42052,
    "comments": 428,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 257283.0,
+   "median": 257294.0,
    "mult": 8.52
   },
   {
@@ -172,12 +172,12 @@
    "description": "#shorts #animation #cartoon #funny #comedy \nKelly Jensen ➤ https://www.instagram.com/kelly_anne_art/\nClaire Anne ➤ https://instagram.com/clay.moth\nAmelia Rosenbalm ➤ https://www.instagram.com/galloame/\nRikikuniyuki_art ➤ https://www.instagram.com/rikikuniyuki_art/\nJulia Klimas ➤ https://twitter.com/",
    "published": "2026-06-27T15:44:47Z",
    "dur": 76,
-   "views": 20382693,
+   "views": 20382705,
    "likes": 776558,
    "comments": 8104,
    "channel": "TheOdd1sOut",
    "handle": "@TheOdd1sOut",
-   "median": 2628948.5,
+   "median": 2628963.0,
    "mult": 7.75
   },
   {
@@ -187,12 +187,12 @@
    "description": "",
    "published": "2026-12-03T20:00:13Z",
    "dur": 17,
-   "views": 1343618,
+   "views": 1343632,
    "likes": 40026,
    "comments": 1257,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 257283.0,
+   "median": 257294.0,
    "mult": 5.22
   },
   {
@@ -202,12 +202,12 @@
    "description": "",
    "published": "2026-09-26T13:51:54Z",
    "dur": 29,
-   "views": 20294917,
-   "likes": 626659,
+   "views": 20295117,
+   "likes": 626663,
    "comments": 5143,
    "channel": "CircleToonsHD",
    "handle": "@circletoonshd",
-   "median": 3916768.0,
+   "median": 3916795.0,
    "mult": 5.18
   },
   {
@@ -218,11 +218,11 @@
    "published": "2026-10-17T10:23:19Z",
    "dur": 22,
    "views": 18158319,
-   "likes": 440085,
+   "likes": 440086,
    "comments": 4856,
    "channel": "CircleToonsHD",
    "handle": "@circletoonshd",
-   "median": 3916768.0,
+   "median": 3916795.0,
    "mult": 4.64
   },
   {
@@ -237,7 +237,7 @@
    "comments": 112,
    "channel": "KEEMOKAZI",
    "handle": "@keemokaziofficial",
-   "median": 357708.0,
+   "median": 357746.0,
    "mult": 4.54
   },
   {
@@ -247,12 +247,12 @@
    "description": "",
    "published": "2026-12-15T20:00:38Z",
    "dur": 12,
-   "views": 1115808,
-   "likes": 36734,
+   "views": 1115887,
+   "likes": 36735,
    "comments": 375,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 257283.0,
+   "median": 257294.0,
    "mult": 4.34
   },
   {
@@ -262,12 +262,12 @@
    "description": "",
    "published": "2026-12-18T14:00:11Z",
    "dur": 16,
-   "views": 2532071,
-   "likes": 25501,
+   "views": 2532431,
+   "likes": 25506,
    "comments": 465,
    "channel": "Alan's Universe",
    "handle": "@alanchikinchow",
-   "median": 625924.5,
+   "median": 625953.5,
    "mult": 4.05
   },
   {
@@ -277,12 +277,12 @@
    "description": "#shorts #animation #cartoon #funny #comedy \nKelly Jensen ➤ https://www.instagram.com/kelly_anne_art/\nClaire Anne ➤ https://instagram.com/clay.moth\nAmelia Rosenbalm ➤ https://www.instagram.com/galloame/\nRikikuniyuki_art ➤ https://www.instagram.com/rikikuniyuki_art/",
    "published": "2026-02-21T16:02:29Z",
    "dur": 33,
-   "views": 9551286,
+   "views": 9551295,
    "likes": 268529,
    "comments": 5128,
    "channel": "TheOdd1sOut",
    "handle": "@TheOdd1sOut",
-   "median": 2628948.5,
+   "median": 2628963.0,
    "mult": 3.63
   },
   {
@@ -297,7 +297,7 @@
    "comments": 2132,
    "channel": "TheOdd1sOut",
    "handle": "@TheOdd1sOut",
-   "median": 2628948.5,
+   "median": 2628963.0,
    "mult": 3.57
   },
   {
@@ -308,11 +308,11 @@
    "published": "2026-12-04T23:33:43Z",
    "dur": 13,
    "views": 1227585,
-   "likes": 25072,
+   "likes": 25073,
    "comments": 567,
    "channel": "KEEMOKAZI",
    "handle": "@keemokaziofficial",
-   "median": 357708.0,
+   "median": 357746.0,
    "mult": 3.43
   },
   {
@@ -322,12 +322,12 @@
    "description": "",
    "published": "2025-11-28T21:36:50Z",
    "dur": 31,
-   "views": 2201540,
+   "views": 2201543,
    "likes": 38816,
    "comments": 1335,
    "channel": "Dulla Mulla",
    "handle": "@dullamulla",
-   "median": 652711.5,
+   "median": 652712.0,
    "mult": 3.37
   },
   {
@@ -337,12 +337,12 @@
    "description": "",
    "published": "2026-12-09T20:00:20Z",
    "dur": 47,
-   "views": 857840,
-   "likes": 43070,
+   "views": 857866,
+   "likes": 43071,
    "comments": 341,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 257283.0,
+   "median": 257294.0,
    "mult": 3.33
   },
   {
@@ -352,12 +352,12 @@
    "description": "#arab #mom #shorts #dullamulla",
    "published": "2025-04-03T18:56:52Z",
    "dur": 32,
-   "views": 2176284,
+   "views": 2176289,
    "likes": 37464,
    "comments": 1784,
    "channel": "Dulla Mulla",
    "handle": "@dullamulla",
-   "median": 652711.5,
+   "median": 652712.0,
    "mult": 3.33
   }
  ]
