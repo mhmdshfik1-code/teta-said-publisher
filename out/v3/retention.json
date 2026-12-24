@@ -1,0 +1,170 @@
+{
+ "at": "2026-12-24T22:53:09+00:00",
+ "youtube": {},
+ "tiktok": {
+  "1_monkey": {
+   "views": 3,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 0.43,
+   "dur": 26.62,
+   "age_h": 465.3,
+   "line_at_avg": "Kevin shows Tetta his new puppy."
+  },
+  "2_lentils": {
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 3.29,
+   "dur": 24.41,
+   "age_h": 456.2,
+   "line_at_avg": "Kevin heard the neighbours moved out because they won the lottery."
+  },
+  "3_onion": {
+   "views": 372,
+   "likes": 8,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 2.25,
+   "dur": 28.18,
+   "age_h": 432.1,
+   "line_at_avg": "Kevin's two best friends are fighting."
+  },
+  "4_bump": {
+   "views": 633,
+   "likes": 22,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 2.28,
+   "dur": 27.33,
+   "age_h": 310.1,
+   "line_at_avg": "Someone ate Teta's last piece of cake."
+  },
+  "5_door": {
+   "views": 335,
+   "likes": 11,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 1.94,
+   "dur": 24.79,
+   "age_h": 302.8,
+   "line_at_avg": "Kevin's group chat keeps buzzing at three in the morning."
+  },
+  "6_goose": {
+   "views": 221,
+   "likes": 7,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 1.46,
+   "dur": 25.19,
+   "age_h": 280.5,
+   "line_at_avg": "Kevin's dad is a chef."
+  },
+  "7_birds": {
+   "views": 206,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 1.82,
+   "dur": 24.79,
+   "age_h": 256.6,
+   "line_at_avg": "Kevin's new friends all wear the same yellow sweater as him."
+  },
+  "8_ears": {
+   "views": 91,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 1.59,
+   "dur": 25.11,
+   "age_h": 226.3,
+   "line_at_avg": "Teta asks Kevin to take out the trash."
+  },
+  "9_diver": {
+   "views": 94,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 2.84,
+   "dur": 25.3,
+   "age_h": 207.2,
+   "line_at_avg": "Kevin says he's the best cook on the street."
+  },
+  "10_bag": {
+   "views": 421,
+   "likes": 13,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 2.64,
+   "dur": 27.82,
+   "age_h": 191.9,
+   "line_at_avg": "Teta pulls out a spare key."
+  },
+  "11_soup": {
+   "views": 640,
+   "likes": 17,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 2.86,
+   "dur": 28.39,
+   "age_h": 146.4,
+   "line_at_avg": "Kevin got one spam email last year."
+  },
+  "12_carpenter": {
+   "views": 175,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 2.96,
+   "dur": 27.29,
+   "age_h": 123.2,
+   "line_at_avg": "Kevin's friend fixes everyone's phone."
+  },
+  "13_clap": {
+   "views": 290,
+   "likes": 17,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 4.46,
+   "dur": 27.05,
+   "age_h": 99.0,
+   "line_at_avg": "Tetta just sips her tea and watches."
+  },
+  "14_blanket": {
+   "views": 278,
+   "likes": 6,
+   "comments": 0,
+   "shares": 1,
+   "avg_watch_s": 2.72,
+   "dur": 26.69,
+   "age_h": 72.0,
+   "line_at_avg": "Kevin got his very first paycheck."
+  },
+  "15_bird": {
+   "views": 109,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 2.78,
+   "dur": 27.84,
+   "age_h": 49.6,
+   "line_at_avg": "Kevin got a good job offer today, but he wants to wait for a maybe offer next month."
+  },
+  "16_sun": {
+   "views": 109,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "avg_watch_s": 2.83,
+   "dur": 27.95,
+   "age_h": 25.7,
+   "line_at_avg": "Kevin has cream all over his face."
+  }
+ },
+ "youtube_error": {
+  "http": 403,
+  "message": "YouTube Analytics API has not been used in project 1042791323123 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/youtubeanalytics.googleapis.com/overview?project=1042791323123 then retry. If you enabled this API recently, wait a few minutes for the acti"
+ }
+}
