@@ -1,0 +1,72 @@
+[
+ {
+  "id": "22_sea",
+  "dur": 21.6,
+  "gag_at": 0.0,
+  "card_at": 16.3,
+  "motion_1s": 5.79614268975766,
+  "events": 23,
+  "max_gap": 2.9000000000000004,
+  "layout": "v3-sea"
+ },
+ {
+  "id": "23_gravel",
+  "dur": 20.3,
+  "gag_at": 0.0,
+  "card_at": 15.5,
+  "motion_1s": 16.27429126657522,
+  "events": 34,
+  "max_gap": 2.9000000000000004,
+  "layout": "v3-table"
+ },
+ {
+  "id": "24_bath",
+  "dur": 20.3,
+  "gag_at": 1.0,
+  "card_at": 15.4,
+  "motion_1s": 5.725842692615455,
+  "events": 18,
+  "max_gap": 3.1000000000000005,
+  "layout": "v3-split"
+ },
+ {
+  "id": "25_camel",
+  "dur": 23.4,
+  "gag_at": 0.0,
+  "card_at": 17.7,
+  "motion_1s": 2.0688193015546417,
+  "events": 22,
+  "max_gap": 2.8999999999999986,
+  "layout": "v3-room"
+ },
+ {
+  "id": "26_leaky",
+  "dur": 20.5,
+  "gag_at": 2.6,
+  "card_at": 15.5,
+  "motion_1s": 4.375834119227252,
+  "events": 43,
+  "max_gap": 3.3000000000000003,
+  "layout": "v3-flood"
+ },
+ {
+  "id": "27_elder",
+  "dur": 21.5,
+  "gag_at": 1.7,
+  "card_at": 16.2,
+  "motion_1s": 3.1944962419981713,
+  "events": 20,
+  "max_gap": 2.8,
+  "layout": "v3-phone"
+ },
+ {
+  "id": "28_shore",
+  "dur": 21.1,
+  "gag_at": 0.0,
+  "card_at": 15.9,
+  "motion_1s": 1.6997331532921809,
+  "events": 35,
+  "max_gap": 2.4000000000000004,
+  "layout": "v3-beach"
+ }
+]
