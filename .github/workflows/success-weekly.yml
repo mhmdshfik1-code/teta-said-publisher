@@ -1,0 +1,36 @@
+name: success-weekly
+# «النجاح يتعاد» — read-only metrics pull + scoring. Never posts anything.
+on:
+  schedule:
+    - cron: "0 9 * * 5"   # Friday 09:00 UTC = 12:00 Kuwait (only active once on main)
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-c54s9a]
+    paths: [tools/success/**, .github/workflows/success-weekly.yml]
+permissions: {contents: write}
+concurrency: {group: repo-write, cancel-in-progress: false}
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: youtube public stats (Data API)
+        working-directory: pub
+        run: python yt.py --stats
+      - name: tiktok via buffer
+        if: always()
+        run: python tools/success/buffer_stats.py
+      - name: score
+        if: always()
+        run: python tools/success/score.py
+      - name: save
+        if: always()
+        run: |
+          git config user.name teta-bot; git config user.email teta-bot@users.noreply.github.com
+          git add out/ 2>/dev/null; git commit -m "success-weekly: stats [skip ci]" && (git pull --rebase -q origin "$GITHUB_REF_NAME"; git push) || echo nothing
