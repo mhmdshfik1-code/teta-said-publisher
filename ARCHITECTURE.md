@@ -24,4 +24,5 @@ Eight roles own every script: channel manager, scout, writer, packaging, editor,
 - `v3/صوت_المشروع.md`: voice file, read by every role first. `v3/تصليح_الأسبوع.md`: the single fix of the week + baseline. `v3/scout/<date>.md`: Thursday scout reports.
 - `.github/workflows/v3-team.yml` (Thursday 08:23 Kuwait, read-only): YouTube and TikTok stats → `tools/v3/transcribe.py` → `retention.py` → `scout.py` → `out/v3/`.
 - `retention.py` uses the YouTube Analytics curve once the API is enabled and the token carries `yt-analytics.readonly`; until then it maps TikTok's average watch second to the sentence spoken there.
+- v3 episodes (drawn scenes, from `22_sea` on): `tools/episodes_v3/` (README there), packaged by `queue3.py`, which refuses anything that failed either reviewer.
 - New episodes need both reviews: compliance (`review.py`) and quality (`v2/review/review_v2.py`, ≥ 8.5).
