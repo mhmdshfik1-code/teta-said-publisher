@@ -1,0 +1,20 @@
+[
+ {"id": "v3_sea", "ar": "اعمل الخير وارميه البحر", "bank_status": "ok", "layout": "v3-sea", "scene_kind": "drawn",
+  "cold_open": "SPLASH. There goes the cake.", "cold_visual": "frame 1: a birthday cake is already in the air, then hits the sea; Kevin waves at it",
+  "literal": "Do good, and throw it in the sea.", "hl": "sea",
+  "kevin": "I baked it. I threw it. Now what?", "punch": "Teta, the fish ate the cake. No thank-you.", "punch_pattern": "callback",
+  "meaning": "Do good. Don't wait for a thank-you.", "equiv": "Do good and forget it.",
+  "titles": ["He threw the birthday cake in the sea 🎂 | اعمل الخير وارميه البحر", "Never bake for Teta's neighbors 🌊 | اعمل الخير وارميه البحر"], "cover": "WHY, KEVIN?"},
+ {"id": "v3_gravel", "ar": "حبيبك يبلعلك الزلط", "bank_status": "ok", "layout": "v3-table", "scene_kind": "drawn",
+  "cold_open": "CRUNCH. Teta, this is a rock.", "cold_visual": "frame 1: close-up, Kevin's teeth on a stone, a full bowl of gravel with a spoon in it; he never swallows it",
+  "literal": "The one who loves you swallows gravel for you.", "hl": "gravel",
+  "kevin": "I only said I love your cooking!", "punch": "Teta, do you have a softer rock?", "punch_pattern": "callback",
+  "meaning": "People who love you overlook your faults.", "equiv": "Love is blind.",
+  "titles": ["When you say you love her cooking 🪨 | حبيبك يبلعلك الزلط", "Teta served him rocks for dinner 🥣 | حبيبك يبلعلك الزلط"], "cover": "EAT. IT."},
+ {"id": "v3_bath", "ar": "دخول الحمام مش زي خروجه", "bank_status": "ok", "layout": "v3-door", "scene_kind": "drawn",
+  "cold_open": "Help. I'm stuck in the door.", "cold_visual": "frame 1: Kevin wedged in a tiny bathhouse door, soap foam sliding down his head, legs kicking",
+  "literal": "Entering the bathhouse is not like leaving it.", "hl": "leaving",
+  "kevin": "It was a free trial! One month!", "punch": "Teta, I live in this door now.", "punch_pattern": "callback",
+  "meaning": "Easy to get into, hard to get out of.", "equiv": "Look before you leap.",
+  "titles": ["When the free trial won't let you go 🚪 | دخول الحمام مش زي خروجه", "He can't cancel. He can't leave. 🧼 | دخول الحمام مش زي خروجه"], "cover": "SEND HELP"}
+]

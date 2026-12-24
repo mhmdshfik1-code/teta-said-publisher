@@ -18,3 +18,10 @@
 6. **Report**: one line on the board status page; notify Mohammed only for a step he must do or an access problem. Fewer than 10 eligible posts or fewer than 7 publishing days → baseline only, state the first real comparison date.
 
 First run 2026-12-15: baseline only (10 eligible posts, 6 publishing days). First real comparison Friday 2026-12-18.
+
+## Team v3 (Mohammed, 2026-12-25)
+Eight roles own every script: channel manager, scout, writer, packaging, editor, independent reviewer, publisher, retention and audience analyst. Mapping, rules and cadence: `v3/TEAM.md`. It extends v2 and «النجاح يتعاد»; it replaces neither.
+- `v3/صوت_المشروع.md`: voice file, read by every role first. `v3/تصليح_الأسبوع.md`: the single fix of the week + baseline. `v3/scout/<date>.md`: Thursday scout reports.
+- `.github/workflows/v3-team.yml` (Thursday 08:23 Kuwait, read-only): YouTube and TikTok stats → `tools/v3/transcribe.py` → `retention.py` → `scout.py` → `out/v3/`.
+- `retention.py` uses the YouTube Analytics curve once the API is enabled and the token carries `yt-analytics.readonly`; until then it maps TikTok's average watch second to the sentence spoken there.
+- New episodes need both reviews: compliance (`review.py`) and quality (`v2/review/review_v2.py`, ≥ 8.5).

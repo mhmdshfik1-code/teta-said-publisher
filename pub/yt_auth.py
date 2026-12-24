@@ -6,7 +6,10 @@ import os, sys, subprocess, urllib.parse, requests
 from common import ROOT
 
 REDIRECT = "http://127.0.0.1:8080"
-SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly"
+SCOPES = " ".join("https://www.googleapis.com/auth/" + x for x in (
+    "youtube.upload", "youtube.readonly",
+    "yt-analytics.readonly",  # retention curve per second (tools/v3/retention.py)
+    "youtube.force-ssl"))     # first comment (free gift link) and comment replies
 cid = os.environ["YT_CLIENT_ID"].strip()
 out = ROOT / "out"; out.mkdir(exist_ok=True)
 
