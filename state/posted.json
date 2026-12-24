@@ -95,6 +95,12 @@
    "status": "sent",
    "url": "https://tiktok.com/@tetasaidit/video/7722609543661784372",
    "at": "2026-12-23T21:10:39Z"
+  },
+  "17_ladle": {
+   "buffer_post": "6b2d8a869b795f9a8dc6ef5a",
+   "status": "sent",
+   "url": "https://tiktok.com/@tetasaidit/video/7722981250541161749",
+   "at": "2026-12-24T21:12:45Z"
   }
  },
  "youtube": {
@@ -268,6 +274,17 @@
    "category": "23",
    "channel": "تيتا قالت | Teta Said",
    "at": "2026-12-23T21:09:26Z"
+  },
+  "17_ladle": {
+   "url": "https://youtube.com/shorts/_Q8a0vz8gro",
+   "privacy": "public",
+   "thumb": 403,
+   "upload": "processed",
+   "synthetic": null,
+   "madeForKids": false,
+   "category": "23",
+   "channel": "تيتا قالت | Teta Said",
+   "at": "2026-12-24T21:10:13Z"
   }
  },
  "youtube_long": {
@@ -281,6 +298,17 @@
    "category": "23",
    "channel": "تيتا قالت | Teta Said",
    "at": "2026-12-18T20:26:13Z"
+  },
+  "week2": {
+   "url": "https://youtu.be/ZgHDHY3L7dw",
+   "privacy": "public",
+   "thumb": 403,
+   "upload": "processed",
+   "synthetic": null,
+   "madeForKids": false,
+   "category": "23",
+   "channel": "تيتا قالت | Teta Said",
+   "at": "2026-12-24T21:11:32Z"
   }
  }
 }
