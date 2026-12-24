@@ -19,7 +19,7 @@ jobs:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests yt-dlp faster-whisper && (which ffmpeg || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg))
+      - run: pip install requests faster-whisper && (which ffmpeg || (sudo apt-get update -q && sudo apt-get install -qy ffmpeg))
       - {name: youtube public stats, working-directory: pub, run: python yt.py --stats}
       - {name: tiktok via buffer, if: always(), run: python tools/success/buffer_stats.py > /dev/null}
       - {name: transcripts, if: always(), run: python tools/v3/transcribe.py}

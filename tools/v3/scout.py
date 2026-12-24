@@ -38,7 +38,8 @@ def rank(channels, now):
 
 
 def fetch(h, get):
-    c = get("channels", part="snippet,statistics,contentDetails", forHandle=h).get("items")
+    key = "id" if h.startswith("UC") else "forHandle"
+    c = get("channels", part="snippet,statistics,contentDetails", **{key: h}).get("items")
     if not c:
         return {"error": "handle not found"}
     c = c[0]
