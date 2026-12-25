@@ -173,7 +173,7 @@
      "value": 0.43
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.900Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -241,7 +241,7 @@
      "value": 3.29
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.910Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -309,7 +309,7 @@
      "value": 2.25
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.911Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -377,7 +377,7 @@
      "value": 2.28
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.914Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -445,7 +445,7 @@
      "value": 1.94
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.921Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -513,7 +513,7 @@
      "value": 1.46
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.918Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -543,14 +543,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 2.91
+     "value": 2.9
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 206
+     "value": 207
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -581,7 +581,7 @@
      "value": 1.82
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.896Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -611,14 +611,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 2.2
+     "value": 2.17
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 91
+     "value": 92
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -649,7 +649,7 @@
      "value": 1.59
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.909Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -679,14 +679,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 2.13
+     "value": 2.11
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 94
+     "value": 95
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -717,7 +717,7 @@
      "value": 2.84
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.907Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -747,14 +747,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 3.09
+     "value": 3.08
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 421
+     "value": 422
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -785,7 +785,7 @@
      "value": 2.64
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.915Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -815,14 +815,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 2.66
+     "value": 2.65
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 640
+     "value": 642
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -843,7 +843,7 @@
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 36.98
+     "value": 37.08
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
@@ -853,7 +853,7 @@
      "value": 2.86
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.906Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -883,14 +883,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 3.43
+     "value": 3.41
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 175
+     "value": 176
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -911,17 +911,17 @@
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 11.35
+     "value": 11.62
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.96
+     "value": 3.01
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.892Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -951,14 +951,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 5.86
+     "value": 5.84
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 290
+     "value": 291
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -979,17 +979,17 @@
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 26.55
+     "value": 26.58
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 4.46
+     "value": 4.45
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.933Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -997,7 +997,7 @@
   "14_blanket": {
    "id": "6b29adf20c4260396de07e98",
    "status": "sent",
-   "externalLink": "https://tiktok.com/@tetasaidit/video/7721894293333380373",
+   "externalLink": "https://www.tiktok.com/@tetasaidit/video/7721894293333380373?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "sentAt": "2026-12-21T22:54:21.285Z",
    "metrics": [
     {
@@ -1019,14 +1019,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 2.52
+     "value": 2.51
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 278
+     "value": 279
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -1047,17 +1047,17 @@
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 15.23
+     "value": 15.45
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.72
+     "value": 2.74
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.904Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -1065,7 +1065,7 @@
   "15_bird": {
    "id": "6b2ae9040e2d6912eca8cb87",
    "status": "sent",
-   "externalLink": "https://tiktok.com/@tetasaidit/video/7722240698455461138",
+   "externalLink": "https://www.tiktok.com/@tetasaidit/video/7722240698455461138?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "sentAt": "2026-12-22T21:18:38.654Z",
    "metrics": [
     {
@@ -1087,14 +1087,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 1.83
+     "value": 1.79
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 109
+     "value": 112
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -1115,17 +1115,17 @@
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 6.42
+     "value": 7.02
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.78
+     "value": 2.99
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.902Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -1133,7 +1133,7 @@
   "16_sun": {
    "id": "6b2c38883503cc1080c9b5a0",
    "status": "sent",
-   "externalLink": "https://tiktok.com/@tetasaidit/video/7722609543661784372",
+   "externalLink": "https://www.tiktok.com/@tetasaidit/video/7722609543661784372?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "sentAt": "2026-12-23T21:10:10.437Z",
    "metrics": [
     {
@@ -1162,7 +1162,7 @@
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 109
+     "value": 182
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -1183,17 +1183,17 @@
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 6.53
+     "value": 10.65
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.83
+     "value": 2.76
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T17:24:46.278Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.913Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -1201,7 +1201,7 @@
   "17_ladle": {
    "id": "6b2d8a869b795f9a8dc6ef5a",
    "status": "sent",
-   "externalLink": "https://tiktok.com/@tetasaidit/video/7722981250541161749",
+   "externalLink": "https://www.tiktok.com/@tetasaidit/video/7722981250541161749?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
    "sentAt": "2026-12-24T21:12:16.678Z",
    "metrics": [
     {
@@ -1209,7 +1209,7 @@
      "name": "Reactions",
      "type": "reactions",
      "unit": "count",
-     "value": 0
+     "value": 2
     },
     {
      "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
@@ -1223,14 +1223,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 0
+     "value": 2.33
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 0
+     "value": 86
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -1251,17 +1251,17 @@
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 0
+     "value": 3.28
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 0
+     "value": 1.9
     }
    ],
-   "metricsUpdatedAt": "2026-12-24T21:11:34.362Z",
+   "metricsUpdatedAt": "2026-12-25T01:16:09.898Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
