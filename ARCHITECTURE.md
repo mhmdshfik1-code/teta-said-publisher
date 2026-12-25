@@ -18,6 +18,7 @@
 6. **Report**: one line on the board status page; notify Mohammed only for a step he must do or an access problem. Fewer than 10 eligible posts or fewer than 7 publishing days → baseline only, state the first real comparison date.
 
 First run 2026-12-15: baseline only (10 eligible posts, 6 publishing days). First real comparison Friday 2026-12-18.
+Scoring needs `ffprobe` for TikTok completion; `score.py` now stops with an error when it is missing (2026-12-25: the runner had none and completion was silently dropped).
 
 ## Team v3 (Mohammed, 2026-12-25)
 Eight roles own every script: channel manager, scout, writer, packaging, editor, independent reviewer, publisher, retention and audience analyst. Mapping, rules and cadence: `v3/TEAM.md`. It extends v2 and «النجاح يتعاد»; it replaces neither.

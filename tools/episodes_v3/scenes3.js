@@ -244,4 +244,96 @@ SC['28_shore']={cam:T=>[[0,540,920,1.0],[1.0,300,900,1.55],[T.teta,790,930,1.75]
    s+=pa(`M${cx-190} ${cy+118} Q${cx+100} ${cy+84} ${cx+520} ${cy+122} V${cy+190} H${cx-190}Z`,'#F3DDB0',0);
    if(b>1.4&&!p)s+=crab(lerp(-80,1250,(b-1.4)/1.9),1500-60,t)}
   return s},shake:(t,T)=>hit(t,T.beat+.55,20),accent:'#FFD29D'};
+/* ---------- 29 APPLAUSE: Teta takes a bow, Kevin claps with the hand that is not holding popcorn ---------- */
+const palm=(x,y,r,s=1,f=PAL.skinK)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,[-27,-9,9,27].map((q,i)=>`<rect x="${q-9}" y="${[-74,-86,-84,-70][i]}" width="18" height="70" rx="9" fill="${f}" stroke="${I}" stroke-width="4"/>`).join('')+`<rect x="30" y="-30" width="18" height="50" rx="9" fill="${f}" stroke="${I}" stroke-width="4" transform="rotate(42 39 0)"/>`+`<rect x="-38" y="-32" width="76" height="66" rx="28" fill="${f}" stroke="${I}" stroke-width="4"/><rect x="-32" y="-36" width="64" height="30" fill="${f}"/>`);
+const corn=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#FFF6DC" stroke="${I}" stroke-width="4"><circle cx="-11" cy="2" r="13"/><circle cx="11" cy="3" r="13"/><circle cx="0" cy="-11" r="13"/></g>`;
+const cornBox=(x,y,r,full)=>G(`translate(${x} ${y}) rotate(${r})`,(full?[[-48,-72],[-16,-84],[18,-82],[50,-70],[-32,-98],[2,-108],[34,-98]].map(([a,b])=>corn(a,b)).join(''):'')+pa('M-72 -62 H72 L54 84 H-54Z','#fff',7)+pa('M-44 -62 L-34 84 H-12 L-16 -62Z M16 -62 L12 84 H34 L44 -62Z',PAL.orange,0));
+SC['29_applause']={cam:T=>[[0,500,900,1.0],[1.1,330,900,1.5],[T.teta,800,760,1.6],[T.kevin,320,920,1.55],[T.beat,350,900,1.25],[T.beat+1.7,320,900,1.6],[T.punch,320,900,1.8],[T.tag,800,760,1.7],[T.mean,520,600,1.05]],
+ draw(t){const b=t-T.beat,fy=1385,s0=.92,cx=320;
+  let s=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`+pa('M-900 1370 H2000');
+  // stage, spotlight, side curtains
+  s+=pa('M800 300 L560 1165 H1040Z','#FFF3CF',0)+el(800,1165,250,34,'#FFE9A8',0);
+  s+=rc(545,1165,900,220,'#D49A5B',10)+[0,1,2,3].map(i=>pa(`M${650+i*130} 1172 V1378`,'none',5,'#A8713F')).join('');
+  s+=pa('M985 330 H1500 V1165 H1005 Q1050 980 1000 800 Q960 560 985 330Z',PAL.scarf,7)+pa('M1050 340 Q1030 700 1070 1160 M1130 340 V1160','none',9,PAL.scarf2);
+  let tm='smug';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='smug';if(t>=T.beat)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  s+=Te(t,790,1175,.8,{mood:tm,r:t<1?6*Math.sin(clamp(t)*3.14):0});
+  for(let i=0;i<5;i++){const q=[[610,1160],[700,1178],[905,1172],[965,1156],[840,1186]][i];s+=G(`translate(${q[0]} ${q[1]}) rotate(${i*50})`,pa('M0 0 L34 6','none',6,'#4F7A5B')+`<circle r="13" fill="#C0392B" stroke="${I}" stroke-width="4"/>`)}
+  const spilled=b>=1.0,slap=b>=1.8;
+  let km='happy';if(t>1.1)km='confused';if(t>=T.teta)km='neutral';if(t>=T.kevin)km='happy';if(b>=0)km='neutral';if(spilled)km='shocked';if(t>=T.punch)km='confused';if(t>=T.mean)km='neutral';
+  s+=K(t,cx,fy,s0,{mood:km,arm:'none',r:b>=1.8&&b<2.2?-6*(1-(b-1.8)/.4):0});
+  const sy=fy-255*s0,fyc=fy-455*s0;
+  // popcorn arm
+  s+=kArm(cx-105,sy,cx-150,sy+95,-10,40)+cornBox(cx-120,sy+60,spilled?-24:-6+2*Math.sin(t*12),!spilled)+`<circle cx="${cx-165}" cy="${sy+72}" r="23" fill="${PAL.skinK}"/>`;
+  // the lonely hand: waves at nothing, hits the box, hits his face
+  const clapping=t<T.teta||(b>=0&&b<.85),sp=b>=0?24:13;let hx=cx+215,hy=sy-150,hr=-10;
+  if(clapping){const q=Math.sin(t*sp);hx=cx+195+75*q;hy=sy-150-18*Math.cos(t*sp*2);hr=-14+34*q;
+   s+=[0,1,2].map(i=>pa(`M${cx+95-i*6} ${hy-60+i*46} q-16 16 0 32`,'none',8,'#C9D6DE')).join('')}
+  else if(b>=.85&&b<1.3){const q=ease((b-.85)/.15);hx=lerp(cx+215,cx-50,q);hy=lerp(sy-150,sy-20,q);hr=-70*q}
+  else if(b>=1.3&&b<1.8){const q=ease((b-1.3)/.4);hx=lerp(cx-50,cx+290,q);hy=lerp(sy-20,sy-250,q);hr=lerp(-70,30,q)}
+  else if(slap&&b<2.65){hx=cx+72;hy=fyc+40;hr=-28}
+  else if(t<T.mean&&b>=2.65){hx=cx+215;hy=sy-60;hr=20}
+  else if(t>=T.kevin&&t<T.beat){hx=cx+205;hy=sy-110+8*Math.sin(t*9);hr=12}
+  s+=pa(`M${cx+105} ${sy} Q${cx+190} ${sy+50} ${hx} ${hy+30}`,'none',40,PAL.shirtK)+palm(hx,hy,hr,.95);
+  if(b>=2.65)s+=`<g opacity=".55">`+G(`translate(${cx+66} ${fyc+44}) rotate(-28) scale(.62)`,[-27,-9,9,27].map((q,i)=>`<rect x="${q-8}" y="${[-74,-86,-84,-70][i]}" width="16" height="64" rx="8" fill="#D9543F"/>`).join('')+`<rect x="-34" y="-24" width="68" height="56" rx="24" fill="#D9543F"/>`)+'</g>';
+  if(b>=1.8&&b<2.15)s+=[0,1,2,3,4].map(i=>{const a=-1.2+i*.6;return pa(`M${cx+90+Math.cos(a)*85} ${fyc+30+Math.sin(a)*85} l${Math.cos(a)*46} ${Math.sin(a)*46}`,'none',12,PAL.orange)}).join('');
+  s+=burst(t,T.beat+1.0,cx-120,sy-20,22,1050,(x,y,i)=>corn(x,y,.8+.5*rnd(i)));
+  if(b>1.5)for(let i=0;i<16;i++)s+=corn(60+rnd(i)*520,1392+rnd(i+30)*70,.75);
+  if(b>1.6&&t<T.mean)s+=corn(cx-40,fyc-128,.95)+corn(cx+30,fyc-134,.85);
+  return s},shake:(t,T)=>hit(t,T.beat+1.0,12)+hit(t,T.beat+1.8,24),accent:'#F2C14E'};
+
+/* ---------- 30 JAR: a tower of clay jars on one confident head ---------- */
+const jar=(x,y,r,s,f='#C9764B')=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,pa('M-58 -104 Q-116 -96 -84 -46 M58 -104 Q116 -96 84 -46','none',15,'#A8573A')+pa('M-40 -132 H40 Q36 -108 48 -96 Q96 -66 82 -30 Q70 0 44 4 H-44 Q-70 0 -82 -30 Q-96 -66 -48 -96 Q-36 -108 -40 -132Z',f,7)+pa('M-82 -56 Q0 -30 82 -56','none',9,'#F4E9D8')+el(0,-132,44,11,'#8A4530',6));
+const shard=(x,y,r,s,f)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,pa('M-30 12 L-16 -22 L14 -28 L34 6 L6 20Z',f||'#C9764B',5));
+SC['30_jar']={cam:T=>[[0,400,880,1.0],[1.2,370,800,1.35],[T.teta,800,880,1.6],[T.kevin,370,850,1.35],[T.beat,430,860,1.0],[T.beat+.75,400,800,1.2],[T.beat+1.35,480,900,1.0],[T.punch,370,930,1.75],[T.tag,560,930,1.25],[T.mean,560,600,1.05]],
+ draw(t){const b=t-T.beat,cx=370,fy=1385,s0=.84,top=fy-592*s0;
+  let s=cloud(720+t*5,470,.9)+`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`+pa('M-900 1370 H2000');
+  // shelf: only gaps where the jars were
+  s+=rc(885,610,330,24,'#A8713F',8)+jar(990,608,0,.62,'#B9674A')+pa('M905 640 V690 M1060 640 V690','none',10,'#A8713F');
+  let tm='calm';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(t>=T.beat)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  s+=Te(t,810,1385,.84,{mood:tm});
+  const gone=b>=2.35,panic=b>0&&!gone,amp=b>0?Math.min(1,.35+b*.75):.3,w=Math.sin(t*(b>0?8:3.2))*amp;
+  let km='happy';if(t>=T.teta)km='neutral';if(t>=T.kevin)km='happy';if(b>=.2)km='shocked';if(t>=T.punch)km='confused';if(t>=T.mean)km='neutral';
+  const r=gone?0:w*5;
+  s+=K(t,cx,fy,s0,{mood:km,arm:'none',r,bob:0});
+  // arms straight out like a tightrope walker
+  const ay=fy-255*s0,k=gone?20:0,sw=gone?0:w*46;
+  if(t<T.punch){s+=kArm(cx-95,ay,cx-270,ay-40+sw+k,-14,36)+kArm(cx+95,ay,cx+270,ay-40-sw+k,-14,36)}
+  else{s+=kArm(cx-95,ay,cx-150,ay+120,-8,36);
+   if(t<T.tag)s+=kArm(cx+95,ay,cx+175,ay-90,30,36)}
+  // tower: top jar goes first
+  const hx=cx+Math.sin(r*Math.PI/180)*592*s0;
+  for(let i=0;i<3;i++){const t0=1.0+(2-i)*.35,q=b-t0,bx=hx+w*(16*(i+1)+10*i*i),by=top+8-i*118;
+   if(q<0)s+=jar(bx,by,w*(5+4*i),.92);
+   else if(q<.45){const d=[-1,1,1][i]*(150+60*i),z=q/.45;s+=jar(cx+d*z*1.1,lerp(top+8-i*118,1375,z*z),d*z*.9,.92)}}
+  for(let i=0;i<3;i++){const t0=T.beat+1.45+(2-i)*.35,d=[-1,1,1][i]*(150+60*i)*1.1;if(t>=t0){s+=burst(t,t0,cx+d,1350,9,560,(x,y,k)=>shard(x,Math.min(y,1400),k*47+t*200,.8));
+    if(t>t0+.5)s+=[0,1,2,3,4].map(k=>shard(cx+d+(rnd(k+i*7)-.5)*190,1392+rnd(k+i*5)*46,k*77,.9,k%2?'#C9764B':'#A8573A')).join('')}}
+  if(panic)for(let i=0;i<5;i++){const q=(t*1.6+i*.23)%1;s+=drop(cx-150+i*75,fy-560*s0-q*90,12)}
+  // the broom
+  if(t>=T.tag-.1){const u=ease((t-T.tag+.1)/.3),x=lerp(1250,cx+190,u);s+=G(`translate(${x} 1380) rotate(${lerp(30,6,u)})`,rc(-11,-520,22,430,'#A8713F',10)+pa('M-46 -96 H46 L70 4 H-70Z',PAL.gold,7)+pa('M-30 -70 L-40 0 M0 -70 V0 M30 -70 L40 0','none',5)+rc(-48,-112,96,26,PAL.orange,8))+kArm(cx+95,ay,x-u*2+14,ay+10,26,36)}
+  return s},shake:(t,T)=>hit(t,T.beat+1.45,16,.3)+hit(t,T.beat+1.8,18,.3)+hit(t,T.beat+2.15,22),accent:'#E9A07A'};
+
+/* ---------- 31 NEIGHBOR: moving day, the neighbour goes first ---------- */
+const sofaBack=(x,y)=>rc(x-265,y-235,530,190,PAL.scarf2,46,7);
+const sofaFront=(x,y)=>rc(x-235,y-112,470,92,PAL.scarf,26,7)+rc(x-300,y-165,90,150,PAL.scarf,36,7)+rc(x+210,y-165,90,150,PAL.scarf,36,7)+pa(`M${x-240} ${y-14} v14 M${x+240} ${y-14} v14`,'none',20);
+const house=(x,y,sk,door)=>`<g transform="translate(${x} ${y}) skewX(${sk})">`+rc(-150,-330,300,330,'#FBE3D6',8,8)+rc(70,-520,52,130,'#D98E63',6,7)+pa('M-190 -320 L0 -490 L190 -320Z',PAL.orange,8)+rc(-112,-262,86,86,'#DDF1F5',8,7)+pa('M-69 -262 V-176 M-112 -219 H-26','none',6)+rc(20,-262,86,86,'#DDF1F5',8,7)+pa('M63 -262 V-176 M20 -219 H106','none',6)+(door?rc(-44,-136,88,136,PAL.teal,8,7)+`<circle cx="-24" cy="-66" r="8" fill="${PAL.gold}"/>`:rc(-44,-136,88,136,I,8,7))+'</g>';
+SC['31_neighbor']={cam:T=>[[0,500,900,1.0],[1.3,440,900,1.2],[T.teta,440,620,1.65],[T.kevin,440,890,1.17],[T.beat,520,920,1.0],[T.beat+1.3,660,1010,1.3],[T.beat+2.3,520,940,1.0],[T.punch,392,1060,1.7],[T.tag,185,1060,1.8],[T.mean,470,740,1.05]],
+ draw(t){const b=t-T.beat;let s=sun(170,520,t)+cloud(760+t*6,500,.9)+`<rect x="-900" y="1370" width="2900" height="1200" fill="#CFE6C6"/>`+pa('M-900 1370 H2000');
+  const set=b>=.55,pull=b>=1.0&&b<2.35,snap=b>=2.35,land=b>=2.75;
+  // the house: leans, refuses, loses its front door
+  s+=house(890,1375,pull?Math.sin(t*22)*2+6*clamp((b-1)/.8):snap&&b<2.8?-8*Math.cos((b-2.35)*20)*(1-(b-2.35)/.45):0,!snap);
+  let tm='calm';if(t<T.teta)tm='smug';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  const lift=!set,q=ease(b/.55),wob=lift?Math.sin(t*9)*2.4:0;
+  const sx=b<0?440:lerp(440,262,q),syy=b<0?935+Math.sin(t*18)*4:lerp(935,1385,q*q);
+  let km='happy';if(t>1.3)km='shocked';if(t>=T.teta)km='neutral';if(t>=T.kevin)km='happy';if(pull)km='shocked';if(snap)km='shocked';if(t>=T.punch)km='confused';if(t>=T.mean)km='neutral';
+  if(b<0){s+=K(t,440+Math.sin(t*40)*3,1385,.8,{mood:km,arm:'up',bob:0});for(let i=0;i<4;i++){const z=(t*1.5+i*.27)%1;s+=drop(290+i*100,1010-z*60,13)}}
+  // sofa with its passenger(s)
+  const inside=sofaBack(sx,syy)+Te(t,land?sx-110:sx-20,syy-15,.62,{mood:tm})+(land?K(t,sx+115,syy-15,.62,{mood:km,arm:'none'}):'')+sofaFront(sx,syy);
+  s+=G(`rotate(${wob} ${sx} ${syy})`,inside);
+  if(b>=0&&b<1.0)s+=K(t,lerp(440,690,(b-.2)/.7),1385,.72,{mood:'happy',arm:'throw',bob:-Math.abs(Math.sin(t*16))*20});
+  if(pull){const kx=690-20*clamp(b-1);s+=pa(`M${kx+70} 1185 L846 1306`,'none',14,'#A8713F')+K(t,kx,1385,.72,{mood:km,arm:'none',r:-14+Math.sin(t*26)*2})+kArm(kx-10,1190,kx+95,1192,16,34)+kArm(kx-60,1200,kx+70,1184,26,34);for(let i=0;i<4;i++){const z=(t*2+i*.27)%1;s+=drop(kx-190+i*45,1000-z*70,12)}}
+  if(snap&&!land){const z=(b-2.35)/.4;s+=K(t,lerp(670,377,z),lerp(1385,1370,z)-Math.sin(z*3.14)*430,lerp(.72,.62,z),{mood:'shocked',arm:'up',r:-300*z})}
+  // the souvenir: the front door, still on its rope
+  if(snap){const z=clamp((b-2.35)/.45),dx=lerp(890,land?602:690,z),dy=1385-Math.sin(z*3.14)*220;s+=G(`translate(${dx} ${dy}) rotate(${lerp(0,-12,z)+(z<1?z*360:0)})`,rc(-44,-136,88,136,PAL.teal,8,7)+`<circle cx="-24" cy="-66" r="8" fill="${PAL.gold}"/>`)}
+  if(land&&t<T.mean)s+=pa('M462 1220 Q522 1300 578 1318','none',12,'#A8713F')+kArm(432,1215,467,1222,18,30);
+  return s},shake:(t,T)=>hit(t,T.beat+.55,18)+(t>T.beat+1&&t<T.beat+2.35?4:0)+hit(t,T.beat+2.75,20),accent:'#8CCB9B'};
 function frame(id,t){uid=0;const s=SC[id];return `<rect width="1080" height="1920" fill="#fff"/><g transform="${cam(t,s.cam(T),s.shake?s.shake(t,T):0)}">${s.draw(t)}</g>`}

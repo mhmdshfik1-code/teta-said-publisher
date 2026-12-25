@@ -6,4 +6,4 @@ Needs the v1 folder contents next to it (project files `code/`: `fonts/`, `sfx/`
 2. `scenes3.js`: `SC[id] = {cam, draw(t), shake, accent}`. Keep the first shot mostly white paper with the literal gag on it.
 3. `python3 vo3.py [id]`, `python3 build3.py [id]` (timing keeps meaning + outro under 25%), `node stills3.js <id>` to look.
 4. `python3 render3.py <id>` (about 30 s each), then `python3 review.py <id>` and `python3 review_v2.py out/<id>.mp4 <id> --episodes episodes.json`; copy `/tmp/review_v2_<id>.json` to `review/<id>_v2.json`. `python3 hear.py` checks speech and quiet gaps.
-5. `node thumb3.js`, then `python3 queue3.py <repo>`: refuses anything that failed either reviewer.
+5. `node thumb3.js`, then `python3 queue3.py <repo> [id ...]`: refuses anything that failed either reviewer.
