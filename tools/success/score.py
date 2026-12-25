@@ -29,8 +29,10 @@ for d in (ROOT / "queue").glob("*_*"):
     if f.exists():
         try:
             DUR[d.name.split("_", 1)[1]] = round(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout), 2)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"warning: no duration for {d.name}: {e}", file=sys.stderr)
+if not DUR:
+    sys.exit("no video durations (is ffprobe installed?): TikTok completion would be dropped from every score")
 rows = []
 for plat, posts in state.items():
     if plat not in ("youtube", "tiktok", "instagram", "facebook", "threads"):

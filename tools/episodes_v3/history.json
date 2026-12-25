@@ -68,5 +68,35 @@
   "events": 35,
   "max_gap": 2.4000000000000004,
   "layout": "v3-beach"
+ },
+ {
+  "id": "29_applause",
+  "dur": 21.2,
+  "gag_at": 0.0,
+  "card_at": 16.0,
+  "motion_1s": 2.3533914894833106,
+  "events": 19,
+  "max_gap": 2.8000000000000007,
+  "layout": "v3-theater"
+ },
+ {
+  "id": "30_jar",
+  "dur": 20.5,
+  "gag_at": 0.0,
+  "card_at": 16.0,
+  "motion_1s": 1.3202982110196617,
+  "events": 28,
+  "max_gap": 2.8,
+  "layout": "v3-jars"
+ },
+ {
+  "id": "31_neighbor",
+  "dur": 23.7,
+  "gag_at": 0.0,
+  "card_at": 17.9,
+  "motion_1s": 2.604529249542752,
+  "events": 41,
+  "max_gap": 3.3999999999999986,
+  "layout": "v3-moving"
  }
 ]

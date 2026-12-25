@@ -14,9 +14,10 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.016,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.900Z)",
    "avg_watch_s": 0.43,
+   "completion_note": "estimate: avg watch 0.43s / video 26.67s",
    "in_window": false
   },
   {
@@ -31,9 +32,10 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.134,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.910Z)",
    "avg_watch_s": 3.29,
+   "completion_note": "estimate: avg watch 3.29s / video 24.47s",
    "in_window": false
   },
   {
@@ -48,9 +50,10 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.08,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.911Z)",
    "avg_watch_s": 2.25,
+   "completion_note": "estimate: avg watch 2.25s / video 28.2s",
    "in_window": false
   },
   {
@@ -65,12 +68,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.083,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.914Z)",
    "avg_watch_s": 2.28,
+   "completion_note": "estimate: avg watch 2.28s / video 27.37s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 17.38
+   "score": 10.13
   },
   {
    "platform": "tiktok",
@@ -84,12 +88,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.078,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.921Z)",
    "avg_watch_s": 1.94,
+   "completion_note": "estimate: avg watch 1.94s / video 24.8s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 16.42
+   "score": 9.49
   },
   {
    "platform": "tiktok",
@@ -103,12 +108,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.058,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.918Z)",
    "avg_watch_s": 1.46,
+   "completion_note": "estimate: avg watch 1.46s / video 25.27s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 15.84
+   "score": 8.84
   },
   {
    "platform": "tiktok",
@@ -122,12 +128,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.073,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.896Z)",
    "avg_watch_s": 1.82,
+   "completion_note": "estimate: avg watch 1.82s / video 24.8s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 14.49
+   "score": 8.3
   },
   {
    "platform": "tiktok",
@@ -141,12 +148,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.063,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.909Z)",
    "avg_watch_s": 1.59,
+   "completion_note": "estimate: avg watch 1.59s / video 25.17s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 10.87
+   "score": 6.12
   },
   {
    "platform": "tiktok",
@@ -160,12 +168,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.112,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.907Z)",
    "avg_watch_s": 2.84,
+   "completion_note": "estimate: avg watch 2.84s / video 25.3s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 10.53
+   "score": 6.44
   },
   {
    "platform": "tiktok",
@@ -179,12 +188,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.095,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.915Z)",
    "avg_watch_s": 2.64,
+   "completion_note": "estimate: avg watch 2.64s / video 27.87s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 15.4
+   "score": 9.16
   },
   {
    "platform": "tiktok",
@@ -198,12 +208,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.1,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.906Z)",
    "avg_watch_s": 2.86,
+   "completion_note": "estimate: avg watch 2.86s / video 28.47s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 13.24
+   "score": 7.94
   },
   {
    "platform": "tiktok",
@@ -217,12 +228,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.11,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.892Z)",
    "avg_watch_s": 3.01,
+   "completion_note": "estimate: avg watch 3.01s / video 27.3s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 17.05
+   "score": 10.4
   },
   {
    "platform": "tiktok",
@@ -236,12 +248,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.164,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.933Z)",
    "avg_watch_s": 4.45,
+   "completion_note": "estimate: avg watch 4.45s / video 27.13s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 29.21
+   "score": 19.4
   },
   {
    "platform": "tiktok",
@@ -255,12 +268,13 @@
    "comment": 0,
    "share": 1,
    "save": null,
-   "completion": null,
+   "completion": 0.103,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.904Z)",
    "avg_watch_s": 2.74,
+   "completion_note": "estimate: avg watch 2.74s / video 26.7s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 21.51
+   "score": 12.97
   },
   {
    "platform": "tiktok",
@@ -274,9 +288,10 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.107,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.902Z)",
    "avg_watch_s": 2.99,
+   "completion_note": "estimate: avg watch 2.99s / video 27.93s",
    "in_window": false
   },
   {
@@ -291,9 +306,10 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.098,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.913Z)",
    "avg_watch_s": 2.76,
+   "completion_note": "estimate: avg watch 2.76s / video 28.03s",
    "in_window": false
   },
   {
@@ -308,9 +324,10 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.069,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.898Z)",
    "avg_watch_s": 1.9,
+   "completion_note": "estimate: avg watch 1.9s / video 27.47s",
    "in_window": false
   },
   {
@@ -637,12 +654,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.164,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.933Z)",
    "avg_watch_s": 4.45,
+   "completion_note": "estimate: avg watch 4.45s / video 27.13s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 29.21
+   "score": 19.4
   },
   {
    "platform": "tiktok",
@@ -656,31 +674,13 @@
    "comment": 0,
    "share": 1,
    "save": null,
-   "completion": null,
+   "completion": 0.103,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.904Z)",
    "avg_watch_s": 2.74,
+   "completion_note": "estimate: avg watch 2.74s / video 26.7s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 21.51
-  },
-  {
-   "platform": "tiktok",
-   "ep": "4_bump",
-   "at": "2026-12-12T00:49:21Z",
-   "age_h": 321.1,
-   "url": "https://tiktok.com/@tetasaidit/video/7718212900317433096",
-   "views": 633,
-   "reach": 631,
-   "like": 22,
-   "comment": 0,
-   "share": 0,
-   "save": null,
-   "completion": null,
-   "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.914Z)",
-   "avg_watch_s": 2.28,
-   "in_window": true,
-   "platform_avg_views": 308.5,
-   "score": 17.38
+   "score": 12.97
   },
   {
    "platform": "tiktok",
@@ -694,12 +694,33 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.11,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.892Z)",
    "avg_watch_s": 3.01,
+   "completion_note": "estimate: avg watch 3.01s / video 27.3s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 17.05
+   "score": 10.4
+  },
+  {
+   "platform": "tiktok",
+   "ep": "4_bump",
+   "at": "2026-12-12T00:49:21Z",
+   "age_h": 321.1,
+   "url": "https://tiktok.com/@tetasaidit/video/7718212900317433096",
+   "views": 633,
+   "reach": 631,
+   "like": 22,
+   "comment": 0,
+   "share": 0,
+   "save": null,
+   "completion": 0.083,
+   "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.914Z)",
+   "avg_watch_s": 2.28,
+   "completion_note": "estimate: avg watch 2.28s / video 27.37s",
+   "in_window": true,
+   "platform_avg_views": 308.5,
+   "score": 10.13
   },
   {
    "platform": "tiktok",
@@ -713,31 +734,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.078,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.921Z)",
    "avg_watch_s": 1.94,
+   "completion_note": "estimate: avg watch 1.94s / video 24.8s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 16.42
-  },
-  {
-   "platform": "tiktok",
-   "ep": "6_goose",
-   "at": "2026-12-13T06:21:03Z",
-   "age_h": 291.5,
-   "url": "https://tiktok.com/@tetasaidit/video/7718669252252765458",
-   "views": 221,
-   "reach": 221,
-   "like": 7,
-   "comment": 0,
-   "share": 0,
-   "save": null,
-   "completion": null,
-   "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.918Z)",
-   "avg_watch_s": 1.46,
-   "in_window": true,
-   "platform_avg_views": 308.5,
-   "score": 15.84
+   "score": 9.49
   },
   {
    "platform": "tiktok",
@@ -751,12 +754,33 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.095,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.915Z)",
    "avg_watch_s": 2.64,
+   "completion_note": "estimate: avg watch 2.64s / video 27.87s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 15.4
+   "score": 9.16
+  },
+  {
+   "platform": "tiktok",
+   "ep": "6_goose",
+   "at": "2026-12-13T06:21:03Z",
+   "age_h": 291.5,
+   "url": "https://tiktok.com/@tetasaidit/video/7718669252252765458",
+   "views": 221,
+   "reach": 221,
+   "like": 7,
+   "comment": 0,
+   "share": 0,
+   "save": null,
+   "completion": 0.058,
+   "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.918Z)",
+   "avg_watch_s": 1.46,
+   "completion_note": "estimate: avg watch 1.46s / video 25.27s",
+   "in_window": true,
+   "platform_avg_views": 308.5,
+   "score": 8.84
   },
   {
    "platform": "tiktok",
@@ -770,12 +794,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.073,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.896Z)",
    "avg_watch_s": 1.82,
+   "completion_note": "estimate: avg watch 1.82s / video 24.8s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 14.49
+   "score": 8.3
   },
   {
    "platform": "tiktok",
@@ -789,50 +814,13 @@
    "comment": 0,
    "share": 0,
    "save": null,
-   "completion": null,
+   "completion": 0.1,
    "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.906Z)",
    "avg_watch_s": 2.86,
+   "completion_note": "estimate: avg watch 2.86s / video 28.47s",
    "in_window": true,
    "platform_avg_views": 308.5,
-   "score": 13.24
-  },
-  {
-   "platform": "tiktok",
-   "ep": "8_ears",
-   "at": "2026-12-15T12:36:58Z",
-   "age_h": 237.3,
-   "url": null,
-   "views": 92,
-   "reach": 91,
-   "like": 2,
-   "comment": 0,
-   "share": 0,
-   "save": null,
-   "completion": null,
-   "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.909Z)",
-   "avg_watch_s": 1.59,
-   "in_window": true,
-   "platform_avg_views": 308.5,
-   "score": 10.87
-  },
-  {
-   "platform": "tiktok",
-   "ep": "9_diver",
-   "at": "2026-12-16T07:41:45Z",
-   "age_h": 218.2,
-   "url": "https://tiktok.com/@tetasaidit/video/7719803267055766792",
-   "views": 95,
-   "reach": 94,
-   "like": 2,
-   "comment": 0,
-   "share": 0,
-   "save": null,
-   "completion": null,
-   "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.907Z)",
-   "avg_watch_s": 2.84,
-   "in_window": true,
-   "platform_avg_views": 308.5,
-   "score": 10.53
+   "score": 7.94
   },
   {
    "platform": "youtube",
@@ -871,6 +859,46 @@
    "in_window": true,
    "platform_avg_views": 62.9,
    "score": 7.46
+  },
+  {
+   "platform": "tiktok",
+   "ep": "9_diver",
+   "at": "2026-12-16T07:41:45Z",
+   "age_h": 218.2,
+   "url": "https://tiktok.com/@tetasaidit/video/7719803267055766792",
+   "views": 95,
+   "reach": 94,
+   "like": 2,
+   "comment": 0,
+   "share": 0,
+   "save": null,
+   "completion": 0.112,
+   "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.907Z)",
+   "avg_watch_s": 2.84,
+   "completion_note": "estimate: avg watch 2.84s / video 25.3s",
+   "in_window": true,
+   "platform_avg_views": 308.5,
+   "score": 6.44
+  },
+  {
+   "platform": "tiktok",
+   "ep": "8_ears",
+   "at": "2026-12-15T12:36:58Z",
+   "age_h": 237.3,
+   "url": null,
+   "views": 92,
+   "reach": 91,
+   "like": 2,
+   "comment": 0,
+   "share": 0,
+   "save": null,
+   "completion": 0.063,
+   "source": "Buffer API post.metrics (updated 2026-12-25T01:16:09.909Z)",
+   "avg_watch_s": 1.59,
+   "completion_note": "estimate: avg watch 1.59s / video 25.17s",
+   "in_window": true,
+   "platform_avg_views": 308.5,
+   "score": 6.12
   },
   {
    "platform": "youtube",
@@ -1030,9 +1058,9 @@
  ],
  "zero_view_alerts": [],
  "top3": [
-  "tiktok:13_clap score=29.21 views=291",
-  "tiktok:14_blanket score=21.51 views=279",
-  "tiktok:4_bump score=17.38 views=633"
+  "tiktok:13_clap score=19.4 views=291",
+  "tiktok:14_blanket score=12.97 views=279",
+  "tiktok:12_carpenter score=10.4 views=176"
  ],
  "bottom3": [
   "youtube:7_birds score=0.0 views=8",
