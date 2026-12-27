@@ -1,7 +1,9 @@
 name: publish
 on:
   schedule:
-    - cron: "0 16 * * *"   # 16:00 UTC = 19:00 Kuwait
+    # GitHub starts scheduled runs hours late, so both are set early. 1 post/platform/Kuwait-day gate: pub/common.py
+    - cron: "17 11 * * *"  # 14:17 Kuwait, main run
+    - cron: "17 13 * * *"  # 16:17 Kuwait, backup: posts only if the main run did not
   workflow_dispatch:
     inputs:
       platform: {description: "youtube | tiktok | long | all | check | stats", default: check}
