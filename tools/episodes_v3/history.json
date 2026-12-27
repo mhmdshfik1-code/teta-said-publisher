@@ -98,5 +98,25 @@
   "events": 41,
   "max_gap": 3.3999999999999986,
   "layout": "v3-moving"
+ },
+ {
+  "id": "20_cats",
+  "dur": 22.7,
+  "gag_at": 0.0,
+  "card_at": 17.2,
+  "motion_1s": 7.2923668267032475,
+  "events": 26,
+  "max_gap": 2.6999999999999993,
+  "layout": "v3-kitchen"
+ },
+ {
+  "id": "21_liar",
+  "dur": 23.0,
+  "gag_at": 0.0,
+  "card_at": 17.4,
+  "motion_1s": 3.881524705647005,
+  "events": 53,
+  "max_gap": 3.1000000000000014,
+  "layout": "v3-street"
  }
 ]

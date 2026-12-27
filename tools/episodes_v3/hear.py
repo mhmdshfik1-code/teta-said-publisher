@@ -1,7 +1,7 @@
 # audio check: does an independent ear (whisper) hear the script? + quiet gaps before the meaning card
 import json,sys,subprocess,re,difflib,numpy as np
 from faster_whisper import WhisperModel
-m=WhisperModel('base.en',device='cpu',compute_type='int8');E=json.load(open('episodes.json'))
+m=WhisperModel('base.en',device='cpu',compute_type='int8');E=[e for e in json.load(open('episodes.json')) if len(sys.argv)<2 or e['id'] in sys.argv[1:]]
 for e in E:
   i=e['id'];a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'out/{i}.mp4','-ac','1','-ar','16000','-f','s16le','-'],capture_output=True).stdout,np.int16)/32768
   s,_=m.transcribe(a.astype(np.float32));h=' '.join(x.text.strip() for x in s)

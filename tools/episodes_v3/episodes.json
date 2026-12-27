@@ -174,5 +174,43 @@
   "scene_kind": "drawn",
   "variant_of": "13_clap",
   "variant": "c"
+ },
+ {
+  "id": "20_cats",
+  "ar": "زي القطط تاكل وتنكر",
+  "layout": "v3-kitchen",
+  "cold_open": "Me? I never touched your food, Teta.",
+  "literal": "Like cats, they eat and deny.",
+  "hl": "deny",
+  "kevin": "Cats? What cats? I'm alone here.",
+  "punch": "Never touched it, Teta. Is there more food?",
+  "tag": "Wipe your face.",
+  "punch_pattern": "callback",
+  "meaning": "Some people enjoy your help, then deny it.",
+  "equiv": "Don't bite the hand that feeds you.",
+  "bank_status": "ok",
+  "scene_kind": "drawn",
+  "variant_of": "4_bump",
+  "variant": "b",
+  "setup": "Me? I never touched your food, Teta."
+ },
+ {
+  "id": "21_liar",
+  "ar": "خليك ورا الكداب لحد باب الدار",
+  "layout": "v3-street",
+  "cold_open": "Cake? What cake? I'm on a diet.",
+  "literal": "Follow the liar to his house door.",
+  "hl": "house door",
+  "kevin": "Why are you following me? Nice weather!",
+  "punch": "Okay. That is a lot of diet cake.",
+  "tag": "I brought a fork.",
+  "punch_pattern": "callback",
+  "meaning": "Let a liar keep talking. The truth will show.",
+  "equiv": "Call their bluff.",
+  "bank_status": "ok",
+  "scene_kind": "drawn",
+  "variant_of": "4_bump",
+  "variant": "c",
+  "setup": "Cake? What cake? I'm on a diet."
  }
 ]
