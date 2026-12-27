@@ -336,4 +336,78 @@ SC['31_neighbor']={cam:T=>[[0,500,900,1.0],[1.3,440,900,1.2],[T.teta,440,620,1.6
   if(snap){const z=clamp((b-2.35)/.45),dx=lerp(890,land?602:690,z),dy=1385-Math.sin(z*3.14)*220;s+=G(`translate(${dx} ${dy}) rotate(${lerp(0,-12,z)+(z<1?z*360:0)})`,rc(-44,-136,88,136,PAL.teal,8,7)+`<circle cx="-24" cy="-66" r="8" fill="${PAL.gold}"/>`)}
   if(land&&t<T.mean)s+=pa('M462 1220 Q522 1300 578 1318','none',12,'#A8713F')+kArm(432,1215,467,1222,18,30);
   return s},shake:(t,T)=>hit(t,T.beat+.55,18)+(t>T.beat+1&&t<T.beat+2.35?4:0)+hit(t,T.beat+2.75,20),accent:'#8CCB9B'};
+/* ---------- 20 CATS: caught with the pot, one of the gang ---------- */
+const SAUCE='#C8502B';
+const cat=(x,y,s,f,t,o={})=>{const h=o.no?Math.sin(t*22)*16:0,l=o.look||0;return G(`translate(${x} ${y}) scale(${s})`,pa(`M55 -20 Q140 -10 128 -${80+14*Math.sin(t*5+x)}`,'none',30)+pa(`M55 -20 Q140 -10 128 -${80+14*Math.sin(t*5+x)}`,'none',18,f)
+ +pa('M-64 0 Q-84 -130 0 -152 Q84 -130 64 0Z',f)+el(-28,-4,24,14,f,5)+el(28,-4,24,14,f,5)
+ +G(`translate(${h} -190) rotate(${h*.5})`,pa('M-70 -20 L-66 -92 L-20 -56Z M70 -20 L66 -92 L20 -56Z',f)+el(0,0,78,64,f)+el(-28,-10,17,20,'#fff',4)+el(28,-10,17,20,'#fff',4)+`<circle cx="${-28+l*8}" cy="-8" r="9" fill="${I}"/><circle cx="${28+l*8}" cy="-8" r="9" fill="${I}"/>`
+ +`<ellipse cx="0" cy="30" rx="40" ry="22" fill="${SAUCE}"/><circle cx="-46" cy="20" r="8" fill="${SAUCE}"/>`+pa('M-9 12 H9 L0 21Z','#F6C1C7',4)+pa('M-14 34 Q-7 42 0 32 Q7 42 14 34','none',5)+pa('M-54 20 l-44 -8 M-54 32 l-44 8 M54 20 l44 -8 M54 32 l44 8','none',4)))};
+const pot=(x,y,r,s=1)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,pa('M-150 -30 h-34 v40 h40 M150 -30 h34 v40 h-40','none',14)+pa('M-140 -70 H140 L126 80 Q124 100 100 100 H-100 Q-124 100 -126 80Z',PAL.scarf2,7)+el(0,-70,140,26,'#5B2A22')+pa('M-104 -56 Q-110 10 -96 20 Q-84 10 -90 -52Z M40 -50 Q36 30 52 44 Q68 30 62 -52Z',SAUCE,0));
+const bowl=(x,y)=>pa(`M${x-52} ${y-46} H${x+52} Q${x+46} ${y} ${x+20} ${y} H${x-20} Q${x-46} ${y} ${x-52} ${y-46}Z`,'#fff',6);
+SC['20_cats']={cam:T=>[[0,330,960,1.45],[.5,520,920,1.0,0,.3],[T.teta,850,850,1.65],[T.kevin,330,950,1.25],[T.kevin+1.2,500,930,1.02],[T.beat,470,930,1.0],[T.beat+1.1,370,960,1.2],[T.beat+2.2,330,940,1.55],[T.punch,370,960,1.4],[T.punch+1.3,480,960,1.08],[T.tag,850,850,1.75],[T.mean,620,600,1.08]],
+ draw(t){const b=t-T.beat,cx=330,fy=1385,s0=.88,my=fy-373*s0;
+  let s=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`+pa('M-900 1370 H2000');
+  // stove with an empty ring where the pot was
+  s+=rc(610,1090,330,280,'#fff',14,7)+rc(645,1160,260,150,'#DDF1F5',12)+rc(665,1070,220,22,I,8,0)+[660,710,840,890].map(q=>`<circle cx="${q}" cy="1127" r="12" fill="${PAL.orange}" stroke="${I}" stroke-width="4"/>`).join('')+pa('M720 1052 v-30 M775 1046 v-42 M830 1052 v-30','none',8,'#C9D6DE');
+  let tm='side';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  s+=Te(t,860,1385,.86,{mood:tm});
+  const no=(t>.9&&t<T.teta)||(b>1.1&&b<2.15),look=b>=2.2&&t<T.punch?1:0,m=b>=2.2;
+  let km='shocked';if(t>.45)km='happy';if(t>=T.teta)km='neutral';if(t>=T.kevin)km='happy';if(b>=0)km='neutral';if(m)km='shocked';if(t>=T.punch)km='happy';if(t>=T.mean)km='neutral';
+  const sx=no?Math.sin(t*22)*9:0;
+  // the gang behind him
+  const up=(d,x,y,q,f,l)=>{const u=back((b-d)/.25);return b>d?cat(x,y,q*Math.max(.05,u),f,t,{no,look:l}):''};
+  s+=up(.7,75,1385,.82,'#9AA0A6',look);
+  s+=K(t,cx+sx,fy,s0,{mood:km,arm:'none',r:sx*.35});
+  const fx=cx+sx*1.6;
+  if(t<T.mean){s+=`<g fill="${SAUCE}"><circle cx="${fx-52}" cy="${my-8}" r="17"/><circle cx="${fx+56}" cy="${my+2}" r="20"/><circle cx="${fx-34}" cy="${my+34}" r="15"/><circle cx="${fx+26}" cy="${my+42}" r="17"/><circle cx="${fx+76}" cy="${my-34}" r="9"/><circle cx="${fx-4}" cy="${my-52}" r="8"/><circle cx="${fx-74}" cy="${my-36}" r="7"/></g>`+pa(`M${fx+26} ${my+42} v34`,'none',12,SAUCE)}
+  if(m){const u=back((b-2.2)/.22),ty=fy-600*s0;s+=G(`translate(${cx} ${ty+34}) scale(${u})`,pa('M-96 40 L-100 -58 L-30 -4Z M96 40 L100 -58 L30 -4Z',PAL.hairK)+pa('M-84 18 L-86 -30 L-52 -4Z M84 18 L86 -30 L52 -4Z','#F6C1C7',0))+pa(`M${cx-86} ${my-14} l-74 -16 M${cx-86} ${my+4} l-76 8 M${cx+86} ${my-14} l74 -16 M${cx+86} ${my+4} l76 8`,'none',6)}
+  // pot in his arms; in the punch he holds it out for more
+  const ask=t>=T.punch&&t<T.mean,py=ask?1235-20*Math.sin(t*9):1240;
+  s+=pot(cx,py,ask?6:-4+2*Math.sin(t*9),.86);
+  s+=kArm(cx-108,fy-255*s0,cx-140,py-10,-20,38);
+  if(t<.45){const q=Math.sin(t*40)*5;s+=pa(`M${cx+190} ${my+10+q} L${cx+30} ${my+20+q}`,'none',18)+pa(`M${cx+190} ${my+10+q} L${cx+30} ${my+20+q}`,'none',9,'#C9D1D7')+el(cx+14,my+18+q,46,30,'#C9D1D7')+el(cx+14,my+10+q,34,16,SAUCE,0)+kArm(cx+108,fy-255*s0,cx+190,my+14+q,60,38)+drop(cx+20,my+66+(t*500)%120,13,SAUCE)}
+  else{s+=kArm(cx+108,fy-255*s0,cx+140,py-10,20,38);if(t<1.1){const q=(t-.45)/.65;s+=G(`translate(${lerp(500,1240,q)} ${1050-Math.sin(q*3.14)*330}) rotate(${q*620})`,pa('M0 0 L150 0','none',18)+pa('M0 0 L150 0','none',9,'#C9D1D7')+el(-10,8,46,30,'#C9D1D7'))}}
+  // cats in front, never hiding very hard
+  s+=cat(545,1405,.9,PAL.gold,t,{no,look:-look});
+  s+=up(0,675,1410,.74,'#fff',-look);
+  if(b>.35&&t<T.mean){const u=back((b-.35)/.25);s+=cat(170,1440,.74*Math.max(.05,u),'#5B7083',t,{no,look})}
+  if(ask)s+=[[170,1475],[545,1450],[690,1452]].map(([x,y],i)=>bowl(x,y-14*Math.abs(Math.sin(t*9+i)))).join('');
+  return s},shake:(t,T)=>hit(t,T.beat+2.2,12),accent:'#F2B6A0'};
+
+/* ---------- 21 LIAR: Teta follows him home, two steps behind ---------- */
+const cbox=(x,y,r,s=1,i=0)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,rc(-80,-100,160,100,['#F6C1C7','#fff','#F2C14E'][i%3],8,7)+pa('M-80 -72 H80','none',5)+tx(0,-20,50,'CAKE',I,'BN'));
+const PILE=[[430,0],[590,1],[750,2],[910,0],[1060,1],[500,2],[665,0],[830,1],[990,2],[575,1],[745,0],[900,2],[660,2],[820,1]].map(([x,c],i)=>({x,c,row:i<5?0:i<9?1:i<12?2:3}));
+SC['21_liar']={cam:T=>[[0,450,930,1.12],[1.3,620,920,1.5],[T.teta,215,860,1.65],[T.kevin,610,900,1.5],[T.kevin+1.2,440,930,1.08],[T.beat,470,920,1.0],[T.beat+1.35,640,930,1.12],[T.beat+1.95,620,930,1.0],[T.punch,640,960,1.6],[T.tag,200,870,1.7],[T.mean,560,600,1.05]],
+ draw(t){const b=t-T.beat,stop=1.3,v0=170;
+  const scr=x=>x<T.beat?v0*x:v0*T.beat+(()=>{const q=Math.min(x-T.beat,stop);return 900*q})();const off=scr(t),end=scr(T.beat+stop),hx=1010+end-off,walk=b<stop,fast=b>=0&&walk;
+  let s=cloud(((900-off*.15)%1500+1500)%1500-200,470,1)+cloud(((300-off*.15)%1500+1500)%1500-200,590,.75);
+  s+=`<rect x="-900" y="1370" width="2900" height="1200" fill="#E3E7EA"/>`+pa('M-900 1370 H2000');
+  for(let i=0;i<9;i++){const x=((i*260-off)%2340+2340)%2340-500;s+=pa(`M${x} 1370 l-50 90`,'none',5,'#B9C2C9')}
+  for(let i=0;i<3;i++){const x=((500+i*780-off)%2340+2340)%2340-600;if(x<hx-520)s+=pa(`M${x} 1370 V1120`,'none',24,'#A8713F')+el(x,1040,110,120,'#8CCB9B')}
+  // Kevin's house
+  if(hx<2200){s+=rc(hx-230,560,900,810,'#FBE3D6',0,8)+pa(`M${hx-300} 570 L${hx+200} 330 L${hx+900} 330 V570Z`,PAL.orange,8);
+   const open=b>=1.95;s+=rc(hx-150,890,250,480,open?I:PAL.teal,10,8)+(open?'':`<circle cx="${hx+66}" cy="1140" r="13" fill="${PAL.gold}" stroke="${I}" stroke-width="4"/>`)+rc(hx-115,800,180,64,'#fff',10,6)+tx(hx-25,850,54,'KEVIN',I,'BN');
+   if(open){const k=ease((b-1.95)/.2);s+=pa(`M${hx+100} 890 L${hx+100+130*k} 930 V1420 L${hx+100} 1370Z`,PAL.teal,8)}}
+  const step=fast?17:8.5,bob=walk?-Math.abs(Math.sin(t*step))*16:0,kr=walk?Math.sin(t*step)*3+(fast?9:0):0;
+  let tm='side';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  const tag=t>=T.tag-.05&&t<T.mean;
+  s+=Te(t,200,1385,.86,{mood:tm,bob:walk?-Math.abs(Math.sin(t*step*.5))*8:undefined,arm:tag?'none':undefined});
+  if(tag){const u=ease((t-T.tag+.05)/.2);s+=pa(`M300 1200 Q400 1160 372 ${lerp(1200,1010,u)}`,'none',42,PAL.teal)+G(`translate(372 ${lerp(1190,1000,u)}) rotate(8)`,pa('M0 40 V-90 M-26 -170 V-120 Q-26 -90 0 -90 Q26 -90 26 -120 V-170 M0 -170 V-90','none',22)+pa('M0 40 V-90 M-26 -170 V-120 Q-26 -90 0 -90 Q26 -90 26 -120 V-170 M0 -170 V-90','none',10,'#C9D1D7'))+`<circle cx="372" cy="${lerp(1190,1000,u)}" r="24" fill="${PAL.skinT}"/>`}
+  const buried=b>=2.5,kx=640,s0=.84,my=1385-373*s0;
+  if(!buried){
+   let km='happy';if(t>1.3)km='neutral';if(t>=T.kevin)km='shocked';if(t>=T.kevin+1.2)km='happy';if(fast)km='shocked';if(b>=stop)km='happy';if(b>=1.95)km='shocked';
+   s+=K(t,kx,1385,s0,{mood:km,arm:b>=stop?'up':'none',bob,r:kr});
+   if(b>=stop)s+=cake(kx,1385-600*s0-88+(b-stop<.25?-260*(1-(b-stop)/.25):0),.62,3*Math.sin(t*6));else{const cy=1180+bob,cxk=440; // the cake he is "hiding"
+    s+=kArm(kx-95,1385-255*s0+bob,cxk+60,cy+84,40,36)+cake(cxk,cy,.82,-6+kr)+kArm(kx+95,1385-255*s0+bob,kx+165,1385-150*s0+bob+(walk?Math.sin(t*step)*26:0),14,36)}
+   s+=`<g transform="rotate(${kr} ${kx} 1385) translate(0 ${bob*s0})">`+`<g fill="#fff" stroke="${I}" stroke-width="4"><circle cx="${kx-50}" cy="${my+4}" r="17"/><circle cx="${kx+52}" cy="${my-4}" r="19"/><circle cx="${kx+30}" cy="${my+38}" r="14"/><circle cx="${kx-26}" cy="${my+40}" r="12"/></g><circle cx="${kx+66}" cy="${my-34}" r="10" fill="#C0392B" stroke="${I}" stroke-width="4"/></g>`;
+   if(walk)for(let i=0;i<4;i++){const q=(t*1.5+i*.27)%1;s+=drop(kx-120+i*80,850-q*60,12)}
+   if(walk)for(let i=0;i<5;i++){const q=(t*1.2+i*.2)%1;s+=`<circle cx="${430-q*(fast?500:160)}" cy="${1270+q*q*110}" r="9" fill="#F6C1C7" stroke="${I}" stroke-width="3"/>`}
+   if(fast)s+=[0,1,2,3].map(i=>pa(`M${20-i*30+((t*900+i*200)%200)} ${800+i*130} h-150`,'none',9,'#C9D6DE')).join('')}
+  // the avalanche
+  if(b>=1.95){PILE.forEach((p,i)=>{const t0=1.95+i*.05,q=clamp((b-t0)/.4),x=lerp(hx-25,p.x,q),y=lerp(1250,1392-p.row*98,q)-Math.sin(q*3.14)*(260+rnd(i)*160);if(b>t0&&!(p.row==3))s+=cbox(x,y,q<1?q*360:(rnd(i)-.5)*12,1,p.c)});
+   if(buried){let km='shocked';if(t>=T.punch)km='confused';if(t>=T.mean)km='neutral';const u=back((b-2.5)/.25),hy=lerp(1250,1010,u);
+    s+=KH(t,665,hy,.84,{mood:km,r:-6})+`<g fill="#fff" stroke="${I}" stroke-width="4"><circle cx="617" cy="${hy+74}" r="15"/><circle cx="722" cy="${hy+58}" r="18"/><circle cx="700" cy="${hy+98}" r="12"/></g>`+cake(655,hy-160,.5,-12);
+    PILE.forEach((p,i)=>{if(p.row==2)s+=cbox(p.x,1392-196+34,(rnd(i)-.5)*12,1,p.c)});
+    PILE.forEach((p,i)=>{if(p.row==1)s+=cbox(p.x,1392-98,(rnd(i)-.5)*12,1,p.c)});PILE.forEach((p,i)=>{if(p.row==0)s+=cbox(p.x,1392,(rnd(i)-.5)*12,1,p.c)})}}
+  return s},shake:(t,T)=>(t>T.beat+1.95&&t<T.beat+2.5?7:0)+hit(t,T.beat+2.55,18),accent:'#F6C1C7'};
 function frame(id,t){uid=0;const s=SC[id];return `<rect width="1080" height="1920" fill="#fff"/><g transform="${cam(t,s.cam(T),s.shake?s.shake(t,T):0)}">${s.draw(t)}</g>`}
