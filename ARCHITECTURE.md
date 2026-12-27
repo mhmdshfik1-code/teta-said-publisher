@@ -1,7 +1,7 @@
 # Teta Said publisher — architecture
 
 ## Publishing (v1)
-- `queue/<date>_<id>/` (video.mp4, video_tiktok.mp4, thumb.jpg, post.json) → `.github/workflows/publish.yml` (daily cron 16:00 UTC, 1 post/platform/Kuwait-day) → `pub/yt.py` (YouTube Data API) + `pub/buffer_tt.py` (TikTok via Buffer GraphQL). State in `state/posted.json`.
+- `queue/<date>_<id>/` (video.mp4, video_tiktok.mp4, thumb.jpg, post.json) → `.github/workflows/publish.yml` (daily cron 11:17 UTC + backup 13:17 UTC, 1 post/platform/Kuwait-day) → `pub/yt.py` (YouTube Data API) + `pub/buffer_tt.py` (TikTok via Buffer GraphQL). State in `state/posted.json`.
 - Weekly 16:9 compilation: `queue_long/`, `tools/compilation/`, posted by `yt.py --long` on Fridays.
 
 ## Weekly rule «النجاح يتعاد» (Mohammed, 2026-12-15) — every Friday
