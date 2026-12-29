@@ -1,9 +1,10 @@
 name: publish
 on:
   schedule:
-    # GitHub starts scheduled runs hours late, so both are set early. 1 post/platform/Kuwait-day gate: pub/common.py
-    - cron: "17 11 * * *"  # 14:17 Kuwait, main run
-    - cron: "17 13 * * *"  # 16:17 Kuwait, backup: posts only if the main run did not
+    # GitHub starts scheduled runs 4 to 20 h late, so no fixed time can be trusted. Ask every hour;
+    # the gate job lets a scheduled run post only between 17:00 and 23:45 Kuwait (pub/common.py),
+    # and posted_today() keeps it at 1 post/platform/Kuwait day.
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       platform: {description: "youtube | tiktok | long | all | check | stats", default: check}
@@ -13,9 +14,21 @@ on:
       verify: {description: "YouTube video id to inspect", default: ""}
       thumb_for: {description: "YouTube video id to set thumbnail on (with id)", default: ""}
 permissions: {contents: write}
-concurrency: {group: repo-write, cancel-in-progress: false}
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs: {go: "${{ steps.w.outputs.go }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: w
+        env: {EVENT: "${{ github.event_name }}"}
+        run: |
+          if [ "$EVENT" != schedule ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          G=$(python3 pub/common.py window); echo "in posting window: $G"; echo "go=$G" >> "$GITHUB_OUTPUT"
   publish:
+    needs: gate
+    if: needs.gate.outputs.go == 'yes'
+    concurrency: {group: repo-write, cancel-in-progress: false}
     runs-on: ubuntu-latest
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -26,6 +39,7 @@ jobs:
       ID: ${{ inputs.id }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}   # newest state, not the state when the run was queued
       - run: pip install requests
       - name: youtube
         if: env.P == 'youtube' || env.P == 'all' || env.P == 'check' || env.P == 'stats'
@@ -52,4 +66,9 @@ jobs:
         if: always()
         run: |
           git config user.name teta-bot; git config user.email teta-bot@users.noreply.github.com
-          git add state/ out/ 2>/dev/null; git commit -m "publish: $P" && (git pull --rebase -q origin "$GITHUB_REF_NAME"; git push) || echo nothing
+          git add state/ out/ 2>/dev/null || true
+          git diff --cached --quiet && { echo nothing; exit 0; }
+          git commit -m "publish: $P"
+          # a lost state file would post the same episode again, so retry and fail loudly
+          for n in 1 2 3 4 5; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push && exit 0; sleep $((n*5)); done
+          exit 1

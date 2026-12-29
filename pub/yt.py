@@ -148,6 +148,8 @@ if __name__ == "__main__":
             gh_out("youtube long", "nothing due"); sys.exit(0)
         v = upload(tok, m, a.privacy, long=True)
         url = f"https://youtu.be/{v['id']}"
+        if not a.no_mark:
+            mark("youtube_long", m["id"], {"url": url, "privacy": a.privacy})  # first: a later error must not cause a second upload
         tcode, tmsg = set_thumb(tok, m, v["id"])
         gh_out("youtube long thumbnail", f"{tcode} {tmsg}")
         info = verify(tok, v["id"])
@@ -161,6 +163,8 @@ if __name__ == "__main__":
         sys.exit(0)
     v = upload(tok, m, a.privacy)
     url = f"https://youtube.com/shorts/{v['id']}"
+    if not a.no_mark:
+        mark("youtube", m["id"], {"url": url, "privacy": a.privacy})  # first: a later error must not cause a second upload
     tcode, tmsg = set_thumb(tok, m, v["id"])
     gh_out("youtube thumbnail", f"{tcode} {tmsg}")
     info = verify(tok, v["id"])
