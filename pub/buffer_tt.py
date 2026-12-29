@@ -137,6 +137,7 @@ if __name__ == "__main__":
         gh_out("tiktok", "queue empty"); sys.exit(0)
     p = post(m, a.mode)
     gh_out("tiktok", f"{m['id']} -> buffer post {p}")
+    mark("tiktok", m["id"], {"buffer_post": p["id"], "status": p.get("status"), "url": None})  # first: a later error must not cause a second post
     for _ in range(10):
         time.sleep(30)
         s = status(p["id"])
