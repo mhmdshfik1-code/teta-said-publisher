@@ -3,7 +3,7 @@ Scheduled publishing for «تيتا قالت | Teta Said». Keys live only in Gi
 
 - `queue/<date>_<id>/` = `video.mp4` + `post.json` (only `review_passed: true` items are posted, in folder order).
 - `state/posted.json` = what went where (written by the workflow).
-- `publish.yml`: daily 11:17 UTC + backup 13:17 UTC (GitHub starts them 4-7 h late, so posts land about 18:00-21:30 Kuwait), one item per platform. Manual run: platform `check | youtube | tiktok | all | buffer-schema`.
+- `publish.yml`: asks every hour, posts only 17:00-23:45 Kuwait (GitHub starts runs hours late), one item a day per platform. Manual run: platform `check | youtube | tiktok | all | buffer-schema`.
 - YouTube: Data API v3, category Comedy (23), English, `containsSyntheticMedia: true`, not made for kids.
 - TikTok: Buffer API, AI-generated flag on, caption carries "AI-generated · Made with AI".
 - `yt-auth.yml`: one-time OAuth (step `url`, then `exchange` with the redirect URL).

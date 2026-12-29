@@ -31,6 +31,13 @@ def items():
 KW = datetime.timezone(datetime.timedelta(hours=3))  # Kuwait, UTC+3
 
 
+def in_window(now=None):
+    """Scheduled runs may post only 17:00-23:45 Kuwait. A run that GitHub starts after midnight must not
+    use up the new day's single post, and one that starts too close to midnight could finish in the next day."""
+    n = (now or datetime.datetime.now(KW)).astimezone(KW)
+    return datetime.time(17, 0) <= n.time() < datetime.time(23, 45)
+
+
 def posted_today(st, platform):
     """True if this platform already got a post on today's Kuwait date.
     Cron fires hours late, so one late run + the next run can land in the same day;
@@ -111,3 +118,9 @@ def next_long():
             print(f"long {m['id']}: waits, episodes not on YouTube yet: {missing}"); return None
         return m
     return None
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["window"]:
+        print("yes" if in_window() else "no")
