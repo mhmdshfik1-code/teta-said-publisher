@@ -1,6 +1,7 @@
 """Automated pre-publish reviewer. Usage: python3 review.py <id> [...]
 Pass = score >= 8/10 AND no hard fail. Writes review/<id>.json + review/<id>_sheet.jpg"""
 import json,subprocess,sys,re,os,ast
+from master import measure,ok as sound_ok
 SFX_OK={'ووش','بوب','احم','تنهيدة','شهقة','قلب_كارت','كليك','خبطة','كرسي','شفطة_شاي','كوباية','باب','تقليب_ورق','فاااه','أوووه','ضحك','نفخ','ريح','خبطة_وش','لخبطة'}
 BANNED_EN=r"\b(god|allah|jesus|prophet|bible|quran|koran|church|mosque|temple|pray|prayer|religio\w*|muslim|christian|jew\w*|hindu|devil|satan|hell|heaven|paradise|president|government|minister|election|vote|parliament|politic\w*|war|army|military|israel\w*|palestin\w*|gaza|iran|russia|ukraine|america|usa|china|kuwait|saudi|qatar|uae|trump|biden|sisi|stupid|idiot|retard\w*|moron|dumb|lame|deaf|blind|crazy|insane|mental|cripple\w*|fat|kill|dead|die|died|drug\w*|beer|wine|alcohol|sex\w*|naked)\b"
 BANNED_AR=['الله','رب','الجامع','المسجد','الكنيسة','إبليس','الجنة','النار','الشيطان','رئيس','حكومة','حرب','جيش','أعمى','أطرش','مجنون','الأعور']
@@ -10,9 +11,6 @@ def load_bank():
 def approvals(): return json.load(open('approvals.json')) if os.path.exists('approvals.json') else {}
 def ffprobe(p):
   o=json.loads(subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',p],capture_output=True,text=True).stdout);return o
-def loud(p):
-  e=subprocess.run(['ffmpeg','-nostats','-i',p,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
-  m=re.findall(r'I:\s+(-?[\d.]+) LUFS',e);return float(m[-1]) if m else None
 def silences(p,end):
   e=subprocess.run(['ffmpeg','-nostats','-i',p,'-af','silencedetect=n=-40dB:d=2.0','-f','null','-'],capture_output=True,text=True).stderr
   st=[float(x) for x in re.findall(r'silence_start: (-?[\d.]+)',e)];return [s for s in st if s<end-2.5]
@@ -25,7 +23,7 @@ def review(id):
   dur=float(pr['format']['duration'])
   chk('duration 20-35s',20<=dur<=35,f'{dur:.1f}s')
   chk('1080x1920 @30fps',vs['width']==1080 and vs['height']==1920 and vs['r_frame_rate']=='30/1',f"{vs['width']}x{vs['height']} {vs['r_frame_rate']}")
-  L=loud(v) if au else None;chk('audio present, loudness -16..-12 LUFS',L is not None and -16<=L<=-12,f'{L} LUFS')
+  S=measure(v) if au else None;chk('sound: -14 LUFS +-0.5, true peak <= -1 dBTP, no digital silence',S and sound_ok(S),str(S),hard=True)
   sil=silences(v,dur);chk('no dead air >2s',not sil,f'silence at {sil}' if sil else 'ok')
   bad=[f for f,_ in M['fx'] if f not in SFX_OK];chk('sfx whitelist only (no music, no لمعة/صرصار)',not bad,str(bad) if bad else f"{len(M['fx'])} sfx ok",hard=True)
   text=' '.join([E['setup'],E['literal'],E['kevin'],E['punch'],E['meaning'],E['equiv']]).lower()
