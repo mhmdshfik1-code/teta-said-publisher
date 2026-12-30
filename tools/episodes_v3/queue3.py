@@ -2,11 +2,15 @@
 Usage: python3 queue3.py <repo> [id ...]"""
 import json,sys,pathlib,subprocess,shutil
 from master import finish
+from final_check import check
 R=pathlib.Path(sys.argv[1]);E={e['id']:e for e in json.load(open('episodes.json'))};M=json.load(open('meta.json'))
 for i,m in M.items():
   if len(sys.argv)>2 and i not in sys.argv[2:]: continue
   e=E[i];a=json.load(open(f'review/{i}.json'));b=json.load(open(f'review/{i}_v2.json'))
   if not(a['passed'] and b['passed'] and b['score']>=8.5): print('NOT QUEUED',i);continue
+  ok,notes=check(e,f'out/{i}.mp4')   # what is said and what is written, read back from the finished file
+  if notes: print(i,*notes)
+  if not ok: print('NOT QUEUED',i,'- repair the line with patch_line.py');continue
   assert len(m['title'])<=90,(i,len(m['title']))
   d=R/'queue'/f"{m['date']}_{i}";d.mkdir(parents=True,exist_ok=True)
   shutil.copy(f'out/{i}.mp4',d/'video.mp4');shutil.copy(f'thumbs/{i}.jpg',d/'thumb.jpg')
