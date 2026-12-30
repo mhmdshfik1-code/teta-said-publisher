@@ -1,16 +1,16 @@
 {
- "at": "2026-12-25T16:16:18Z",
+ "at": "2026-12-30T17:49:30Z",
  "channel": [
   {
-   "viewCount": "1678",
+   "viewCount": "1717",
    "subscriberCount": "1",
    "hiddenSubscriberCount": false,
-   "videoCount": "19"
+   "videoCount": "23"
   }
  ],
  "videos": {
   "wIs63j8PRJg": {
-   "viewCount": "739",
+   "viewCount": "742",
    "likeCount": "8",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -58,7 +58,7 @@
    "privacy": "public"
   },
   "FDT7Omyc6oY": {
-   "viewCount": "8",
+   "viewCount": "9",
    "likeCount": "0",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -98,7 +98,7 @@
    "privacy": "public"
   },
   "Sv5q3UZMwiQ": {
-   "viewCount": "67",
+   "viewCount": "68",
    "likeCount": "1",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -106,7 +106,7 @@
    "privacy": "public"
   },
   "dApcrV6_BFA": {
-   "viewCount": "74",
+   "viewCount": "77",
    "likeCount": "0",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -130,8 +130,8 @@
    "privacy": "public"
   },
   "HFoa_9WxK5Q": {
-   "viewCount": "33",
-   "likeCount": "0",
+   "viewCount": "34",
+   "likeCount": "1",
    "dislikeCount": "0",
    "favoriteCount": "0",
    "commentCount": "0",
@@ -140,6 +140,38 @@
   "_Q8a0vz8gro": {
    "viewCount": "20",
    "likeCount": "2",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0",
+   "privacy": "public"
+  },
+  "4v4I-aX98Gg": {
+   "viewCount": "1",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0",
+   "privacy": "public"
+  },
+  "uAS_XIqrvq0": {
+   "viewCount": "0",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0",
+   "privacy": "public"
+  },
+  "NOZ2ujMVuvI": {
+   "viewCount": "1",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0",
+   "privacy": "public"
+  },
+  "8JMDBkOCWao": {
+   "viewCount": "0",
+   "likeCount": "0",
    "dislikeCount": "0",
    "favoriteCount": "0",
    "commentCount": "0",

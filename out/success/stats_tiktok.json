@@ -173,7 +173,7 @@
      "value": 0.43
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.900Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -241,7 +241,7 @@
      "value": 3.29
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.910Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -309,7 +309,7 @@
      "value": 2.25
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.911Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -339,14 +339,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 3.48
+     "value": 3.46
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 633
+     "value": 635
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -360,24 +360,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 631
+     "value": 634
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 31.13
+     "value": 31.17
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.28
+     "value": 2.27
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.914Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -407,14 +407,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 3.28
+     "value": 3.27
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 335
+     "value": 336
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -428,7 +428,7 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 335
+     "value": 336
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
@@ -442,10 +442,10 @@
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 1.94
+     "value": 1.93
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.921Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -510,10 +510,10 @@
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 1.46
+     "value": 1.45
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.918Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -564,24 +564,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 206
+     "value": 207
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 8.82
+     "value": 8.85
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 1.82
+     "value": 1.81
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.896Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -632,24 +632,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 91
+     "value": 92
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 3.82
+     "value": 3.87
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 1.59
+     "value": 1.58
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.909Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -700,24 +700,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 94
+     "value": 95
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 6.1
+     "value": 4.27
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.84
+     "value": 1.86
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.907Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -747,14 +747,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 3.08
+     "value": 3.05
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 422
+     "value": 426
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -768,24 +768,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 317
+     "value": 425
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 23.15
+     "value": 17.62
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.64
+     "value": 1.93
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.915Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -815,14 +815,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 2.65
+     "value": 2.63
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 642
+     "value": 646
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -836,24 +836,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 454
+     "value": 645
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 37.08
+     "value": 29.92
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.86
+     "value": 2.26
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.906Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -883,14 +883,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 3.41
+     "value": 3.37
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 176
+     "value": 178
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -904,24 +904,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 174
+     "value": 178
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 11.62
+     "value": 8.32
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 3.01
+     "value": 2.13
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.892Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -972,24 +972,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 213
+     "value": 291
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 26.58
+     "value": 21.08
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 4.45
+     "value": 3.51
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.933Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -1019,14 +1019,14 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 2.51
+     "value": 2.49
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 279
+     "value": 281
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -1040,24 +1040,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 131
+     "value": 281
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 15.45
+     "value": 15.47
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.74
+     "value": 2.73
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.904Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -1108,24 +1108,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 19
+     "value": 112
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 7.02
+     "value": 7.07
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.99
+     "value": 2.95
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.902Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -1162,7 +1162,7 @@
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 182
+     "value": 184
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -1176,24 +1176,24 @@
      "name": "Reach",
      "type": "reach",
      "unit": "count",
-     "value": 0
+     "value": 184
     },
     {
      "description": "The total time people spent watching your video, added up over every view.",
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 10.65
+     "value": 11.35
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 2.76
+     "value": 2.84
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.913Z",
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
@@ -1209,7 +1209,7 @@
      "name": "Reactions",
      "type": "reactions",
      "unit": "count",
-     "value": 2
+     "value": 6
     },
     {
      "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
@@ -1223,14 +1223,286 @@
      "name": "Eng. Rate",
      "type": "engagementRate",
      "unit": "percentage",
-     "value": 2.33
+     "value": 3.05
     },
     {
      "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
      "name": "Video Views",
      "type": "views",
      "unit": "count",
-     "value": 86
+     "value": 197
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 197
+    },
+    {
+     "description": "The total time people spent watching your video, added up over every view.",
+     "name": "Watch Time (min)",
+     "type": "totalTimeWatched",
+     "unit": "count",
+     "value": 13.87
+    },
+    {
+     "description": "How long people watched your video for on average. Shows how well the video holds attention.",
+     "name": "Avg. Watch Time (sec)",
+     "type": "averageTimeWatched",
+     "unit": "count",
+     "value": 3.23
+    }
+   ],
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
+   "notificationStatus": null,
+   "sharedNow": true,
+   "shareMode": "shareNow"
+  },
+  "18_customs": {
+   "id": "6b2edc152b0a871074f9a611",
+   "status": "sent",
+   "externalLink": "https://www.tiktok.com/@tetasaidit/video/7723352333190581511?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "sentAt": "2026-12-25T21:12:32.042Z",
+   "metrics": [
+    {
+     "description": "Also called Likes on TikTok. This shows how many people reacted to your post.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 7
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 4.09
+    },
+    {
+     "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
+     "name": "Video Views",
+     "type": "views",
+     "unit": "count",
+     "value": 171
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 171
+    },
+    {
+     "description": "The total time people spent watching your video, added up over every view.",
+     "name": "Watch Time (min)",
+     "type": "totalTimeWatched",
+     "unit": "count",
+     "value": 11.78
+    },
+    {
+     "description": "How long people watched your video for on average. Shows how well the video holds attention.",
+     "name": "Avg. Watch Time (sec)",
+     "type": "averageTimeWatched",
+     "unit": "count",
+     "value": 2.95
+    }
+   ],
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
+   "notificationStatus": null,
+   "sharedNow": true,
+   "shareMode": "shareNow"
+  },
+  "22_sea": {
+   "id": "6b31403cff2c8162da73d0fd",
+   "status": "sent",
+   "externalLink": "https://www.tiktok.com/@tetasaidit/video/7724025429664812340?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "sentAt": "2026-12-27T16:44:22.979Z",
+   "metrics": [
+    {
+     "description": "Also called Likes on TikTok. This shows how many people reacted to your post.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 14
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 1.49
+    },
+    {
+     "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
+     "name": "Video Views",
+     "type": "views",
+     "unit": "count",
+     "value": 942
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 346
+    },
+    {
+     "description": "The total time people spent watching your video, added up over every view.",
+     "name": "Watch Time (min)",
+     "type": "totalTimeWatched",
+     "unit": "count",
+     "value": 79.55
+    },
+    {
+     "description": "How long people watched your video for on average. Shows how well the video holds attention.",
+     "name": "Avg. Watch Time (sec)",
+     "type": "averageTimeWatched",
+     "unit": "count",
+     "value": 3.8
+    }
+   ],
+   "metricsUpdatedAt": "2026-12-30T11:32:08.372Z",
+   "notificationStatus": null,
+   "sharedNow": true,
+   "shareMode": "shareNow"
+  },
+  "20_cats": {
+   "id": "6b32d59d308dc3a0c64a2a9e",
+   "status": "sent",
+   "externalLink": "https://www.tiktok.com/@tetasaidit/video/7724471135890427144?utm_campaign=tt4d_open_api&utm_source=7103819247981182978",
+   "sentAt": "2026-12-28T21:33:59.410Z",
+   "metrics": [
+    {
+     "description": "Also called Likes on TikTok. This shows how many people reacted to your post.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 4
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 2.5
+    },
+    {
+     "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
+     "name": "Video Views",
+     "type": "views",
+     "unit": "count",
+     "value": 160
+    },
+    {
+     "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
+     "name": "Shares",
+     "type": "shares",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "How many unique people saw your post. Unlike impressions, each person is only counted once. Gives you a sense of how far your content spread.",
+     "name": "Reach",
+     "type": "reach",
+     "unit": "count",
+     "value": 51
+    },
+    {
+     "description": "The total time people spent watching your video, added up over every view.",
+     "name": "Watch Time (min)",
+     "type": "totalTimeWatched",
+     "unit": "count",
+     "value": 9.98
+    },
+    {
+     "description": "How long people watched your video for on average. Shows how well the video holds attention.",
+     "name": "Avg. Watch Time (sec)",
+     "type": "averageTimeWatched",
+     "unit": "count",
+     "value": 2.92
+    }
+   ],
+   "metricsUpdatedAt": "2026-12-30T11:32:08.371Z",
+   "notificationStatus": null,
+   "sharedNow": true,
+   "shareMode": "shareNow"
+  },
+  "23_gravel": {
+   "id": "6b3542a82d966fc1e3bccc96",
+   "status": "sent",
+   "externalLink": "https://tiktok.com/@tetasaidit/video/7725154032062450951",
+   "sentAt": "2026-12-30T17:44:49.981Z",
+   "metrics": [
+    {
+     "description": "Also called Likes on TikTok. This shows how many people reacted to your post.",
+     "name": "Reactions",
+     "type": "reactions",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The number of comments your post received. Shows when your post is starting conversations, not just getting seen.",
+     "name": "Comments",
+     "type": "comments",
+     "unit": "count",
+     "value": 0
+    },
+    {
+     "description": "The percentage of people who interacted with your post compared to how many saw it. Balances views and actions to show how compelling your posts are.",
+     "name": "Eng. Rate",
+     "type": "engagementRate",
+     "unit": "percentage",
+     "value": 0
+    },
+    {
+     "description": "How many times your video was watched. Helps you understand how much attention your video content gets.",
+     "name": "Video Views",
+     "type": "views",
+     "unit": "count",
+     "value": 0
     },
     {
      "description": "How many times your post was shared by others. A sign your content is reaching beyond your immediate audience.",
@@ -1251,17 +1523,17 @@
      "name": "Watch Time (min)",
      "type": "totalTimeWatched",
      "unit": "count",
-     "value": 3.28
+     "value": 0
     },
     {
      "description": "How long people watched your video for on average. Shows how well the video holds attention.",
      "name": "Avg. Watch Time (sec)",
      "type": "averageTimeWatched",
      "unit": "count",
-     "value": 1.9
+     "value": 0
     }
    ],
-   "metricsUpdatedAt": "2026-12-25T01:16:09.898Z",
+   "metricsUpdatedAt": "2026-12-30T17:43:04.254Z",
    "notificationStatus": null,
    "sharedNow": true,
    "shareMode": "shareNow"
