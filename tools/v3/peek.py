@@ -2,7 +2,7 @@
 never committed or reused. YouTube refuses yt-dlp from GitHub runners (403, 2026-12-24), so there are no captions here."""
 import base64, json, pathlib, requests
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-for r in [{"id": i} for i in ("YtnYukvo_Wo", "dgw0MUTPY-M", "Gb5iU-jo4L8", "-yV6-VMkdcs")]:
+for r in json.loads((ROOT / "out/v3/scout.json").read_text())["top5"]:
     for n in (1, 2, 3):
         g = requests.get(f"https://i.ytimg.com/vi/{r['id']}/hq{n}.jpg", timeout=30)
         if g.ok:
