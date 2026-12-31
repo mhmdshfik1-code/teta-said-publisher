@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T07:43:36+00:00",
+ "at": "2026-12-31T07:45:52+00:00",
  "source": "YouTube Data API v3",
  "rule": "views / channel median of last 20 Shorts older than 72h",
  "channels": {
@@ -7,37 +7,37 @@
    "title": "Steven He",
    "subs": 14500000,
    "sampled": 20,
-   "median_views": 196684.0
+   "median_views": 196691.0
   },
   "UCywGsTdh_qqZUYmA2Gro2CA": {
    "title": "Loic Suberville",
    "subs": 2980000,
    "sampled": 20,
-   "median_views": 342688.0
+   "median_views": 342686.0
   },
   "@keemokaziofficial": {
    "title": "KEEMOKAZI",
    "subs": 12700000,
    "sampled": 20,
-   "median_views": 424794.0
+   "median_views": 424811.5
   },
   "@dullamulla": {
    "title": "Dulla Mulla",
    "subs": 1670000,
    "sampled": 20,
-   "median_views": 657563.0
+   "median_views": 657563.5
   },
   "@myrkott_studio": {
    "title": "myrkott ",
    "subs": 2840000,
    "sampled": 20,
-   "median_views": 461270.0
+   "median_views": 461271.0
   },
   "@circletoonshd": {
    "title": "CircleToonsHD",
    "subs": 4180000,
    "sampled": 20,
-   "median_views": 4062174.5
+   "median_views": 4062185.0
   },
   "@TheOdd1sOut": {
    "title": "TheOdd1sOut",
@@ -65,12 +65,12 @@
    "description": "",
    "published": "2026-12-21T20:00:16Z",
    "dur": 15,
-   "views": 6443971,
-   "likes": 141939,
+   "views": 6444070,
+   "likes": 141940,
    "comments": 670,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 196684.0,
+   "median": 196691.0,
    "mult": 32.76
   },
   {
@@ -81,11 +81,11 @@
    "published": "2026-12-24T20:00:15Z",
    "dur": 23,
    "views": 2556852,
-   "likes": 43057,
+   "likes": 43061,
    "comments": 393,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 196684.0,
+   "median": 196691.0,
    "mult": 13.0
   },
   {
@@ -95,12 +95,12 @@
    "description": "",
    "published": "2026-10-30T12:55:30Z",
    "dur": 65,
-   "views": 4000721,
-   "likes": 231425,
+   "views": 4000786,
+   "likes": 231429,
    "comments": 2367,
    "channel": "Loic Suberville",
    "handle": "UCywGsTdh_qqZUYmA2Gro2CA",
-   "median": 342688.0,
+   "median": 342686.0,
    "mult": 11.67
   },
   {
@@ -110,12 +110,12 @@
    "description": "",
    "published": "2026-12-24T04:30:38Z",
    "dur": 33,
-   "views": 2024624,
-   "likes": 53011,
+   "views": 2024723,
+   "likes": 53013,
    "comments": 443,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 196684.0,
+   "median": 196691.0,
    "mult": 10.29
   },
   {
@@ -126,7 +126,7 @@
    "published": "2026-07-11T13:36:37Z",
    "dur": 51,
    "views": 26350775,
-   "likes": 771070,
+   "likes": 771069,
    "comments": 6521,
    "channel": "TheOdd1sOut",
    "handle": "@TheOdd1sOut",
@@ -142,8 +142,8 @@
    "description": "#shorts #animation #cartoon #funny #comedy \nKelly Jensen ➤ https://www.instagram.com/kelly_anne_art/\nClaire Anne ➤ https://instagram.com/clay.moth\nAmelia Rosenbalm ➤ https://www.instagram.com/galloame/\nRikikuniyuki_art ➤ https://www.instagram.com/rikikuniyuki_art/\nJulia Klimas ➤ https://twitter.com/",
    "published": "2026-04-18T15:01:31Z",
    "dur": 32,
-   "views": 25697400,
-   "likes": 281677,
+   "views": 25697408,
+   "likes": 281676,
    "comments": 2316,
    "channel": "TheOdd1sOut",
    "handle": "@TheOdd1sOut",
@@ -162,7 +162,7 @@
    "comments": 4670,
    "channel": "Dulla Mulla",
    "handle": "@dullamulla",
-   "median": 657563.0,
+   "median": 657563.5,
    "mult": 9.16
   },
   {
@@ -188,11 +188,11 @@
    "published": "2026-12-15T20:00:38Z",
    "dur": 12,
    "views": 1179941,
-   "likes": 38535,
+   "likes": 38536,
    "comments": 393,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 196684.0,
+   "median": 196691.0,
    "mult": 6.0
   },
   {
@@ -203,11 +203,11 @@
    "published": "2026-09-26T13:51:54Z",
    "dur": 29,
    "views": 20692071,
-   "likes": 632560,
+   "likes": 632562,
    "comments": 5171,
    "channel": "CircleToonsHD",
    "handle": "@circletoonshd",
-   "median": 4062174.5,
+   "median": 4062185.0,
    "mult": 5.09
   },
   {
@@ -217,12 +217,12 @@
    "description": "",
    "published": "2026-12-25T23:45:11Z",
    "dur": 11,
-   "views": 2051487,
-   "likes": 42641,
+   "views": 2051859,
+   "likes": 42644,
    "comments": 578,
    "channel": "KEEMOKAZI",
    "handle": "@keemokaziofficial",
-   "median": 424794.0,
+   "median": 424811.5,
    "mult": 4.83
   },
   {
@@ -233,11 +233,11 @@
    "published": "2026-10-17T10:23:19Z",
    "dur": 22,
    "views": 18590920,
-   "likes": 445137,
+   "likes": 445139,
    "comments": 4921,
    "channel": "CircleToonsHD",
    "handle": "@circletoonshd",
-   "median": 4062174.5,
+   "median": 4062185.0,
    "mult": 4.58
   },
   {
@@ -247,7 +247,7 @@
    "description": "",
    "published": "2026-12-18T14:00:11Z",
    "dur": 16,
-   "views": 2953716,
+   "views": 2953835,
    "likes": 29087,
    "comments": 588,
    "channel": "Alan's Universe",
@@ -267,7 +267,7 @@
    "comments": 373,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 196684.0,
+   "median": 196691.0,
    "mult": 4.36
   },
   {
@@ -277,12 +277,12 @@
    "description": "",
    "published": "2026-12-24T23:44:14Z",
    "dur": 54,
-   "views": 1833504,
-   "likes": 31280,
+   "views": 1833969,
+   "likes": 31284,
    "comments": 246,
    "channel": "KEEMOKAZI",
    "handle": "@keemokaziofficial",
-   "median": 424794.0,
+   "median": 424811.5,
    "mult": 4.32
   },
   {
@@ -293,11 +293,11 @@
    "published": "2026-12-26T14:55:03Z",
    "dur": 111,
    "views": 1339781,
-   "likes": 79208,
+   "likes": 79213,
    "comments": 1942,
    "channel": "Loic Suberville",
    "handle": "UCywGsTdh_qqZUYmA2Gro2CA",
-   "median": 342688.0,
+   "median": 342686.0,
    "mult": 3.91
   },
   {
@@ -308,7 +308,7 @@
    "published": "2026-02-21T16:02:29Z",
    "dur": 33,
    "views": 9567048,
-   "likes": 268735,
+   "likes": 268734,
    "comments": 5131,
    "channel": "TheOdd1sOut",
    "handle": "@TheOdd1sOut",
@@ -327,7 +327,7 @@
    "comments": 99,
    "channel": "KEEMOKAZI",
    "handle": "@keemokaziofficial",
-   "median": 424794.0,
+   "median": 424811.5,
    "mult": 3.57
   },
   {
@@ -337,7 +337,7 @@
    "description": "#animation #funny #warriorcats",
    "published": "2026-02-13T17:49:06Z",
    "dur": 113,
-   "views": 9395273,
+   "views": 9395276,
    "likes": 341905,
    "comments": 2133,
    "channel": "TheOdd1sOut",
@@ -357,7 +357,7 @@
    "comments": 95,
    "channel": "Steven He",
    "handle": "@StevenHe",
-   "median": 196684.0,
+   "median": 196691.0,
    "mult": 3.43
   }
  ]
