@@ -118,5 +118,35 @@
   "events": 53,
   "max_gap": 3.1000000000000014,
   "layout": "v3-street"
+ },
+ {
+  "id": "39_soup",
+  "dur": 23.4,
+  "gag_at": 0.0,
+  "card_at": 17.7,
+  "motion_1s": 1.3016385888203017,
+  "events": 21,
+  "max_gap": 3.0,
+  "layout": "v3-soup"
+ },
+ {
+  "id": "40_snow",
+  "dur": 21.0,
+  "gag_at": 0.0,
+  "card_at": 15.9,
+  "motion_1s": 3.165732524577047,
+  "events": 30,
+  "max_gap": 3.0,
+  "layout": "v3-garden"
+ },
+ {
+  "id": "41_menu",
+  "dur": 21.6,
+  "gag_at": 0.0,
+  "card_at": 16.5,
+  "motion_1s": 2.271955018289895,
+  "events": 22,
+  "max_gap": 3.3000000000000007,
+  "layout": "v3-cafe"
  }
 ]
