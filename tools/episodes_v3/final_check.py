@@ -7,7 +7,7 @@ WHISPER_MODEL = local model folder (default downloads mobiuslabsgmbh/faster-whis
 A FAIL on speech means: hear that line alone (the transcript also errs), then repair only that line with patch_line.py."""
 import difflib,json,os,pathlib,re,subprocess,sys,numpy as np
 MODEL=os.environ.get('WHISPER_MODEL','mobiuslabsgmbh/faster-whisper-large-v3-turbo')
-NUM={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','10':'ten','70':'seventy','%':'percent'}
+NUM={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','10':'ten','11':'eleven','40':'forty','70':'seventy','%':'percent'}
 ACCENT={('teta','teda'),('pot','part')}   # (script, heard): Teta said fast; the narrator's British short o. Checked 2026-12-31: same on every take
 class NoTool(Exception): pass
 def norm(t):

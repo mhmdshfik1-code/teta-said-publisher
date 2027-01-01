@@ -1,1 +1,90 @@
-{"22_sea": ["0.3", "WHY,<br>KEVIN?"], "23_gravel": ["0.1", "EAT. IT."], "24_bath": ["0.4", "SEND<br>HELP"], "25_camel": ["T.punch+0.5", "WHO'S<br>CROOKED?"], "26_leaky": ["T.beat+1.3", "IT'S<br>FINE."], "27_elder": ["T.beat+2.5", "GRANDMA<br>ARRIVED"], "28_shore": ["0.6", "KICK<br>HARDER!"], "29_applause": ["T.beat+1.9", "ONE<br>CLAP"], "30_jar": ["T.beat+1.95", "NO<br>HANDS!"], "31_neighbor": ["T.teta+0.8", "MOVING<br>DAY"], "20_cats": ["0.25", "NOT<br>ME."], "21_liar": ["0.5", "WHAT<br>CAKE?"], "39_soup": ["0.3", "HOME<br>MADE?"], "40_snow": ["0.4", "ALL<br>CLEAN!"], "41_menu": ["T.beat+2.6", "BURNED<br>WATER"]}
+{
+ "22_sea": [
+  "0.3",
+  "WHY,<br>KEVIN?"
+ ],
+ "23_gravel": [
+  "0.1",
+  "EAT. IT."
+ ],
+ "24_bath": [
+  "0.4",
+  "SEND<br>HELP"
+ ],
+ "25_camel": [
+  "T.punch+0.5",
+  "WHO'S<br>CROOKED?"
+ ],
+ "26_leaky": [
+  "T.beat+1.3",
+  "IT'S<br>FINE."
+ ],
+ "27_elder": [
+  "T.beat+2.5",
+  "GRANDMA<br>ARRIVED"
+ ],
+ "28_shore": [
+  "0.6",
+  "KICK<br>HARDER!"
+ ],
+ "29_applause": [
+  "T.beat+1.9",
+  "ONE<br>CLAP"
+ ],
+ "30_jar": [
+  "T.beat+1.95",
+  "NO<br>HANDS!"
+ ],
+ "31_neighbor": [
+  "T.teta+0.8",
+  "MOVING<br>DAY"
+ ],
+ "20_cats": [
+  "0.25",
+  "NOT<br>ME."
+ ],
+ "21_liar": [
+  "0.5",
+  "WHAT<br>CAKE?"
+ ],
+ "39_soup": [
+  "0.3",
+  "HOME<br>MADE?"
+ ],
+ "40_snow": [
+  "0.4",
+  "ALL<br>CLEAN!"
+ ],
+ "41_menu": [
+  "T.beat+2.6",
+  "BURNED<br>WATER"
+ ],
+ "32_greet": [
+  "T.punch+.8",
+  "JUST SAY<br>HELLO"
+ ],
+ "33_saw": [
+  "T.punch+.9",
+  "TOO MANY<br>COOKIES"
+ ],
+ "34_bean": [
+  "T.punch+.8",
+  "STILL<br>SINGLE"
+ ],
+ "35_lookup": [
+  "T.punch+.9",
+  "NOT<br>JEALOUS"
+ ],
+ "36_traffic": [
+  "T.tag+.5",
+  "ON MY<br>WAY!"
+ ],
+ "37_pigeons": [
+  "T.beat+1.5",
+  "PAY<br>DAY!"
+ ],
+ "38_donkey": [
+  "T.punch+.9",
+  "TEAM<br>DONKEY"
+ ]
+}

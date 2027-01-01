@@ -148,5 +148,75 @@
   "events": 22,
   "max_gap": 3.3000000000000007,
   "layout": "v3-cafe"
+ },
+ {
+  "id": "34_bean",
+  "dur": 20.5,
+  "gag_at": 0.0,
+  "card_at": 15.8,
+  "motion_1s": 1.2335783893461363,
+  "events": 25,
+  "max_gap": 2.8000000000000007,
+  "layout": "v3-matchmaker"
+ },
+ {
+  "id": "36_traffic",
+  "dur": 23.8,
+  "gag_at": 2.9,
+  "card_at": 18.1,
+  "motion_1s": 6.234146376314587,
+  "events": 63,
+  "max_gap": 2.3999999999999995,
+  "layout": "v3-phonecall"
+ },
+ {
+  "id": "32_greet",
+  "dur": 23.0,
+  "gag_at": 2.2,
+  "card_at": 17.4,
+  "motion_1s": 3.4937646462048466,
+  "events": 19,
+  "max_gap": 2.8,
+  "layout": "v3-doorstep"
+ },
+ {
+  "id": "33_saw",
+  "dur": 22.3,
+  "gag_at": 0.0,
+  "card_at": 16.8,
+  "motion_1s": 3.282078760859625,
+  "events": 55,
+  "max_gap": 2.9000000000000004,
+  "layout": "v3-stairs"
+ },
+ {
+  "id": "35_lookup",
+  "dur": 26.6,
+  "gag_at": 0.0,
+  "card_at": 20.1,
+  "motion_1s": 1.1282989683356197,
+  "events": 19,
+  "max_gap": 3.4000000000000004,
+  "layout": "v3-tower"
+ },
+ {
+  "id": "37_pigeons",
+  "dur": 24.3,
+  "gag_at": 0.0,
+  "card_at": 18.4,
+  "motion_1s": 5.627702403406492,
+  "events": 66,
+  "max_gap": 2.6999999999999993,
+  "layout": "v3-rooftop"
+ },
+ {
+  "id": "38_donkey",
+  "dur": 23.6,
+  "gag_at": 2.7,
+  "card_at": 17.9,
+  "motion_1s": 2.046410608139003,
+  "events": 28,
+  "max_gap": 2.9000000000000004,
+  "layout": "v3-workshop"
  }
 ]
