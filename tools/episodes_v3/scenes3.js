@@ -410,4 +410,123 @@ SC['21_liar']={cam:T=>[[0,450,930,1.12],[1.3,620,920,1.5],[T.teta,215,860,1.65],
     PILE.forEach((p,i)=>{if(p.row==2)s+=cbox(p.x,1392-196+34,(rnd(i)-.5)*12,1,p.c)});
     PILE.forEach((p,i)=>{if(p.row==1)s+=cbox(p.x,1392-98,(rnd(i)-.5)*12,1,p.c)});PILE.forEach((p,i)=>{if(p.row==0)s+=cbox(p.x,1392,(rnd(i)-.5)*12,1,p.c)})}}
   return s},shake:(t,T)=>(t>T.beat+1.95&&t<T.beat+2.5?7:0)+hit(t,T.beat+2.55,18),accent:'#F6C1C7'};
+/* ---------- 39 SOUP: whatever the ladle lifts, it is not vegetables ---------- */
+const chefHat=(x,y,s,r=0)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,pa('M-88 0 V-56 Q-150 -84 -118 -140 Q-92 -176 -56 -158 Q-34 -208 16 -194 Q52 -204 66 -162 Q118 -170 124 -122 Q132 -78 88 -56 V0Z','#fff',7)+pa('M-88 -22 H88','none',6,'#C9D1D7'));
+const courier=(x,y,s,t,o={})=>{const b=(t%2.9)>2.75;return G(`translate(${x} ${y}) rotate(${o.r||0}) scale(${s})`,(o.body===0?'':pa('M-120 300 Q-130 130 0 118 Q130 130 120 300Z','#4F7A5B',7)+pa('M0 124 V300','none',6)+rc(36,176,62,40,'#fff',6,5)+tx(67,206,28,'FAST',I,'BN'))
+ +el(0,20,88,98,'#B97F52',6)+(b?pa('M-48 10 h30 M18 10 h30','none',7):el(-32,10,17,21,'#fff',4)+el(32,10,17,21,'#fff',4)+`<circle cx="${-32+(o.look||0)*7}" cy="13" r="8" fill="${I}"/><circle cx="${32+(o.look||0)*7}" cy="13" r="8" fill="${I}"/>`)
+ +pa('M-46 62 Q-24 38 0 54 Q24 38 46 62 Q22 74 0 64 Q-22 74 -46 62Z',I,2)+(o.smile?pa('M-24 84 Q0 102 24 84','none',6):pa('M-16 88 h32','none',6))
+ +pa('M-104 -6 Q-112 -130 0 -134 Q112 -130 104 -6 Q60 -34 0 -34 Q-60 -34 -104 -6Z','#6E9B7A',7)+pa('M-22 -132 Q0 -90 -20 -36 M22 -132 Q0 -90 20 -36','none',5)
+ +pa('M-92 6 Q-88 90 -40 112','none',7))};
+const noodle=(x,y,s,t)=>G(`translate(${x} ${y}) scale(${s})`,[0,1,2].map(i=>pa(`M${-60+i*36} 0 q${16+6*Math.sin(t*5+i)} 34 0 62 q-14 26 4 ${46+i*10}`,'none',15)+pa(`M${-60+i*36} 0 q${16+6*Math.sin(t*5+i)} 34 0 62 q-14 26 4 ${46+i*10}`,'none',8,'#F2D98C')).join(''));
+const food={box:(x,y)=>G(`translate(${x} ${y})`,rc(-98,-112,196,112,'#fff',8,7)+`<rect x="-95" y="-109" width="190" height="34" fill="${PAL.orange}"/>`+tx(0,-26,50,'TAKEOUT',I,'BN')),
+ burger:(x,y)=>G(`translate(${x} ${y})`,pa('M-84 -64 Q-80 -136 0 -138 Q80 -136 84 -64Z','#E9B44C',7)+[[-36,-100],[6,-116],[40,-96]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="8" ry="5" fill="#fff"/>`).join('')+pa('M-92 -62 Q-70 -40 -46 -58 Q-22 -38 0 -58 Q24 -38 46 -58 Q70 -40 92 -62Z','#8CCB9B',5)+rc(-86,-46,172,24,'#7A4A2B',10,6)+rc(-80,-24,160,26,'#E9B44C',12,6)),
+ fries:(x,y)=>G(`translate(${x} ${y})`,[-50,-28,-6,16,38].map((q,i)=>`<rect x="${q}" y="${-150-(i%2)*22}" width="18" height="110" fill="${PAL.shirtK}" stroke="${I}" stroke-width="5" transform="rotate(${(i-2)*4} ${q} -60)"/>`).join('')+pa('M-66 -88 Q0 -62 66 -88 L52 0 H-52Z','#C0392B',7)),
+ carrot:(x,y)=>G(`translate(${x+4} ${y-44}) rotate(38) scale(1.5)`,pa('M-46 -16 Q-50 10 -40 18 L62 4Z',PAL.orange,5)+pa('M-46 0 l-34 -16 M-46 0 l-38 4 M-46 0 l-28 20','none',7,'#4F7A5B'))};
+const ladle=(x,y,hx,hy)=>pa(`M${x-60} ${y} L${hx} ${hy}`,'none',24)+pa(`M${x-60} ${y} L${hx} ${hy}`,'none',13,'#C9D1D7')+pa(`M${x-92} ${y-6} H${x+92} Q${x+82} ${y+74} ${x} ${y+74} Q${x-82} ${y+74} ${x-92} ${y-6}Z`,'#C9D1D7',7);
+SC['39_soup']={cam:T=>[[0,470,900,1.08],[1.2,390,880,1.38],[T.teta,690,870,1.22],[T.kevin,340,900,1.45],[T.beat,480,880,1.05],[T.beat+.75,520,800,1.3],[T.beat+1.5,520,880,1.05],[T.beat+2.1,530,860,1.4],[T.punch,420,880,1.32],[T.tag,730,880,1.3],[T.mean,600,600,1.05]],
+ draw(t){const b=t-T.beat,px=560,ry=1000,kx=200,s0=.88,fy=1385,tip=t>=T.tag&&t<T.mean;
+  let s=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`+pa('M-900 1370 H2000');
+  s+=rc(390,1180,340,190,'#fff',12,7)+rc(425,1222,270,108,'#DDF1F5',10,6)+[0,1,2,3].map(i=>pa(`M${470+i*60} 1178 q${10*Math.sin(t*16+i)} -16 0 -26`,'none',13,PAL.orange)).join('');
+  let tm='side';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  s+=Te(t,895,1385,.84,{mood:tm,arm:tip?'none':undefined});
+  let km='happy';if(t>.0&&t<.5)km='shocked';if(t>=T.teta+.5)km='shocked';if(t>=T.kevin)km='happy';if(b>=.1)km='shocked';if(b>=.75&&b<1.5)km='confused';if(t>=T.punch)km='shocked';if(t>=T.tag)km='neutral';
+  s+=K(t,kx,fy,s0,{mood:km,arm:'none'})+chefHat(kx,fy-590*s0,.95,-6+3*Math.sin(t*4));
+  // steam + pot back
+  for(let i=0;i<4;i++){const q=(t*.6+i*.25)%1;s+=`<circle cx="${px-90+i*60+Math.sin(t*3+i)*12}" cy="${ry-60-q*260}" r="${16+q*22}" fill="#EEF2F4" opacity="${(1-q)*.9}"/>`}
+  s+=el(px,ry,158,34,'#C8502B',7);
+  // one lift per item: [start, up, hold until, item]
+  const L=[[-.3,.0,1.15,'box'],[T.teta+.45,T.teta+.8,T.kevin-.05,'burger'],[T.kevin+.1,T.kevin+.4,T.beat-.05,'carrot'],[T.beat+.05,T.beat+.3,T.beat+.7,'fries'],[T.beat+.72,T.beat+1.0,T.beat+1.5,'bill']];
+  let y=1090,it=null;for(const [a,u,h,n] of L){if(t>=a&&t<h+.25){y=t<h?lerp(1090,840,back((t-a)/(u-a))):lerp(840,1090,(t-h)/.22);it=n}}
+  const guy=b>=1.5;
+  if(!guy){y+=Math.sin(t*9)*5;const hx=385,hy=y-210;
+   if(it=='bill'){const u=clamp((b-.9)/.45),len=60+330*u;let z='';for(let i=0;i<6;i++)if(len>90+i*52)z+=pa(`M-58 ${70+i*52} h${60+(i*37)%40} M44 ${70+i*52} h18`,'none',7,'#5B7083');
+     s+=G(`translate(${px} ${y-len}) rotate(${4*Math.sin(t*8)} 0 ${len})`,pa(`M-82 0 l20 14 l21 -14 l21 14 l20 -14 l21 14 l20 -14 l21 14 l20 -14 V${len} H-82Z`,'#fff',7)+(len>120?tx(0,58,46,'DELIVERY',PAL.orange,'BN'):'')+z)}
+   else if(it)s+=food[it](px,y+4);
+   if(it&&y<1000)for(let i=0;i<3;i++)s+=drop(px-54+i*54,y+96+((t*420+i*70)%150),11,'#C8502B');
+   s+=ladle(px,y,hx,hy)+kArm(kx+108*s0,fy-255*s0,hx,hy,40,38)}
+  else{const u=back((b-1.5)/.3),hy=lerp(1180,t>=T.punch?800:770,u)+Math.sin(t*3)*5;
+   s+=courier(px,hy,1,t,{r:3*Math.sin(t*2.4),look:t<T.punch?-1:tip?1:-1,smile:t>=T.punch})+noodle(px-6,hy-128,1.15,t);
+   if(t<T.mean){const w=Math.sin(t*12)*14;s+=pa(`M${px+104} ${hy+190} Q${px+170} ${hy+130} ${px+150+w*.4} ${hy+50}`,'none',38,'#4F7A5B')+`<circle cx="${px+150+w}" cy="${hy+34}" r="23" fill="#B97F52" stroke="${I}" stroke-width="4"/>`}
+   s+=kArm(kx+108*s0,fy-255*s0,kx+160,fy-430*s0,24,38);
+   s+=burst(t,T.beat+1.5,px,ry,11,760,(x,y,i)=>drop(x,y,15,'#C8502B'))}
+  s+=kArm(kx-108*s0,fy-255*s0,kx-150,guy?fy-430*s0:fy-120*s0,-16,38);
+  // pot front
+  s+=pa(`M${px-158} ${ry+14} h-44 v46 h52 M${px+158} ${ry+14} h44 v46 h-52`,'none',15)+pa(`M${px-160} ${ry} Q${px} ${ry+62} ${px+160} ${ry} L${px+146} ${ry+130} Q${px+142} ${ry+156} ${px+112} ${ry+156} H${px-112} Q${px-142} ${ry+156} ${px-146} ${ry+130}Z`,PAL.scarf2,7)+pa(`M${px-118} ${ry+50} v54`,'none',12,'#F6C1C7');
+  if(t<T.beat)s+=rc(px-112,ry+62,224,62,'#fff',10,6)+tx(px,ry+110,50,'HOMEMADE',I,'BN');
+  else s+=G(`translate(${px} ${ry+93}) rotate(${clamp((b-1.5)/.2)*13})`,rc(-112,-31,224,62,'#fff',10,6)+tx(0,17,50,'HOMEMADE',I,'BN'));
+  if(tip){const u=ease((t-T.tag)/.25),q=seg(t,T.tag+.35,T.tag+.75);s+=pa(`M${895-100} ${1385-255*.84} Q770 1130 ${lerp(790,752,u)} ${lerp(1200,985,u)}`,'none',40,PAL.teal)+`<circle cx="${lerp(790,752,u)}" cy="${lerp(1200,985,u)}" r="23" fill="${PAL.skinT}"/>`;
+   const cx=lerp(745,705,q),cy=lerp(950,845,q)-Math.sin(q*3.14)*110;s+=el(cx,cy,24*Math.max(.25,Math.abs(Math.cos(q*9))),24,PAL.gold,5)}
+  return s},shake:(t,T)=>hit(t,T.beat+1.5,16),accent:'#F2C14E'};
+
+/* ---------- 40 SNOW: dishes hidden in the garden, and the sun has plans ---------- */
+const DISH=[...Array(13)].map((_,i)=>({k:['plate','pan','cup','plate','bowl'][i%5],x:(rnd(i+3)-.5)*56,f:['#fff','#9AA6AE','#F2B6A0','#DDF1F5','#F2C14E'][(i*3)%5]}));
+const dish=(d,x,y)=>G(`translate(${x} ${y})`,d.k=='plate'?pa('M-118 -28 H118 Q92 0 54 0 H-54 Q-92 0 -118 -28Z',d.f,6)+pa('M-60 -30 q14 26 30 4 q12 22 34 -2','none',9,'#A8573A'):
+ d.k=='pan'?pa('M96 -30 L230 -52','none',26)+pa('M-104 -44 H104 L92 -4 Q90 0 82 0 H-82 Q-90 0 -92 -4Z','#5B7083',6)+pa('M-40 -42 q8 30 22 4 q14 24 26 -4','none',9,'#F2D98C'):
+ d.k=='cup'?pa('M52 -44 q40 4 12 34','none',11)+rc(-54,-52,108,52,d.f,10,6)+pa('M-30 -50 v22 M0 -50 v32','none',9,'#7A4A2B'):
+ pa('M-92 -48 H92 Q84 0 40 0 H-40 Q-84 0 -92 -48Z',d.f,6)+pa('M-50 -48 q10 34 26 2','none',10,'#C8502B'));
+const DH=d=>d.k=='plate'?30:d.k=='pan'?44:d.k=='cup'?52:48;
+SC['40_snow']={cam:T=>[[0,480,930,1.05],[1.3,400,930,1.35],[T.teta,720,760,1.15],[T.kevin,330,920,1.4],[T.beat,520,880,1.0],[T.beat+.95,590,930,1.2],[T.beat+1.9,520,900,1.0],[T.punch,400,900,1.28],[T.tag,790,900,1.38],[T.mean,600,600,1.05]],
+ draw(t){const b=t-T.beat,mx=585,kx=215,s0=.88,fy=1385,melt=ease(clamp((b-.45)/1.9)),H=lerp(650,0,clamp(melt)),gone=b>1.9;
+  const su=ease((t-T.teta-.1)/.8),hot=clamp((b-.2)/.8),sunx=lerp(1250,885,su),suny=lerp(300,600,su);
+  let s=G(`translate(${sunx} ${suny}) scale(${1+.35*hot+.03*Math.sin(t*8)}) translate(${-sunx} ${-suny})`,sun(sunx,suny,t*2)+(t>T.kevin?`<circle cx="${sunx-20}" cy="${suny-8}" r="6" fill="${I}"/><circle cx="${sunx+20}" cy="${suny-8}" r="6" fill="${I}"/>`+pa(`M${sunx-20} ${suny+14} q20 20 40 0`,'none',6):''));
+  s+=cloud(lerp(800,1150,su),480,1.15)+cloud(170-t*6,500,.8);
+  const green=clamp((b-.6)/1.5);
+  s+=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EDF4F7"/><g opacity="${green}"><rect x="-900" y="1370" width="2900" height="1200" fill="#B9DDBF"/></g>`+pa('M-900 1370 H2000');
+  if(green>.3)for(let i=0;i<11;i++){const x=-60+i*118;s+=pa(`M${x} 1370 q-4 -24 -14 -34 M${x} 1370 q2 -28 4 -40 M${x} 1370 q8 -22 18 -28`,'none',7,'#4F7A5B');if(i%3==1)s+=pa(`M${x+40} 1370 v-44`,'none',6,'#4F7A5B')+el(x+40,1318,15,15,'#F6C1C7',5)}
+  if(b<1.2)for(let i=0;i<22;i++){const q=(t*.28+rnd(i))%1;s+=`<circle cx="${rnd(i+40)*1080+Math.sin(t*2+i)*18}" cy="${380+q*980}" r="${7+rnd(i+9)*7}" fill="#fff" stroke="#9DB4C2" stroke-width="4" opacity="${1-clamp(b)}"/>`}
+  let tm='side';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='smug';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  const tag=t>=T.tag-.05&&t<T.mean;
+  s+=Te(t,900,1385,.84,{mood:tm,arm:tag?'none':undefined});
+  // the tower, and the snow over it
+  const wob=(b>1?Math.sin(t*7)*clamp(b-1)*7:0);let y=1374,tw='';DISH.forEach((d,i)=>{tw+=dish(d,mx+d.x+wob*i/5,y);y-=DH(d)});s+=tw;
+  if(H>8){const w=lerp(215,300,melt);s+=pa(`M${mx-w} 1376 Q${mx-w*.92} ${1376-H*.62} ${mx-w*.42} ${1376-H*.86} Q${mx-20} ${1376-H*1.12} ${mx+w*.4} ${1376-H*.84} Q${mx+w*.95} ${1376-H*.6} ${mx+w} 1376Z`,'#fff',7)+pa(`M${mx-w*.6} ${1376-H*.4} q30 -26 62 -12 M${mx+w*.2} ${1376-H*.62} q34 -18 58 4`,'none',7,'#C9D6DE');
+   // things that refuse to stay hidden
+   if(melt<.5){s+=G(`translate(${mx-118} ${1376-H*.5}) rotate(-38)`,dish(DISH[0],0,0))+G(`translate(${mx+110} ${1376-H*.28}) rotate(28)`,dish(DISH[2],0,0))+G(`translate(${mx+72} ${1376-H*.74}) rotate(-24) scale(.9)`,dish(DISH[1],0,0))}
+   if(b>.4)for(let i=0;i<6;i++){const q=(t*1.3+i*.17)%1;s+=drop(mx-w*.8+i*w*.32,1376-H*.5+q*H*.5,13)}}
+  if(b>.6&&t<T.mean+1)s+=`<ellipse cx="${mx}" cy="1392" rx="${330*clamp((b-.6)/1.3)}" ry="17" fill="#7CC6DB" stroke="${I}" stroke-width="5"/>`;
+  // Kevin: shovel, hope, umbrella, last snowball
+  let km='happy';if(t>=T.teta)km='neutral';if(t>=T.kevin)km='happy';if(b>=0)km='shocked';if(gone)km='neutral';if(t>=T.punch)km='happy';if(t>=T.tag)km='confused';if(t>=T.mean)km='neutral';
+  const dig=t<T.teta||(t>=T.kevin&&b<0),umb=b>=.15&&!gone,ball=b>=1.9&&t<T.punch;
+  s+=K(t,kx,fy,s0,{mood:km,arm:t>=T.punch&&t<T.tag?'up':'none',r:dig?3*Math.sin(t*9):0});
+  // scarf
+  s+=pa(`M${kx-70} ${fy-318*s0} Q${kx} ${fy-280*s0} ${kx+70} ${fy-318*s0}`,'none',34,PAL.scarf)+pa(`M${kx+46} ${fy-300*s0} q26 50 6 ${92+8*Math.sin(t*5)}`,'none',30,PAL.scarf);
+  const shL=[kx-100,fy-255*s0],shR=[kx+100,fy-255*s0];
+  if(dig){const q=(t*1.5)%1,sw=Math.sin(q*6.283),hx=kx+150,hy=1150-40*sw;s+=pa(`M${kx+20} ${1240+30*sw} L${kx+240} ${1120-90*sw}`,'none',20)+pa(`M${kx+20} ${1240+30*sw} L${kx+240} ${1120-90*sw}`,'none',10,'#A8713F')+G(`translate(${kx+250} ${1116-92*sw}) rotate(${-25-18*sw})`,pa('M-20 -46 H70 Q92 0 70 46 H-20Z','#9AA6AE',7)+(sw>-.2?pa('M-10 -40 Q30 -92 66 -40Z','#fff',6):''))+kArm(shL[0],shL[1],kx+50,1228+26*sw,40,36)+kArm(shR[0],shR[1],hx,hy+20,14,36);
+   for(let i=0;i<4;i++){const u=(q+i*.06)%1;s+=`<circle cx="${kx+300+u*190+i*16}" cy="${1000-Math.sin(u*3.14)*(330+i*20)+u*60}" r="${15-i*2}" fill="#fff" stroke="${I}" stroke-width="5"/>`}}
+  else if(umb){const ux=mx-10,uy=Math.min(720,1376-H-120);s+=pa(`M${kx+150} 1110 L${ux} ${uy}`,'none',16)+G(`translate(${ux} ${uy}) rotate(${10+4*Math.sin(t*10)})`,pa('M-250 30 Q-210 -140 0 -150 Q210 -140 250 30 Q205 -6 168 30 Q126 -6 84 30 Q42 -6 0 30 Q-42 -6 -84 30 Q-126 -6 -168 30 Q-205 -6 -250 30Z',PAL.orange,7)+pa('M-84 30 Q-70 -90 0 -150 Q70 -90 84 30','none',6))+kArm(shL[0],shL[1],kx+110,1150,46,36)+kArm(shR[0],shR[1],kx+152,1106,10,36)}
+  else if(ball){const u=seg(t,T.beat+1.95,T.beat+2.35),ty=y-22,pl=b>2.5;const hx=lerp(kx+170,mx-70,u),hy=lerp(1090,ty+20,ease(u));
+   s+=kArm(shL[0],shL[1],kx-140,fy-120*s0,-16,36)+kArm(shR[0],shR[1],hx,hy,-30,36);if(!pl)s+=`<circle cx="${hx+48}" cy="${hy-22}" r="34" fill="#fff" stroke="${I}" stroke-width="6"/>`;else s+=burst(t,T.beat+2.5,mx,ty,7,330,(x,y)=>drop(x,y,12),900)}
+  else if(!(t>=T.punch&&t<T.tag))s+=kArm(shL[0],shL[1],kx-136,fy-120*s0,-16,36)+kArm(shR[0],shR[1],kx+136,fy-120*s0,16,36);
+  if(tag){const u=ease((t-T.tag+.05)/.22),hx=lerp(770,700,u),hy=lerp(1230,1040,u),sq=1+.08*Math.sin(t*14);s+=pa(`M${900-102} ${1385-255*.84} Q740 1180 ${hx} ${hy}`,'none',40,PAL.teal)+G(`translate(${hx-10} ${hy-44}) rotate(-8) scale(${1/sq} ${sq})`,rc(-88,-50,176,64,PAL.shirtK,14,7)+rc(-88,-62,176,26,'#4F7A5B',10,7)+[[-50,-14],[-10,-4],[34,-18],[60,2]].map(([a,c])=>`<circle cx="${a}" cy="${c}" r="7" fill="#D9A83A"/>`).join(''))+`<circle cx="${hx}" cy="${hy}" r="23" fill="${PAL.skinT}"/>`}
+  return s},shake:(t,T)=>hit(t,T.beat+2.5,8),accent:'#7CC6DB'};
+
+/* ---------- 41 MENU: the cover already apologised ---------- */
+const flame=(x,y,s,t,i=0)=>G(`translate(${x} ${y}) scale(${s} ${s*(1+.14*Math.sin(t*15+i*2))})`,pa('M0 0 Q-52 -8 -42 -58 Q-34 -44 -24 -46 Q-34 -96 6 -130 Q4 -92 28 -74 Q34 -84 32 -96 Q62 -40 0 0Z',PAL.orange,6)+pa('M0 -6 Q-22 -12 -14 -40 Q0 -62 10 -40 Q24 -18 0 -6Z',PAL.shirtK,0));
+const waterGlass=(x,y,s,t)=>G(`translate(${x} ${y}) scale(${s})`,flame(-34,-118,.62,t,1)+flame(30,-118,.7,t,2)+flame(0,-122,.95,t,3)+pa('M-64 -130 H64 L52 0 H-52Z','#DDF1F5',7)+pa('M-59 -98 H59 L50 -5 H-50Z','#2B2B33',0)+`<circle cx="-16" cy="${-30-(t*70)%50}" r="6" fill="#77777f"/><circle cx="18" cy="${-24-(t*90+20)%60}" r="5" fill="#77777f"/>`);
+const smoke=(x,y,t,n,c='#C9D1D7')=>[...Array(n)].map((_,i)=>{const q=(t*.55+i/n)%1;return `<circle cx="${x+Math.sin(t*2+i*2)*18+q*30}" cy="${y-q*300}" r="${18+q*40}" fill="${c}" opacity="${(1-q)*.8}"/>`}).join('');
+SC['41_menu']={cam:T=>[[0,490,930,1.06],[1.35,540,930,1.28],[T.teta,710,900,1.22],[T.kevin,370,900,1.24],[T.beat,560,920,1.05],[T.beat+1.0,560,900,1.2],[T.beat+2.05,420,900,1.05],[T.beat+2.65,390,940,1.55],[T.punch,350,900,1.4],[T.tag,800,880,1.45],[T.mean,600,600,1.05]],
+ draw(t){const b=t-T.beat,kx=205,s0=.86,fy=1385,open=b>=0&&b<2.05,w=b>=2.05,tag=t>=T.tag-.05&&t<T.mean;
+  let s=`<rect x="-900" y="1370" width="2900" height="1200" fill="#F6E3D2"/>`+pa('M-900 1370 H2000');
+  // window with a customer who knows better
+  s+=rc(420,480,300,270,'#DDF1F5',12,9)+`<clipPath id="win"><rect x="425" y="485" width="290" height="260"/></clipPath><g clip-path="url(#win)">`+courier(570+(w?6:0)+4*Math.sin(t*2),630,.82,t,{r:open?7*Math.sin(t*9):0,look:w?-1:0})+'</g>'+pa('M420 750 H720','none',14)+pa('M420 480 q36 44 75 0 q36 44 75 0 q36 44 75 0 q36 44 75 0 V450 H420Z',PAL.orange,7);
+  s+=smoke(70,1000,t,6);
+  let tm='side';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  s+=Te(t,900,1385,.84,{mood:tm,arm:tag?'none':undefined});
+  let km='happy';if(t>=T.teta+.8)km='neutral';if(t>=T.kevin)km='happy';if(w)km='happy';if(b>=2.5)km='shocked';if(t>=T.tag)km='confused';if(t>=T.mean)km='neutral';
+  s+=K(t,kx,fy,s0,{mood:km,arm:'none'})+chefHat(kx,fy-590*s0,.95,5+3*Math.sin(t*4))+pa(`M${kx} ${fy-318*s0} l-44 -24 v48Z M${kx} ${fy-318*s0} l44 -24 v48Z`,PAL.scarf,5);
+  const shL=[kx-100,fy-255*s0],shR=[kx+100,fy-255*s0];
+  // the menu
+  if(!open){const sl=back((t-0)/.35),x=590,yb=1372,dx=t<.35?lerp(260,0,sl):0;const jig=t>=T.kevin&&t<T.beat?4*Math.sin(t*20):0;
+   s+=G(`translate(${x+dx} ${yb}) rotate(${jig*.5-2})`,rc(-148,-460,310,456,'#fff',8,6)+rc(-160,-470,310,462,PAL.scarf,14,8)+rc(-138,-448,266,418,'none',8,5).replace(`stroke="${I}"`,`stroke="${PAL.gold}"`)+tx(-5,-372,56,'MENU',PAL.gold,'BN')+tx(-5,-262,104,'SORRY','#fff','BN')+tx(-5,-188,62,'IN ADVANCE','#fff','BN')
+    +(t>=T.teta+.85?G(`translate(-5 -98) rotate(-9) scale(${lerp(2.2,1,(t-T.teta-.85)/.12)})`,rc(-118,-36,236,66,PAL.shirtK,8,6)+tx(0,15,50,'NO REFUNDS',I,'BN')):''))}
+  else{const u=ease(b/.25),W=330*u,x=565;const row=(d,y,a,c)=>{const q=back((b-d)/.2);return b>d?G(`translate(0 ${y}) scale(${Math.max(.1,q)})`,tx(0,0,58,a,I,'BN')+tx(0,52,58,c,PAL.orange,'BN')):''};
+   s+=G(`translate(${x} 1010)`,pa(`M0 -250 Q${-W/2} -286 ${-W} -250 V230 Q${-W/2} 196 0 232 Q${W/2} 196 ${W} 230 V-250 Q${W/2} -286 0 -250Z`,'#fff',9)+pa('M0 -250 V232','none',6)
+    +(u>.9?G('translate(-165 0)',row(.4,-170,'TOAST','ALL GONE')+row(.9,0,'SOUP','CRUNCHY')+(b>1.1?pa('M-60 110 q20 -16 40 0 t40 0 t40 0','none',9,'#C9D1D7'):''))+G('translate(165 0)',row(1.35,-130,'WATER','WELL DONE')+(b>1.5?flame(0,150,1.1,t):'')):''));
+   s+=kArm(shR[0],shR[1],x-W+14,1120,40,36)}
+  if(w&&!tag&&t<T.mean){const u=back((b-2.05)/.28),hx=kx+lerp(40,165,u),hy=1120-8*Math.sin(t*12);s+=smoke(hx+60,hy-190,t*1.5,5,'#8C959D')+waterGlass(hx+62,hy+30,.98*Math.max(.2,u),t)+kArm(shR[0],shR[1],hx+8,hy+8,26,36)}
+  else if(!open)s+=kArm(shR[0],shR[1],t<T.mean&&!tag?kx+215:kx+136,t<T.mean&&!tag?1120+10*Math.sin(t*8):fy-120*s0,10,36);
+  s+=kArm(shL[0],shL[1],w&&b>2.5&&t<T.tag?kx-120:kx-136,w&&b>2.5&&t<T.tag?fy-430*s0:fy-120*s0,-16,36);
+  if(tag){const u=ease((t-T.tag+.05)/.2),hx=lerp(790,712,u),hy=lerp(1200,1040,u);s+=smoke(hx,hy-190,t*1.5,5,'#8C959D')+waterGlass(hx-8,hy+40,.95,t)+pa(`M${900-102} ${1385-255*.84} Q760 1190 ${hx+44} ${hy+8}`,'none',40,PAL.teal)+`<circle cx="${hx+40}" cy="${hy+4}" r="23" fill="${PAL.skinT}"/>`}
+  return s},shake:(t,T)=>hit(t,T.teta+.85,10)+hit(t,T.beat+2.5,12),accent:'#F2B6A0'};
+
 function frame(id,t){uid=0;const s=SC[id];return `<rect width="1080" height="1920" fill="#fff"/><g transform="${cam(t,s.cam(T),s.shake?s.shake(t,T):0)}">${s.draw(t)}</g>`}
