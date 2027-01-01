@@ -529,4 +529,274 @@ SC['41_menu']={cam:T=>[[0,490,930,1.06],[1.35,540,930,1.28],[T.teta,710,900,1.22
   if(tag){const u=ease((t-T.tag+.05)/.2),hx=lerp(790,712,u),hy=lerp(1200,1040,u);s+=smoke(hx,hy-190,t*1.5,5,'#8C959D')+waterGlass(hx-8,hy+40,.95,t)+pa(`M${900-102} ${1385-255*.84} Q760 1190 ${hx+44} ${hy+8}`,'none',40,PAL.teal)+`<circle cx="${hx+40}" cy="${hy+4}" r="23" fill="${PAL.skinT}"/>`}
   return s},shake:(t,T)=>hit(t,T.teta+.85,10)+hit(t,T.beat+2.5,12),accent:'#F2B6A0'};
 
+/* ---------- 32 GREET: a shut door that keeps serving lunch ---------- */
+const plate=(x,y,r,s,k)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,[
+ ()=>pa('M-95 -46 H95 Q84 24 34 24 H-34 Q-84 24 -95 -46Z','#fff',6)+el(0,-46,95,20,'#E9823A')+[-40,0,38].map((q,i)=>el(q,-48+i%2*5,15,7,'#8CCB9B',3)).join(''),
+ ()=>pa('M-110 -6 H110 Q84 22 40 22 H-40 Q-84 22 -110 -6Z','#fff',6)+pa('M-72 -8 Q-80 -74 -8 -78 Q66 -78 72 -8Z','#C98545',6)+pa('M62 -34 L108 -72','none',18)+pa('M62 -34 L108 -72','none',8,'#FBE3D6')+`<circle cx="112" cy="-76" r="13" fill="#FBE3D6" stroke="${I}" stroke-width="5"/>`,
+ ()=>el(0,-6,98,28,'#E8BC78')+el(0,-24,98,28,'#F2D3A2')+[-50,-8,38].map(q=>el(q,-28,14,5,'#C98545',0)).join(''),
+ ()=>pa('M-110 -6 H110 Q84 22 40 22 H-40 Q-84 22 -110 -6Z','#fff',6)+[-54,0,54].map((q,i)=>el(q,-28-(i%2)*6,38,24,['#8CCB9B','#C0392B','#8CCB9B'][i],5)).join('')+el(0,-58,36,22,'#F2C14E',5),
+ ()=>pa('M-100 -40 H100 L78 24 H-78Z',PAL.teal,6)+pa('M-90 -42 Q-60 -86 -20 -60 Q10 -98 44 -62 Q84 -76 92 -42Z','#FFF6DC',6)][k%5]());
+const apron=(x,fy,s)=>G(`translate(${x} ${fy}) scale(${s})`,pa('M-72 -300 H72 L96 -120 Q0 -96 -96 -120Z','#fff',6)+pa('M-72 -300 Q-50 -330 -44 -336 M72 -300 Q50 -330 44 -336','none',8,'#fff')+rc(-36,-226,72,54,'#F6C1C7',8,5));
+SC['32_greet']={cam:T=>[[0,500,960,1.08],[1.25,430,900,1.35],[T.teta,640,930,1.15],[T.kevin,420,885,1.24],[T.beat,520,920,1.0],[T.beat+1.5,700,925,1.13],[T.punch,420,900,1.3],[T.punch+1.45,720,930,1.35],[T.tag,770,900,1.45],[T.tag+1.8,600,930,1.1],[T.mean,620,600,1.05]],
+ draw(t){const b=t-T.beat,open=t>=T.punch-.15,dx=330,slot=1090;
+  let s=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`+pa('M-900 1370 H2000');
+  for(const [x,y] of [[40,620],[120,1180],[610,560],[940,520],[980,1180],[60,880]])s+=pa(`M${x} ${y} h56 m14 0 h34 M${x+24} ${y+28} h58`,'none',5,'#E3C9B4');
+  s+=pa('M90 520 Q330 430 570 520 L540 556 H120Z',PAL.orange,7)+rc(128,556,404,830,'#8A5A34',8,8);
+  if(open)s+=`<rect x="160" y="590" width="340" height="780" fill="#FFE9B8"/>`;
+  // door (swings away for the punch)
+  const u=open?ease((t-T.punch+.15)/.3):0,shake=b>1.5&&b<2.3?Math.sin(t*60)*4:0;
+  s+=G(`translate(${160+shake} 0) scale(${1-.86*u} 1)`,rc(0,590,340,780,'#4FA3A5',6,7)+rc(34,980,272,44,'none',8,5)+rc(34,1180,272,150,'none',8,5)+`<circle cx="300" cy="1030" r="16" fill="${PAL.gold}" stroke="${I}" stroke-width="5"/>`+`<circle cx="170" cy="768" r="128" fill="#FFE9B8" stroke="${I}" stroke-width="9"/>`);
+  if(!open){const id='w'+(uid++);s+=`<clipPath id="${id}"><circle cx="${dx+shake}" cy="768" r="122"/></clipPath><g clip-path="url(#${id})">`+KH(t,dx+shake,800+8*Math.sin(t*9),.78,{mood:t<T.teta?'happy':t<T.kevin?'neutral':b<0?'happy':'shocked',cut:500})+chefHat(dx+shake,690+8*Math.sin(t*9),.6,-4)+'</g>';
+   s+=rc(dx-118+shake,slot-26,236,52,I,10,6)}
+  // Teta and her orange slippers, slowly buried
+  let tm='calm';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  const tx0=780;s+=el(tx0-66,1380,60,26,PAL.orange)+el(tx0+62,1380,60,26,PAL.orange)+Te(t,tx0,1372,.84,{mood:tm});
+  // dishes: one on the first frame, then a steady stream, every one lands in the pile
+  const born=[-.28,.55,1.2,T.teta+.2,T.teta+1.1,T.teta+1.9,T.kevin+.5,T.kevin+1.3,b0(.1),b0(.4),b0(.7),b0(1.0),b0(1.3),b0(2.35)];function b0(q){return T.beat+q}
+  const spot=[[640,0],[770,0],[900,0],[700,1],[840,1],[640,1],[760,2],[900,2],[690,2],[820,3],[750,3],[680,4],[860,4],[780,5]];
+  let air='';born.forEach((t0,i)=>{const a=(t-t0)/.55;if(a<0)return;const [X,r]=spot[i],Y=1368-r*52,big=i==13?1.25:.78;
+   if(a<1)air+=plate(lerp(dx,X,a),lerp(slot,Y,a)-Math.sin(a*3.1416)*(190+r*16),a*360*(i%2?1:-1)+(i==0?0:0),big,i);else s+=plate(X,Y+6,(rnd(i)-.5)*16,.78*(i==13?1.35:1),i)});
+  s+=air;
+  // last, a pot jams the slot
+  if(b>1.45&&b<2.4)s+=pot(dx+shake+30*ease((b-1.45)/.3),slot-4,82,.72);
+  if(t>=T.punch-.15){const kx=dx+20;s+=K(t,kx,1376,.84,{mood:t<T.tag?'happy':'confused',arm:t<T.punch+1.4?'throw':undefined})+apron(kx,1376,.84)+chefHat(kx,1376-590*.84,.9,5)}
+  // one bowl ends up as Teta's hat
+  if(b>2.9||t>=T.punch-.15)s+=G(`translate(${tx0} ${1372-658*.84}) rotate(8)`,pa('M-92 46 H92 Q84 -26 34 -30 H-34 Q-84 -26 -92 46Z','#fff',7)+pa('M-62 48 q4 52 -8 74 M66 48 q2 34 12 58','none',15,'#E9823A'));
+  s+=burst(t,T.beat+2.9,tx0,820,10,520,(x,y,i)=>drop(x,y,15,'#E9823A'));
+  return s},shake:(t,T)=>hit(t,.27,12)+hit(t,T.beat+2.9,16),accent:'#F2C14E'};
+
+/* ---------- 33 SAW: a staircase shaped like a blade, and a porter paid in cookies ---------- */
+const cookie=(x,y,s,r=0,bite=0)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,(bite?pa('M14 -38 A40 40 0 1 0 38 12 Q16 14 18 -6 Q-2 -14 14 -38Z','#D9A25F',6):`<circle r="40" fill="#D9A25F" stroke="${I}" stroke-width="6"/>`)+[[-16,-12],[2,18],[-20,14],[8,-8]].map(([a,c])=>`<circle cx="${a}" cy="${c}" r="6" fill="#6B3F22"/>`).join(''));
+const bags=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,pa('M-30 -90 Q-60 -160 -20 -168 M30 -96 L46 -190','none',16,'#8CCB9B')+pa('M40 -90 Q60 -150 92 -140','none',14,'#E9823A')+pa('M-84 -96 L-70 60 H70 L84 -96 L56 -82 L28 -98 L0 -82 L-28 -98 L-56 -82Z','#D9A866',7)+rc(-40,-40,80,54,'#fff',8,4)+tx(0,0,40,'TETA',I,'BN'));
+SC['33_saw']={cam:T=>{const B=T.beat;return[[0,430,930,1.12],[1.35,430,880,1.33],[T.teta,560,880,1.05],[T.teta+1.75,500,970,1.17],[T.kevin,430,900,1.32],[B,520,900,1.0],[B+1.5,430,930,1.3],[T.punch,330,980,1.5],[T.punch+1.25,360,960,1.25],[T.tag,520,980,1.15],[T.mean,560,620,1.05]]},
+ draw(t){const b=t-T.beat,n=6,x0=70,w=112,h=58,Y=q=>1370-h*Math.max(0,Math.min(n,(q-x0)/w));
+  let s=t<T.mean&&!window.COVER?rc(60,560,250,150,'#fff',16,8)+tx(185,618,48,'COOKIES PAID',PAL.scarf,'BN'):'';
+  // trips: up, down, up, down. One cookie per tooth of the blade
+  const S=.72,key=[[0,1.2],[T.teta,3.4],[T.kevin,5.6],[T.kevin+.9,4.4],[T.beat,2.2],[T.beat+.75,5.9],[T.beat+1.5,.4],[T.beat+2.1,5.2],[T.punch-.35,1.6]];
+  let st=key[key.length-1][1];for(let i=0;i<key.length-1;i++)if(t>=key[i][0]&&t<key[i+1][0]){st=lerp(key[i][1],key[i+1][1],(t-key[i][0])/(key[i+1][0]-key[i][0]));break}
+  const eaten=Math.floor(t<T.beat?1+t*1.05:1+T.beat*1.05+(t-T.beat)*3.6),cnt=t>=T.punch?'TOO MANY':eaten;
+  if(t<T.mean&&!window.COVER)s+=tx(185,688,t>=T.punch?56:78,cnt,I,'BN');
+  // the saw: steel blade with teeth for steps, wooden handle as the landing
+  const top=1370-n*h,xe=x0+n*w;let d=`M${x0-90} 1374 `;for(let i=0;i<n;i++)d+=`L${x0+i*w} ${1374-i*h} L${x0+i*w+26} ${1374-(i+1)*h} `;d+=`L${xe+30} ${top} L${xe+30} 1374Z`;
+  s+=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`;
+  s+=pa(d,'#C9D1D7',8)+pa(`M${x0+70} 1346 L${xe} ${top+60} V1346Z`,'#DDE3E8',0)+tx(xe-130,1330,64,'SAW ST.','#8C959D','BN');
+  s+=pa(`M${xe+20} ${top} H1120 V1374 H${xe+20}Z`,'#B5764A',8)+pa(`M${xe+110} ${top+110} Q${xe+200} ${top+60} ${xe+270} ${top+120} V1290 Q${xe+190} 1330 ${xe+110} 1280Z`,'#fff',8)+pa('M-900 1374 H2000');
+  s+=`<circle cx="${xe+62}" cy="${top+50}" r="13" fill="${PAL.gold}" stroke="${I}" stroke-width="5"/>`;
+  const end=t>=T.punch-.1,tag=t>=T.tag-.05;
+  // Teta on the handle, throwing wages
+  let tm='calm';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  const ty=top+2,Ts=.72,tcx=890;
+  if(!tag){s+=Te(t,tcx,ty,Ts,{mood:tm,arm:t>=T.teta&&t<T.kevin?undefined:'none'});if(!(t>=T.teta&&t<T.kevin))s+=pa(`M${tcx-80} ${ty-190} Q${tcx-170} ${ty-170} ${tcx-188} ${ty-225+18*Math.sin(t*9)}`,'none',34,PAL.teal)+`<circle cx="${tcx-190}" cy="${ty-236+18*Math.sin(t*9)}" r="19" fill="${PAL.skinT}"/>`}
+  const fat=clamp((eaten-4)/18)*1.0;
+  const body=(x,y,sc,mood,o={})=>{const r=lerp(0,112,end?1:fat);return K(t,x,y,sc,{mood,...o})+(r>8?`<ellipse cx="${x}" cy="${y-215*sc}" rx="${(70+r)*sc}" ry="${(78+r*.55)*sc}" fill="${PAL.shirtK}" stroke="${I}" stroke-width="5"/>`+pa(`M${x-12*sc} ${y-190*sc} q${12*sc} ${14*sc} ${24*sc} 0`,'none',5):'')};
+  if(!end){const X=x0+st*w,hop=Math.abs(Math.sin(t*9))*22,y=Y(X)-2-hop,mx=X,my=y-372*S;
+   s+=bags(X-120,y-215,.92);
+   let km=t<T.teta?'happy':t<T.kevin?'neutral':b<0?'happy':b>1.9?'shocked':'happy';
+   s+=body(X,y,S,km);
+   const per=b>=0?.28:.95,q=((t+.45*(b<0))%per)/per;
+   s+=cookie(lerp(tcx-190,mx+10,q),lerp(ty-236,my,q)-Math.sin(q*3.1416)*120,lerp(.75,.62,q),q*500);
+   for(let i=0;i<7;i++){const p=(t*1.5+i*.143)%1;s+=`<circle cx="${mx-46+i*15}" cy="${my+p*330}" r="6" fill="#D9A25F" stroke="${I}" stroke-width="3"/>`}}
+  else if(!tag){const X=300;s+=bags(95,1310,.9)+body(X,1376,.9,t<T.punch+1.6?'confused':'shocked',{arm:t<T.mean?'none':undefined})+kArm(X+92,1376-250*.9,X+170,1376-350*.9+8*Math.sin(t*6),30,38)+cookie(X+178,1376-392*.9+8*Math.sin(t*6),.95,10,1)+kArm(X-92,1376-250*.9,X-150,1376-140*.9,-20,38)+[[-60,-120],[30,-96],[70,-150],[-10,-160]].map(([a,c])=>`<circle cx="${X+a}" cy="${1376+c}" r="7" fill="#D9A25F" stroke="${I}" stroke-width="3"/>`).join('')}
+  else{ // Kevin is furniture now: on the hand truck, Teta bills him
+   const r=4*Math.sin(t*3),X=330,Yc=1180;
+   s+=pa('M90 1310 H600 M600 1310 L690 960','none',20)+pa('M90 1310 H600 M600 1310 L690 960','none',9,PAL.orange)+`<circle cx="170" cy="1340" r="34" fill="${I}"/><circle cx="520" cy="1340" r="34" fill="${I}"/><circle cx="170" cy="1340" r="12" fill="#fff"/><circle cx="520" cy="1340" r="12" fill="#fff"/>`;
+   s+=leg(480,1240,-4+r,120)+leg(480,1278,3-r,120)+`<ellipse cx="380" cy="1212" rx="165" ry="${104+r}" fill="${PAL.shirtK}" stroke="${I}" stroke-width="6"/>`+kArm(330,1230,250,1290,10,36)+KH(t,205,1180,.84,{mood:t<T.mean?'shocked':'confused',r:-14});
+   const Tx=820;s+=Te(t,Tx,1376,.86,{mood:tm,arm:t<T.mean?'none':undefined});
+   if(t<T.mean)s+=pa(`M${Tx-102} ${1376-215} Q${Tx-190} 1180 ${Tx-186} 1080`,'none',40,PAL.teal)+`<circle cx="${Tx-186}" cy="1068" r="24" fill="${PAL.skinT}"/>`+cookie(Tx-214,1012,.95,-10,t>T.tag+1.9)+cookie(Tx-148,1000,.95,20)}
+  return s},shake:(t,T)=>t>T.beat&&t<T.punch?4:hit(t,T.punch-.1,16),accent:'#E9B44C'};
+
+/* ---------- 34 BEAN: matchmaking with a tape measure ---------- */
+const fava=(x,y,s,o={})=>G(`translate(${x} ${y}) rotate(${o.r||0}) scale(${s})`,pa('M-120 20 Q-140 -96 -28 -104 Q96 -112 126 -14 Q140 70 62 84 Q18 90 -4 62 Q-30 96 -74 86 Q-112 76 -120 20Z',o.f||'#A9743F',8)+pa('M-84 -22 Q-72 -72 -18 -76','none',11,'#D2A06A')+(o.sad?pa('M-44 -14 q16 -14 30 0 M34 -14 q16 -14 30 0','none',7):`<circle cx="-28" cy="-12" r="19" fill="#fff" stroke="${I}" stroke-width="4"/><circle cx="48" cy="-12" r="19" fill="#fff" stroke="${I}" stroke-width="4"/><circle cx="${-28+(o.lx||0)*8}" cy="-10" r="9" fill="${I}"/><circle cx="${48+(o.lx||0)*8}" cy="-10" r="9" fill="${I}"/>`)+(o.happy?pa('M-10 22 Q10 50 32 22Z',I,4):o.sad?pa('M-8 40 Q10 20 30 40','none',7):pa('M-8 28 Q10 40 30 28','none',7))+(o.bow?pa('M0 -104 L-52 -136 V-76Z M0 -104 L52 -136 V-76Z','#F6C1C7',6)+`<circle cx="0" cy="-105" r="13" fill="#F6C1C7" stroke="${I}" stroke-width="5"/>`:''));
+const suitor=(k,x,y,s,t)=>G(`translate(${x} ${y}) scale(${s})`,[
+ ()=>el(0,0,46,46,'#8CCB9B'),
+ ()=>pa('M0 -86 Q104 -92 104 0 Q104 88 0 90 Q-104 88 -104 0 Q-104 -84 0 -86Z','#F2D3A2',7)+pa('M-12 -86 L6 -112 L22 -84','#F2D3A2',6),
+ ()=>el(0,0,66,90,'#5B3A22',7)+pa('M4 -84 Q-24 -30 4 0 Q28 34 -2 84','none',8,'#2E1C10')][k]()+(k==2?`<circle cx="-24" cy="-16" r="21" fill="#fff"/><circle cx="26" cy="-16" r="21" fill="#fff"/><circle cx="${-24+Math.sin(t*50)*4}" cy="-16" r="6" fill="${I}"/><circle cx="${26+Math.cos(t*47)*4}" cy="-16" r="6" fill="${I}"/>`:`<circle cx="-16" cy="-8" r="${k?13:9}" fill="#fff" stroke="${I}" stroke-width="3"/><circle cx="16" cy="-8" r="${k?13:9}" fill="#fff" stroke="${I}" stroke-width="3"/><circle cx="-16" cy="-8" r="4" fill="${I}"/><circle cx="16" cy="-8" r="4" fill="${I}"/>`)+pa('M-12 16 Q0 26 12 16','none',5,k==2?'#fff':I));
+const tape=(x1,y1,x2,y2,h=34)=>{const L=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1)*57.3;let s=rc(0,-h/2,L,h,PAL.shirtK,4,5);for(let i=1;i*22<L;i++)s+=pa(`M${i*22} ${-h/2+3} v${i%5?10:19}`,'none',4);return G(`translate(${x1} ${y1}) rotate(${a})`,s)};
+const heart=(x,y,s,f)=>G(`translate(${x} ${y}) scale(${s})`,pa('M0 36 Q-64 -8 -40 -38 Q-16 -58 0 -28 Q16 -58 40 -38 Q64 -8 0 36Z',f,6));
+SC['34_bean']={cam:T=>[[0,470,950,1.1],[1.3,480,985,1.42],[T.teta,620,930,1.14],[T.kevin,420,960,1.3],[T.beat,520,920,1.02],[T.beat+1.05,600,970,1.22],[T.beat+2.1,520,960,1.1],[T.punch,440,970,1.4],[T.tag,690,930,1.2],[T.tag+.95,440,980,1.36],[T.mean,620,610,1.05]],
+ draw(t){const b=t-T.beat,ty=1150,bx=530,by=1068,tag=t>=T.tag,love=t>=T.tag+.95;
+  let s=t<T.mean&&!window.COVER?rc(290,565,500,190,'#fff',22,9)+heart(360,658,.95,'#F6C1C7')+heart(720,658,.95,'#F6C1C7'):'';
+  let txt='BEAN',sub='LOOKING FOR LOVE';if(b>=0){const k=b<1?['MATCH 4%','TOO SMALL']:b<2?['MATCH 7%','TOO ROUND']:['MATCH 2%','TOO MUCH COFFEE'];txt=k[0];sub=k[1]}if(t>=T.punch){txt='MATCH 0%';sub='STILL SINGLE'}if(love){txt='MATCH 100%';sub='IT IS KEVIN'}
+  if(t<T.mean&&!window.COVER)s+=tx(540,655,love?62:76,txt,love?'#4F7A5B':PAL.orange,'BN')+tx(540,716,46,sub,I,'BN');
+  s+=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`+pa('M-900 1370 H2000');
+  let km='confused';if(t>=T.teta)km='neutral';if(t>=T.kevin)km='confused';if(b>=0)km=b%1>.45?'shocked':'happy';if(t>=T.punch)km='confused';if(love)km='shocked';if(t>=T.mean)km='neutral';
+  const kx=215;s+=K(t,kx,1385,.88,{mood:km,arm:'none'});
+  let tm='calm';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(tag)tm='smug';if(t>=T.mean)tm='sip';
+  s+=Te(t,880,1385,.84,{mood:tm});
+  s+=rc(60,ty,960,48,'#D49A5B',10)+`<rect x="90" y="${ty+48}" width="900" height="230" fill="#F6C1C7"/>`+[0,1,2,3,4,5,6,7,8].map(i=>pa(`M${90+i*100} ${ty+48} q50 46 100 0`,'#fff',5)).join('')+pa(`M90 ${ty+48} V1374 M990 ${ty+48} V1374`);
+  // suitors, one at a time, each measured and refused
+  if(b>=0&&t<T.punch){const k=Math.min(2,Math.floor(b/1.0)),q=b-k,inn=back(q/.25),outt=k<2?ease((q-.8)/.2):ease((q-1.0)/.25);const X=lerp(1180,770,inn)+outt*500,Y=ty-[46,90,90][k];
+   s+=suitor(k,X,Y-Math.abs(Math.sin(t*12))*10,1,t);if(q>.45&&outt<.5)s+=G(`translate(${X} ${Y}) scale(${lerp(2,1,(q-.45)/.1)})`,pa('M-74 -74 L74 74 M74 -74 L-74 74','none',34)+pa('M-74 -74 L74 74 M74 -74 L-74 74','none',20,'#C0392B'))}
+  const jump=t<T.teta?Math.abs(Math.sin(t*8))*16:0,sad=t>=T.punch&&!love;
+  const fx0=love?lerp(530,500,1):530;
+  s+=fava(fx0,by-jump,.98,{bow:1,r:sad?5:4*Math.sin(t*5),sad,happy:love||(t<T.teta)||(b>0&&b%1<.45),lx:love?-1:b>=0&&!sad?1:0});
+  if(sad)s+=drop(560,1092+((t*150)%70),11)+drop(482,1092+((t*150+35)%70),11);
+  // Kevin's hands and the tape
+  const sh=1385-255*.88;
+  if(!love){const m=t<T.teta?1+.05*Math.sin(t*18):1,y=by+(b>=0?-122:78),x1=395-30*(m-1),x2=(b>=0&&t<T.punch?860:665)*m;if(!sad)s+=tape(x1,y-jump*.3,x2,y-jump*.3);else s+=tape(330,1122,440,1120);s+=kArm(kx+96,sh,sad?338:x1-4,sad?1105:y+4-jump*.3,30,36)+kArm(kx-98,sh,kx-130,sad?1290:1120,-14,36);}
+  else{const u=ease((t-T.tag-.95)/.35);s+=tape(470,1040,lerp(470,140,u),lerp(1040,1010,u),30)+kArm(kx+96,sh,kx+150,1290,10,36)+kArm(kx-98,sh,kx-130,1290,-14,36);
+   for(let i=0;i<5;i++){const q=((t-T.tag)*.6+i*.2)%1;s+=`<g opacity="${1-q}">`+heart(420+i*46+Math.sin(t*3+i)*14,930-q*240,.45+.2*(i%2),'#E05A47')+'</g>'}}
+  return s},shake:(t,T)=>hit(t,T.beat+.45,10)+hit(t,T.beat+1.45,12)+hit(t,T.beat+2.45,10),accent:'#F6C1C7'};
+
+/* ---------- 35 LOOK UP: Kevin's neck climbs to the neighbour's balcony ---------- */
+const giraffe=(x,y,s,t,o={})=>G(`translate(${x} ${y}) scale(${o.flip?-s:s} ${s})`,pa('M-30 260 L-26 20 H34 L46 260Z','#F2C14E',7)+[[0,80],[16,140],[-6,200]].map(([a,c])=>el(a,c,15,18,'#B5764A',0)).join('')+pa('M-34 -62 L-40 -104 M10 -62 L14 -104','none',11)+`<circle cx="-40" cy="-108" r="11" fill="#B5764A"/><circle cx="14" cy="-108" r="11" fill="#B5764A"/>`+pa('M-58 -46 L-96 -62 L-62 -18Z','#F2C14E',6)+pa('M-62 -20 Q-62 -72 -10 -70 Q50 -66 96 -30 Q118 0 86 22 Q40 40 -6 38 Q-60 34 -62 -20Z','#F2C14E',7)+`<circle cx="6" cy="-24" r="17" fill="#fff" stroke="${I}" stroke-width="4"/><circle cx="12" cy="-22" r="8" fill="${I}"/>`+pa('M50 14 Q74 22 96 4','none',6)+`<circle cx="86" cy="-12" r="5" fill="${I}"/>`);
+function KB(cx,fy,s,t){const id='c'+(uid++);return `<clipPath id="${id}"><rect x="0" y="402" width="520" height="400"/></clipPath>`+G(`translate(${cx} ${fy}) scale(${s}) translate(-260 -745)`,`<g clip-path="url(#${id})">`+nosh(fix(kevin({mood:'neutral',bob:0}),520,760))+'</g>')}
+SC['35_lookup']={cam:T=>[[0,470,900,1.06],[1.3,520,790,1.3],[T.teta,560,930,1.08],[T.kevin,420,800,1.28],[T.beat,540,880,1.0],[T.beat+1.0,620,760,1.15],[T.beat+2.0,540,880,1.0],[T.punch,420,740,1.3],[T.punch+1.3,460,900,1.04],[T.tag,500,960,1.1],[T.tag+.75,330,1010,1.4],[T.tag+2.6,470,930,1.08],[T.mean,530,600,1.05]],
+ draw(t){const b=t-T.beat,kx=250,fy=1385,S=.84,fl=y=>y;
+  let s=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`+cloud(120+t*5,500,.8);
+  // the building and the balcony that keeps getting better
+  s+=rc(700,430,560,945,'#FBE3D6',6,8)+[0,1].map(i=>rc(780+i*170,1010,110,130,'#DDF1F5',8,6)).join('')+rc(820,1200,130,172,'#B5764A',8,7)+pa('M-900 1370 H2000');
+  const by=800,bx=480,has=q=>clamp(back((t-q)/.35),0,1.1);
+  if(t>=T.beat+.85){const u=has(T.beat+.85);s+=pa(`M960 ${by-20} V${by-300*u}`,'none',18,'#8C959D')+pa(`M960 ${by-300*u} Q880 ${by-300*u} 820 ${by-170*u} Q780 ${by-70} 700 ${by-50}`,'none',56)+pa(`M960 ${by-300*u} Q880 ${by-300*u} 820 ${by-170*u} Q780 ${by-70} 700 ${by-50}`,'none',42,'#E05A47')}
+  if(b>=1.75){const u=clamp(back((b-1.75)/.4),0,1.06);s+=giraffe(600,by-10-210*u+(1-u)*120,.95,t,{flip:1})}
+  s+=`<clipPath id="pool"><rect x="${bx+14}" y="${by-76}" width="620" height="80"/></clipPath><g clip-path="url(#pool)">`+wave(by-56,7,t*4,'#7CC6DB',5)+'</g>'+duck(880+Math.sin(t)*30,by-62,.55,Math.sin(t*3)*8);
+  if(t<T.teta+.4||b>.1)for(let i=0;i<6;i++){const q=(t*1.3+i*.17)%1;s+=drop(bx+50+i*70,by-60-q*(1-q)*260,11)}
+  s+=rc(bx,by-40,660,44,'#DDF1F5',6,6).replace('fill="#DDF1F5"','fill="#DDF1F5" opacity=".6"')+rc(bx-16,by,700,34,PAL.scarf2,8,7)+pa(`M${bx+40} ${by+36} L700 ${by+110}`,'none',16);
+  // Teta under the balcony
+  let tm='side';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  s+=Te(t,620,1385,.76,{mood:tm});
+  // Kevin: the neck grows, then finally folds down
+  const ny=fy-(745-425)*S,down=t>=T.tag+.55?ease((t-T.tag-.55)/.45):0;
+  const H=t<T.teta?lerp(120,170,t/T.teta):t<T.beat?lerp(170,250,(t-T.teta)/(T.beat-T.teta)):lerp(250,455,(t-T.beat)/2.2);
+  const wob=Math.sin(t*3)*12,hx=lerp(kx+wob,kx-118,down),hy=lerp(ny-H-70,1160,down);
+  s+=KB(kx,fy,S,t);
+  const neck=down>0?`M${kx} ${ny+20} C${kx+10} ${lerp(ny-H*.6,760,down)} ${lerp(kx,kx-110,down)} ${lerp(ny-H,760,down)} ${hx} ${hy-20}`:`M${kx} ${ny+20} Q${kx-wob} ${ny-H*.5} ${hx} ${hy+60}`;
+  s+=pa(neck,'none',66)+pa(neck,'none',54,PAL.skinK);
+  let km='imagine';if(t>=T.punch)km='imagine';if(t>=T.tag+.55)km='shocked';if(t>=T.mean)km='happy';
+  s+=KH(t,hx,hy,.84,{mood:km,r:down>0?lerp(-24,8,down):-24+4*Math.sin(t*2)});
+  if(t>=T.punch&&down==0)s+=[0,1,2].map(i=>{const a=t*4+i*2.09;return star(hx+Math.cos(a)*120,hy-118+Math.sin(a)*24,20,PAL.gold,5)}).join('');
+  // the pool comes down to him
+  if(t>=T.tag+2.6){const a=clamp((t-T.tag-2.6)/.45);s+=duck(lerp(500,kx+48,a),lerp(760,ny-14,a*a)-(a<1?0:Math.abs(Math.sin((t-T.tag-3.05)*9))*26*Math.exp(-2*(t-T.tag-3.05))),.72,a<1?a*360:5*Math.sin(t*3))+burst(t,T.tag+3.05,kx+48,ny,10,420,(x,y)=>drop(x,y,14))}
+  // the ground has been nice all along
+  if(t>=T.tag-.3)s+=G(`translate(${kx-130} 1368) scale(${clamp(back((t-T.tag+.3)/.3),0,1.1)})`,pa('M0 0 V-62','none',9,'#4F7A5B')+[0,1,2,3,4].map(i=>el(Math.cos(i*1.257)*23,-78+Math.sin(i*1.257)*23,16,16,'#F6C1C7',4)).join('')+el(0,-78,13,13,PAL.gold,4));
+  return s},shake:(t,T)=>hit(t,T.beat+.85,8)+hit(t,T.beat+1.75,10),accent:'#7CC6DB'};
+
+/* ---------- 36 TRAFFIC: split screen, two truths on one phone call ---------- */
+const lid=(x,y,r,s=1)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`<circle r="104" fill="#C9D1D7" stroke="${I}" stroke-width="8"/><circle r="80" fill="#DDE3E8" stroke="${I}" stroke-width="4"/>`+pa('M-62 -22 Q-44 -58 -6 -64','none',10,'#fff')+rc(-34,-16,68,32,PAL.orange,14,6));
+const phone=(x,y,r,s,who)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,rc(-42,-78,84,156,I,16,6)+rc(-32,-62,64,120,'#DDF1F5',6,0)+tx(0,8,34,who,I,'BN'));
+const toy=(x,y,s,f,w)=>G(`translate(${x} ${y}) scale(${s})`,pa('M-44 -34 L-26 -66 H24 L44 -34Z','#DDF1F5',6)+rc(-72,-38,144,40,f,14,6)+[-40,40].map(q=>`<circle cx="${q}" cy="4" r="17" fill="${I}"/><circle cx="${q}" cy="4" r="6" fill="#fff"/>`).join('')+`<circle cx="-66" cy="-20" r="7" fill="${w?'#FFE9B8':'#fff'}" stroke="${I}" stroke-width="3"/>`);
+SC['36_traffic']={cam:T=>[[0,540,980,1.06],[1.3,490,985,1.16],[T.teta,540,800,1.05],[T.teta+2.3,520,800,1.16],[T.kevin,500,925,1.07],[T.beat,540,880,1.0],[T.beat+1.45,560,930,1.12],[T.beat+2.1,540,900,1.03],[T.punch,490,950,1.13],[T.tag,590,930,1.12],[T.mean,560,620,1.05]],
+ draw(t){const b=t-T.beat,tag=t>=T.tag-.2,DIV=880;let s='';
+  // upstairs: Teta, dinner getting cold, clock running
+  if(!tag){
+   s+=`<circle cx="850" cy="545" r="76" fill="#fff" stroke="${I}" stroke-width="9"/>`+[0,1,2,3].map(i=>{const a=i*1.571;return pa(`M${850+Math.cos(a)*54} ${545+Math.sin(a)*54} L${850+Math.cos(a)*64} ${545+Math.sin(a)*64}`,'none',7)}).join('')+pa(`M850 545 L${850+Math.cos(t*2.6)*50} ${545+Math.sin(t*2.6)*50}`,'none',8,PAL.orange)+pa(`M850 545 L${850+Math.cos(t*.22-1)*32} ${545+Math.sin(t*.22-1)*32}`,'none',10);
+   let tm='side';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';
+   s+=Te(t,390,930,.76,{mood:tm,arm:'none'});
+   const sc=t>=T.teta+2.3;
+   if(!sc)s+=pa('M312 770 Q230 760 268 640','none',36,PAL.teal)+phone(272,596,10,.66,'KEVIN')+`<circle cx="268" cy="644" r="21" fill="${PAL.skinT}"/>`;
+   else if(b<.0)s+=pa('M466 790 Q560 800 560 690','none',36,PAL.teal)+G(`translate(470 606) rotate(${-4+6*Math.sin(t*3)})`,rc(0,-30,110,60,PAL.scarf,10,7)+rc(104,-38,110,76,PAL.orange,10,7)+rc(208,-48,70,96,PAL.gold,10,7))+`<circle cx="562" cy="672" r="22" fill="${PAL.skinT}"/>`;
+   s+=rc(600,818,420,40,'#D49A5B',8)+plate(740,800,0,.72,1)+plate(905,800,0,.72,0)+(b<0?smoke(740,742,t,2,'#E3E8EB'):'');
+  }
+  // downstairs: the "traffic"
+  const top=tag?-900:DIV;
+  if(!tag)s+=`<rect x="-900" y="${DIV}" width="2900" height="1600" fill="#E6EFF6"/>`+pa(`M-900 ${DIV} H2000`,'none',26)+pa(`M-900 ${DIV} H2000`,'none',12,PAL.orange);
+  s+=`<rect x="-900" y="1440" width="2900" height="1200" fill="#EAD9BF"/>`+pa('M-900 1440 H2000');
+  const kx=430,fy=1400,hide=b>=2.1&&t<T.punch-.15,up=hide?ease((b-2.1)/.25):0;
+  s+=rc(130,1000,800,420,'#A8713F',46,8)+rc(170,1040,720,330,'#C98D55',30,5)+rc(210,1080,250,150,'#fff',50,6)+rc(560,1080,270,150,'#fff',50,6);
+  if(tag){let tm='smug';if(t>=T.mean)tm='sip';s+=Te(t,800,1400,.84,{mood:tm,arm:'none'})}
+  let km='happy';if(t>=T.teta)km='neutral';if(t>=T.teta+2.3)km='confused';if(t>=T.kevin)km='shocked';if(b>=0)km='happy';if(b>=1.4)km='shocked';if(t>=T.punch)km='neutral';if(tag)km='shocked';if(t>=T.mean)km='neutral';
+  const drive=t<T.teta||(t>=T.kevin&&b<1.4),rot=drive?Math.sin(t*6.5)*50:0,kl=drive?Math.sin(t*6.5)*7:0,ky=fy;
+  if(up<1)s+=K(t,kx+kl,ky,.84,{mood:km,arm:'none',r:kl*.5});
+  // nightcap
+  if(up<.6)s+=G(`translate(${kx+kl} ${ky-556*.84}) rotate(${kl})`,pa('M-92 20 Q-70 -96 40 -104 Q118 -100 150 10 Q92 -44 92 20Z','#7CC6DB',7)+`<circle cx="152" cy="22" r="22" fill="#fff" stroke="${I}" stroke-width="6"/>`+rc(-102,4,204,32,'#fff',16,6));
+  // quilt, with a queue of little cars crawling under it
+  const q=1210,lum=[0,1,2,3].map(i=>{const x=((t*(drive?150:60)+i*250)%1000)+50;return x});
+  s+=pa(`M70 ${q+30} Q${kx-110} ${q-20} ${kx} ${q-10} Q${kx+150} ${q-20} 990 ${q+30} V1420 Q530 1450 70 1420Z`,'#F2B6A0',8)+[0,1,2,3,4,5,6].map(i=>[0,1].map(j=>el(140+i*130,1300+j*76,20,20,j%2^i%2?'#fff':'#E9A07A',0)).join('')).join('');
+  if(up>0){const Y=lerp(1230,925,up);s+=pa(`M${kx-215} 1300 C${kx-190} ${Y+40} ${kx-140} ${Y} ${kx} ${Y} C${kx+140} ${Y} ${kx+190} ${Y+40} ${kx+215} 1300Z`,'#F2B6A0',8)+`<rect x="${kx-213}" y="1285" width="426" height="28" fill="#F2B6A0"/>`+[[-90,90],[20,60],[100,130],[-30,190],[70,240],[-120,230]].map(([a,c],i)=>c<1260-Y?el(kx+a+Math.sin(t*30)*3,Y+c,20,20,i%2?'#fff':'#E9A07A',0):'').join('')+G(`translate(${kx+80} ${Y+10}) rotate(${20+Math.sin(t*30)*4})`,pa('M-70 0 Q-40 -80 40 -70 Q100 -60 120 10 Q80 -20 60 8Z','#7CC6DB',7)+`<circle cx="122" cy="20" r="21" fill="#fff" stroke="${I}" stroke-width="6"/>`)}
+  if(t<T.punch)s+=lum.map((x,i)=>`<g clip-path="url(#qc)">`+pa(`M${x-90} 1408 Q${x-66} 1318 ${x} 1314 Q${x+66} 1318 ${x+90} 1408`,'#F7C9B8',6)+'</g>').join('').replace(/^/,`<clipPath id="qc"><rect x="76" y="1200" width="908" height="214"/></clipPath>`);
+  if(!hide&&t<T.punch){const wy=1190;s+=lid(kx+kl,wy,rot,.95);const a=rot/57.3;s+=kArm(kx-88,1160,kx+kl-Math.cos(a)*96,wy-Math.sin(a)*96,24,34)+kArm(kx+88,1160,kx+kl+Math.cos(a)*96,wy+Math.sin(a)*96,24,34)}
+  if(!tag)s+=phone(700,1120,16+2*Math.sin(t*12),.92,'TETA');
+  // the truth arrives through the ceiling
+  if(b>=0&&t<T.punch+.0){const u=b<.7?ease(b/.7)*.45:.45+.55*back((b-.7)/.3),y=lerp(640,1010,clamp(u,0,1.05));
+   s+=pa(`M760 620 V${y-20} Q760 ${y} 720 ${y}`,'none',88)+pa(`M760 620 V${y-20} Q760 ${y} 720 ${y}`,'none',72,PAL.scarf)+rc(704,y-190,112,34,PAL.gold,10,6);
+   s+=`<circle cx="680" cy="${y}" r="78" fill="${PAL.gold}" stroke="${I}" stroke-width="8"/><circle cx="680" cy="${y}" r="60" fill="#fff" stroke="${I}" stroke-width="6"/><circle cx="${660+5*Math.sin(t*5)}" cy="${y}" r="26" fill="#6B3F22"/><circle cx="${658+5*Math.sin(t*5)}" cy="${y}" r="13" fill="${I}"/>`+((t%1.3)>1.18?`<circle cx="680" cy="${y}" r="60" fill="${PAL.skinT}" stroke="${I}" stroke-width="6"/>`:'');
+   if(b>.7&&b<1.3)s+=burst(t,T.beat+.7,760,DIV,12,420,(x,y,i)=>rock(x,y,13,i,'#F2B6A0'))}
+  // confession: the queue drives out
+  if(t>=T.punch-.05){const a=t-T.punch;const cols=['#E05A47','#8CCB9B','#F2C14E','#7CC6DB'];
+   s+=pa('M70 1330 Q530 1290 990 1330 L990 1420 Q530 1450 70 1420Z','#8C959D',7)+pa('M110 1378 Q530 1350 950 1378','none',9,'#fff').replace('fill="none"','fill="none" stroke-dasharray="36 34"');
+   cols.forEach((f,i)=>{const x=lerp(1120,190+i*205,ease((a-i*.1)/.45))+Math.sin(t*16+i*2)*3;s+=toy(x,1356,1.02,f,1)});
+   if(!tag)s+=kArm(kx-88,1170,kx-150,1275,-20,34)+kArm(kx+88,1170,kx+172,1090+10*Math.sin(t*7),30,34)}
+  if(tag&&t<T.mean){const u=back((t-T.tag+.2)/.35),r=7*Math.sin(t*6);s+=pa('M706 1190 Q612 1170 628 1080','none',38,PAL.teal)+G(`translate(628 1072) rotate(${r-6}) scale(${u})`,rc(-9,-120,18,150,'#A8713F',5,5)+pa('M-36 -292 H36 L88 -240 V-168 L36 -116 H-36 L-88 -168 V-240Z','#E05A47',8)+tx(0,-180,68,'STOP','#fff','BN'))+`<circle cx="628" cy="1072" r="23" fill="${PAL.skinT}"/>`}
+  return s},shake:(t,T)=>t<T.teta||(t>=T.kevin&&t<T.beat)?3:hit(t,T.beat+.7,18),accent:'#E9A07A'};
+
+/* ---------- 37 PIGEONS: payday with wings ---------- */
+const bird=(x,y,s,t,o={})=>{const f=o.f||'#9AA6AE',w=o.fly?Math.sin(t*26+(o.p||0)):0;return G(`translate(${x} ${y}) rotate(${o.r||0}) scale(${o.flip?-s:s} ${s})`,
+ pa('M-58 8 L-118 -8 L-112 22 L-54 30Z','#7D8A93',6)+(o.fly?pa(`M-20 -6 Q-50 ${-96*w-20} 14 ${-120*w-10} Q40 ${-50*w} 24 2Z`,'#C3C9CE',6):'')+pa('M-64 14 Q-52 -34 6 -32 Q22 -74 58 -70 Q92 -62 84 -26 Q78 50 6 54 Q-50 54 -64 14Z',f,7)+pa('M30 -30 Q56 -14 80 -28','none',9,'#8CCB9B')+(o.fly?pa(`M-24 2 Q-46 ${-110*w} 22 ${-132*w} Q44 ${-50*w} 30 8Z`,'#DDE3E8',6):pa('M-40 10 Q-10 -12 24 12 Q0 40 -40 10Z','#C3C9CE',5)+pa('M0 54 v18 M22 52 v20','none',6,PAL.orange))+pa('M84 -50 L112 -42 L84 -34Z',PAL.orange,5)+`<circle cx="62" cy="-48" r="12" fill="#fff" stroke="${I}" stroke-width="4"/><circle cx="65" cy="-47" r="5" fill="${I}"/>`+(o.tag?pa('M14 54 V92','none',5)+rc(-52,90,132,58,'#fff',8,6)+G(`translate(14 135) scale(${o.flip?-1:1} 1)`,tx(0,0,46,o.tag,PAL.orange,'BN')):'')+(o.cash?pa('M14 54 V84','none',5)+rc(-34,82,96,50,'#8CCB9B',5,5)+`<circle cx="14" cy="107" r="13" fill="#fff" stroke="${I}" stroke-width="4"/>`:''))};
+const wallet=(x,y,s,r)=>G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,pa('M0 -62 L-96 -84 Q-106 -84 -106 -74 V52 L0 76Z','#8A5A34',7)+pa('M0 -62 L96 -84 Q106 -84 106 -74 V52 L0 76Z','#B5764A',7)+pa('M-88 -50 L-16 -32 M-88 -18 L-16 0 M88 -50 L16 -32','none',5,'#E8C79C')+pa('M30 24 q-10 34 16 40 q20 2 18 -44Z','#FFF6DC',5)+pa('M0 -62 V76','none',6));
+SC['37_pigeons']={cam:T=>{const B=T.beat;return[[0,420,960,1.16],[1.2,560,980,1.3],[T.teta,620,930,1.08],[T.teta+2,500,940,1.24],[T.kevin,400,930,1.2],[T.kevin+1,520,900,1.06],[B,540,860,1.0],[B+1.1,430,800,1.14],[B+2.0,540,900,1.02],[T.punch,330,960,1.42],[T.punch+1.5,480,930,1.1],[T.tag,560,950,1.12],[T.tag+.5,380,920,1.34],[T.mean,540,610,1.05]]},
+ draw(t){const b=t-T.beat,open=t>=T.kevin+1,gone=b>2.2,kx=240,cx=590;let s=cloud(120+t*6,470,.9)+cloud(780-t*4,410,.7);
+  // rooftop
+  s+=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`+rc(-900,1235,2900,138,'#FBE3D6',0,7)+[...Array(14)].map((_,i)=>pa(`M${-880+i*200} 1240 v128`,'none',4,'#E3C9B4')).join('')+pa('M-900 1370 H2000');
+  // Teta
+  let tm='side';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  const um=b>=1.2&&t<T.mean,Tx=910;
+  s+=Te(t,Tx,1378,.8,{mood:tm,arm:um||t>=T.teta&&t<T.teta+.0?'none':undefined});
+  // cage: crammed, then empty
+  const cw=330,ct=850,cy0=1366;
+  s+=pa(`M${cx-cw/2} ${ct+70} Q${cx-cw/2} ${ct-70} ${cx} ${ct-76} Q${cx+cw/2} ${ct-70} ${cx+cw/2} ${ct+70} V${cy0} H${cx-cw/2}Z`,'#FFF6DC',8)+`<circle cx="${cx}" cy="${ct-100}" r="24" fill="none" stroke="${I}" stroke-width="9"/>`;
+  const left=open?clamp(1-(t-T.kevin-1)/(T.beat+2-T.kevin-1)):1,N=21,keep=Math.ceil(N*left);
+  for(let i=0;i<keep;i++){const r=Math.floor(i/3),c=i%3;s+=bird(cx-96+c*92+(r%2)*18,1318-r*66+Math.sin(t*14+i*1.7)*5,.62,t,{flip:(i%2)==0,f:['#9AA6AE','#B9C2C8','#8C959D'][i%3]})}
+  for(let i=0;i<=6;i++)s+=pa(`M${cx-cw/2+i*cw/6} ${ct+(Math.abs(i-3)==3?60:Math.abs(i-3)==2?-20:-56)} V${cy0}`,'none',6,'#8A5A34');
+  s+=pa(`M${cx-cw/2} 1100 H${cx+cw/2}`,'none',8,'#8A5A34')+rc(cx-cw/2-14,1340,cw+28,34,'#A8713F',6,7);
+  if(t<T.kevin+1)s+=rc(cx-96,1010,192,82,'#fff',10,7)+tx(cx,1068,t<1.2?56:46,t<1.2?'200 BIRDS':'NO REFUNDS',PAL.scarf,'BN');
+  else s+=G(`translate(${cx-cw/2} 1110) scale(${-.55} 1)`,rc(0,0,190,220,'none',6,9)+pa('M48 0 V220 M96 0 V220 M144 0 V220','none',6,'#8A5A34'));
+  // Kevin
+  let km='happy',arm='throw';if(t>=T.teta){km='neutral';arm=undefined}if(t>=T.kevin){km='happy';arm='throw'}if(b>=.9){km='happy'}if(b>=1.9){km='shocked'}if(t>=T.punch){km='confused';arm='none'}if(t>=T.tag+.45)km='shocked';if(t>=T.mean)km='neutral';
+  s+=K(t,kx,1380,.86,{mood:km,arm});
+  if(t>=T.punch&&t<T.mean)s+=kArm(kx+92,1380-250*.86,kx+128,1110,24,35)+wallet(kx+150,1062,.95,8+4*Math.sin(t*3))+kArm(kx-92,1380-250*.86,kx-122,1270,-16,35);
+  // birds that already live on Kevin
+  if(!open){s+=bird(kx-4,1380-600*.86,.62,t,{r:4*Math.sin(t*6)})+bird(kx-112,1380-330*.86,.5,t,{flip:1})+bird(430,1330,.55,t,{r:12*Math.abs(Math.sin(t*7))})}
+  if(t<T.teta)for(let i=0;i<4;i++){const a=(t*.9+i*.25)%1;s+=bird(lerp(-120,1180,a),700-Math.sin(a*3.14)*130+i*30,.6,t,{fly:1,p:i,cash:i%2})}
+  // the whole payday leaves
+  if(open&&t<T.punch+1.2){for(let i=0;i<40;i++){const t0=T.kevin+1+i*((T.beat+1.9-T.kevin-1)/40),a=(t-t0)/1.5;if(a<0||a>1)continue;const d=i%4==0?-1:i%4==1?1:(rnd(i)-.5)*2,X=cx-130+d*640*a+Math.sin(a*7+i)*40,Y=1180-1000*a+(rnd(i+3)-.5)*160;
+    if(Y<450)continue;s+=bird(X,Y,.62+.2*rnd(i+9),t,{fly:1,p:i,flip:d<0,r:d<0?18:-18,tag:i%5==0?['RENT','FOOD','SHOES','BUS'][(i/5)%4]:0,cash:i%5==2})}}
+  // feathers
+  if(b>.8&&t<T.mean)for(let i=0;i<9;i++){const a=((t*.28+i*.113)%1);s+=`<g opacity="${clamp(3*(1-a))}">`+G(`translate(${90+i*96+Math.sin(t*2+i)*36} ${640+a*690}) rotate(${Math.sin(t*2+i)*50})`,pa('M-26 0 Q0 -16 30 0 Q0 16 -26 0Z','#DDE3E8',4)+pa('M-34 0 H18','none',3))+'</g>'}
+  // Teta came prepared
+  if(um){const u=back((b-1.2)/.3);s+=pa(`M${Tx-82} 1180 Q${Tx-150} 1160 ${Tx-132} 1060`,'none',38,PAL.teal)+G(`translate(${Tx-132} 1050) scale(${clamp(u,0,1.08)})`,pa('M0 20 V-270','none',13)+pa('M-150 -250 Q-120 -400 20 -408 Q200 -400 270 -250 Q232 -286 190 -250 Q150 -286 104 -250 Q60 -286 14 -250 Q-28 -286 -72 -250 Q-112 -286 -150 -250Z',PAL.orange,8))+`<circle cx="${Tx-132}" cy="1054" r="23" fill="${PAL.skinT}"/>`}
+  // it left you something
+  const h=t-T.tag;if(h>=-.5&&t<T.mean+.6){const X=h<.2?lerp(820,kx+20,ease((h+.5)/.7)):lerp(kx+20,-240,(h-.55)/.9);s+=bird(X,690+Math.sin(t*8)*12,.85,t,{fly:1,flip:1})}
+  const hy=1380-560*.86;if(h>.18&&h<.45)s+=el(kx,lerp(730,hy,(h-.18)/.27),13,22,'#fff',5);
+  if(h>=.45)s+=pa(`M${kx-62} ${hy+4} Q${kx-58} ${hy-34} ${kx-10} ${hy-32} Q${kx+54} ${hy-34} ${kx+60} ${hy+6} Q${kx+58} ${hy+52} ${kx+42} ${hy+30} Q${kx+28} ${hy+6} ${kx+14} ${hy+44} Q${kx} ${hy+74} ${kx-12} ${hy+32} Q${kx-30} ${hy+4} ${kx-42} ${hy+28} Q${kx-58} ${hy+36} ${kx-62} ${hy+4}Z`,'#fff',6)+burst(t,T.tag+.45,kx,hy,9,420,(x,y)=>el(x,y,8,9,'#fff',4));
+  return s},shake:(t,T)=>(t>T.kevin+1&&t<T.beat+1.9?3:0)+hit(t,T.tag+.45,14),accent:'#8CCB9B'};
+
+/* ---------- 38 DONKEY: forty buttons against four hooves ---------- */
+const YARN='#8E6BBF',FUR='#A7A3A0';
+const donkey=(x,y,s,t,o={})=>{const n=Math.sin(t*(o.v||16)),blink=(t%2.7)>2.55;return G(`translate(${x} ${y}) scale(${s})`,
+ pa('M150 -60 Q214 -90 196 -170','none',16)+el(196,-184,16,26,I,0)+el(0,-170,142,170,FUR,8)+el(0,-130,92,112,'#D6D2CE',0)
+ +[-1,1].map(d=>pa(`M${d*84} -40 Q${d*150} -20 ${d*164} 0`,'none',64)+pa(`M${d*84} -40 Q${d*150} -20 ${d*164} 0`,'none',50,FUR)+rc(d*176-32,-44,64,56,I,16,5)).join('')
+ +G(`translate(0 -350) rotate(${3*Math.sin(t*3)})`,[-1,1].map(d=>G(`translate(${d*58} -96) rotate(${d*(20+5*Math.sin(t*4+d))})`,el(0,-62,28,84,FUR,8)+el(0,-56,12,58,'#F6C1C7',0))).join('')+pa('M-92 -60 Q-92 -130 0 -132 Q92 -130 92 -60 L74 66 H-74Z',FUR,8)+pa('M-26 -128 Q-34 -172 0 -176 Q34 -172 26 -128 Q0 -100 -26 -128Z',I,4)+el(0,64,96,64,'#EDE9E4',8)+el(-34,48,11,15,I,0)+el(34,48,11,15,I,0)+pa(o.smile?'M-44 84 Q0 118 44 84':'M-34 94 Q0 104 34 94','none',7)
+  +[-42,42].map(q=>blink?pa(`M${q-20} -32 h40`,'none',7):`<circle cx="${q}" cy="-34" r="25" fill="#fff" stroke="${I}" stroke-width="5"/><circle cx="${q+(o.lx||0)*9}" cy="-28" r="11" fill="${I}"/>`+(o.smile?'':pa(`M${q-26} -38 Q${q} -66 ${q+26} -38Z`,FUR,5))).join('')+(o.specs?`<circle cx="-42" cy="-30" r="34" fill="none" stroke="${I}" stroke-width="7"/><circle cx="42" cy="-30" r="34" fill="none" stroke="${I}" stroke-width="7"/>`+pa('M-8 -32 h16','none',7):''))
+ +(o.knit?pa(`M-64 -150 h128 v${o.len} h-128Z`,YARN,7)+[...Array(Math.max(1,Math.floor(o.len/26)))].map((_,i)=>pa(`M-62 ${-136+i*26} q10 12 21 0 q10 12 21 0 q10 12 21 0 q10 12 21 0 q10 12 21 0 q10 12 20 0`,'none',4,'#C9B6E4')).join('')+[-1,1].map(d=>G(`translate(0 -160) rotate(${d*(52+n*d*13)})`,pa(`M0 30 V-112`,'none',15)+pa(`M0 30 V-112`,'none',7,PAL.gold)+`<circle cx="0" cy="-116" r="12" fill="${PAL.orange}" stroke="${I}" stroke-width="5"/>`)).join(''):'')
+ +[-1,1].map(d=>{const hx=d*74,hy=-196+n*d*16;return pa(`M${d*112} -236 Q${d*158} -170 ${hx} ${hy}`,'none',56)+pa(`M${d*112} -236 Q${d*158} -170 ${hx} ${hy}`,'none',42,FUR)+rc(hx-28,hy-24,56,48,I,14,5)}).join(''))};
+const machine=(x,t,o={})=>{let s=pa(`M${x+40} 690 V610 M${x+360} 690 V590`,'none',16)+rc(x,680,420,690,'#7CC6DB',34,9)+rc(x+34,714,352,120,I,18,6)+tx(x+210,796,o.ts||62,o.msg,o.c||'#8CCB9B','BN');
+ for(let i=0;i<40;i++){const c=i%8,r=Math.floor(i/8),on=rnd(Math.floor(t*7)+i*3)>.55;s+=`<circle cx="${x+48+c*46}" cy="${880+r*46}" r="17" fill="${on?['#E05A47','#F2C14E','#8CCB9B','#fff'][i%4]:'#DDE3E8'}" stroke="${I}" stroke-width="5"/>`}
+ s+=rc(x+60,1130,300,90,'#DDE3E8',14,7)+[0,1,2,3,4,5].map(i=>pa(`M${x+90+i*48} 1130 v${-8+Math.sin(t*20+i)*14}`,'none',8)).join('');
+ s+=G(`translate(${x+40} 600) rotate(${t*200})`,rc(-34,-34,68,68,PAL.gold,8,7))+`<circle cx="${x+360}" cy="584" r="26" fill="${(t*3%1)>.5?'#E05A47':'#F6C1C7'}" stroke="${I}" stroke-width="7"/>`;return s};
+const tangle=(x,y,t,k)=>{let s='';for(let i=0;i<Math.round(3+k*6);i++){const yy=y-300+i*38,d=Math.sin(t*4+i)*5;if(yy>y-60)break;s+=pa(`M${x-112+d} ${yy} Q${x} ${yy+46+(i%3)*12} ${x+112-d} ${yy-14+(i%2)*26}`,'none',17)+pa(`M${x-112+d} ${yy} Q${x} ${yy+46+(i%3)*12} ${x+112-d} ${yy-14+(i%2)*26}`,'none',9,'#E05A47')}return s};
+const ball=(x,y,r,t,f=YARN)=>G(`translate(${x} ${y}) rotate(${t*150})`,`<circle r="${r}" fill="${f}" stroke="${I}" stroke-width="7"/>`+[-.5,0,.5].map(q=>pa(`M${-r*.8} ${q*r} Q0 ${q*r-r*.5} ${r*.8} ${q*r}`,'none',5,'#fff')).join(''));
+SC['38_donkey']={cam:T=>{const B=T.beat;return[[0,440,970,1.14],[1.25,620,1000,1.3],[T.teta,660,930,1.1],[T.kevin,340,940,1.2],[T.kevin+1.9,620,980,1.24],[B,540,900,1.0],[B+1.2,330,960,1.16],[B+1.9,560,920,1.04],[T.punch,300,990,1.42],[T.punch+1.4,480,960,1.16],[T.tag,555,960,1.06],[T.mean,560,610,1.05]]},
+ draw(t){const b=t-T.beat,done=t>=T.punch-.55,kx=265,boom=b>=1.25;let s=`<rect x="-900" y="1370" width="2900" height="1200" fill="#EAD9BF"/>`;
+  let msg='PRESS MORE',c='#8CCB9B';if(t>=T.teta)msg='PLEASE WAIT';if(t>=T.kevin)msg='40 BUTTONS';if(b>=0)msg=b<.5?'FASTER?':'TANGLING…';if(boom){msg='OUT OF ORDER';c='#E05A47'}
+  s+=G(boom?'rotate(-3 265 1370)':'rotate(0)',machine(50+(b>0&&!boom?Math.sin(t*70)*4:0),boom?0:t,{msg,c,ts:boom?58:62}))+pa('M-900 1370 H2000');
+  if(b>=1.25&&b<3.4||t>=T.punch-.6&&t<T.tag)s+=smoke(260,690,t,5);
+  // Teta winds the yarn
+  let tm='calm';if(t>=T.teta)tm='say';if(t>=T.kevin)tm='side';if(b>=0)tm='calm';if(t>=T.punch)tm='side';if(t>=T.tag)tm='smug';if(t>=T.mean)tm='sip';
+  const Tx=930;s+=Te(t,Tx,1374,.74,{mood:tm});
+  // donkey on a stool, needles never stop
+  const len=done?60+60*((t-T.punch)%3)/3:clamp(60+t*16,60,330)*.82;
+  s+=rc(560,1290,190,80,'#A8713F',12,7)+donkey(655,1330,.86,t,{v:b>=0&&!done?30:18,knit:1,len,smile:done,lx:t>=T.kevin&&b<0||done?-1:0,specs:1});
+  const by=1336;s+=pa(`M${655+20} 1200 Q760 1400 ${800} ${by+20}`,'none',12)+pa(`M${655+20} 1200 Q760 1400 ${800} ${by+20}`,'none',6,YARN)+ball(812,by,36,t);
+  // Kevin
+  let km='shocked';if(t>=T.teta)km='neutral';if(t>=T.kevin)km='confused';if(b>=0)km='happy';if(b>=.5)km='shocked';if(boom)km='confused';if(done)km='happy';if(t>=T.tag)km='neutral';if(t>=T.mean)km='happy';
+  if(!done){const r=b>.5&&!boom?Math.sin(t*26)*5:0,tp=Math.sin(t*19)>0;
+   s+=K(t,kx,1382,.86,{mood:km,arm:'none',r});
+   s+=kArm(kx+92,1168,tp?kx+128:kx+100,tp?1010:1060,26,35)+kArm(kx-92,1168,tp?kx-132:kx-150,tp?1060:1000,-26,35);
+   s+=tangle(kx,1382,t,clamp(t/T.beat*.6+(b>.5?.4:0)))+pa(`M${kx+100} 1180 Q${kx+150} 1290 ${kx+70} 1364`,'none',17)+pa(`M${kx+100} 1180 Q${kx+150} 1290 ${kx+70} 1364`,'none',9,'#E05A47');
+   if(boom)s+=burst(t,T.beat+1.25,260,900,16,800,(x,y,i)=>`<circle cx="${x}" cy="${y}" r="15" fill="${['#E05A47','#F2C14E','#8CCB9B','#fff'][i%4]}" stroke="${I}" stroke-width="5"/>`)}
+  else{const u=back((t-T.punch+.55)/.35);
+   s+=K(t,kx,1382,.86*lerp(.9,1,u),{mood:km,arm:t<T.mean?'throw':undefined}).replaceAll(PAL.shirtK,YARN);
+   s+=G(`translate(${kx} ${1382-196*.86}) scale(${.27*u})`,[-1,1].map(d=>G(`translate(${d*58} -96) rotate(${d*22})`,el(0,-62,30,84,'#D6D2CE',14))).join('')+pa('M-92 -60 Q-92 -130 0 -132 Q92 -130 92 -60 L74 66 H-74Z','#D6D2CE',14)+el(0,64,96,64,'#fff',14)+el(-34,54,13,17,I,0)+el(34,54,13,17,I,0)+el(-42,-34,16,20,I,0)+el(42,-34,16,20,I,0))}
+  if(t>=T.tag&&t<T.mean+2)for(let i=0;i<3;i++){const q=((t-T.tag)*.55+i*.33)%1;s+=`<g opacity="${1-q}">`+heart(600+i*50,900-q*170,.42,'#E05A47')+'</g>'}
+  return s},shake:(t,T)=>t>T.beat&&t<T.beat+1.25?4:hit(t,T.beat+1.25,20),accent:'#C9B6E4'};
 function frame(id,t){uid=0;const s=SC[id];return `<rect width="1080" height="1920" fill="#fff"/><g transform="${cam(t,s.cam(T),s.shake?s.shake(t,T):0)}">${s.draw(t)}</g>`}

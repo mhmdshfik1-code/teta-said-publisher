@@ -99,5 +99,5 @@ B=[
 ("اللي يحسب الحسابات في الهنا يبات","He who does the calculations sleeps in bliss","Planning brings peace","Failing to plan is planning to fail","ok"),
 ("الوقت من دهب إن ماقطعتوش قطعك","Time is gold, if you don't cut it, it cuts you","Use your time or lose it","Time is money","ok"),
 ("الشمس ماتتغطاش بغربال","The sun can't be covered with a sieve","Truth can't be hidden","The truth will out","ok"),
+("زي المنشار طالع واكل نازل واكل","Like a saw: eats going up, eats going down","Someone who profits either way","Has it both ways","ok"),
 ]
-B.append(("زي المنشار طالع واكل نازل واكل","Like a saw: eats going up, eats going down","Someone who profits either way","Has it both ways","ok"))

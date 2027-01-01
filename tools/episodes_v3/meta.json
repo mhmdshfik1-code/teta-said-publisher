@@ -88,5 +88,47 @@
   "emoji": "📖",
   "line": "Kevin opened a restaurant. Read the cover first.",
   "title": "The menu says sorry in advance 📖 | الكتاب يبان من عنوانه"
+ },
+ "32_greet": {
+  "date": "2027-01-15",
+  "emoji": "🍲",
+  "line": "Eleven more dishes are on the way.",
+  "title": "He fed her through the mail slot 🍲 | لاقيني ولا تغديني"
+ },
+ "33_saw": {
+  "date": "2027-01-16",
+  "emoji": "🍪",
+  "line": "He also charges for going down.",
+  "title": "He charges one cookie per floor 🍪 | زي المنشار طالع واكل نازل واكل"
+ },
+ "34_bean": {
+  "date": "2027-01-11",
+  "emoji": "🫘",
+  "line": "Kevin opened a dating service for beans.",
+  "title": "He found everyone a match. Except one. 🫘 | كل فولة وليها كيال"
+ },
+ "35_lookup": {
+  "date": "2027-01-17",
+  "emoji": "🏢",
+  "line": "The neighbor got a pool. Then a slide. Then a giraffe.",
+  "title": "He looked at the neighbor's balcony too long 🏢 | اللي يبص لفوق يتعب"
+ },
+ "36_traffic": {
+  "date": "2027-01-13",
+  "emoji": "🛏️",
+  "line": "He has been five minutes away for an hour.",
+  "title": "He is stuck in traffic. In bed. 🛏️ | أسمع كلامك أصدقك أشوف أمورك أستعجب"
+ },
+ "37_pigeons": {
+  "date": "2027-01-18",
+  "emoji": "🕊️",
+  "line": "The rent flew away first.",
+  "title": "He spent his whole payday on pigeons 🕊️ | اللي معاه قرش محيره يجيب حمام ويطيره"
+ },
+ "38_donkey": {
+  "date": "2027-01-19",
+  "emoji": "🧶",
+  "line": "Forty buttons. Zero sweaters.",
+  "title": "The donkey knits better than his machine 🧶 | الشاطرة تغزل برجل حمار"
  }
 }
