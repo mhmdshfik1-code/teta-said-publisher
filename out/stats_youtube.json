@@ -1,16 +1,16 @@
 {
- "at": "2026-12-31T13:18:31Z",
+ "at": "2027-01-01T09:53:44Z",
  "channel": [
   {
-   "viewCount": "1718",
+   "viewCount": "1719",
    "subscriberCount": "1",
    "hiddenSubscriberCount": false,
-   "videoCount": "23"
+   "videoCount": "24"
   }
  ],
  "videos": {
   "wIs63j8PRJg": {
-   "viewCount": "742",
+   "viewCount": "743",
    "likeCount": "8",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -66,7 +66,7 @@
    "privacy": "public"
   },
   "uy-3VyZCcco": {
-   "viewCount": "64",
+   "viewCount": "65",
    "likeCount": "0",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -162,7 +162,7 @@
    "privacy": "public"
   },
   "NOZ2ujMVuvI": {
-   "viewCount": "2",
+   "viewCount": "3",
    "likeCount": "0",
    "dislikeCount": "0",
    "favoriteCount": "0",
@@ -170,6 +170,14 @@
    "privacy": "public"
   },
   "8JMDBkOCWao": {
+   "viewCount": "1",
+   "likeCount": "0",
+   "dislikeCount": "0",
+   "favoriteCount": "0",
+   "commentCount": "0",
+   "privacy": "public"
+  },
+  "NHTG-LiAoDc": {
    "viewCount": "0",
    "likeCount": "0",
    "dislikeCount": "0",
@@ -186,7 +194,7 @@
    "privacy": "public"
   },
   "ZgHDHY3L7dw": {
-   "viewCount": "0",
+   "viewCount": "1",
    "likeCount": "0",
    "dislikeCount": "0",
    "favoriteCount": "0",
